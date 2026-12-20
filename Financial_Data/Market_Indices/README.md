@@ -6,7 +6,7 @@ Research on the history, construction, and data availability of major equity mar
 
 | Market | Indices in scope |
 |---|---|
-| [South Korea](Korea/) | KOSPI, KOSDAQ, KOSPI 200, KOSDAQ 150, KRX 300 |
+| [South Korea](Korea/) | KOSPI, KOSDAQ, KRX 300 |
 | [United States](US/) | S&P 500, Dow Jones Industrial Average, NASDAQ Composite, NASDAQ-100, Russell 2000 |
 | [Japan](Japan/) | Nikkei 225, TOPIX |
 

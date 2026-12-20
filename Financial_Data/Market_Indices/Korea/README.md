@@ -6,8 +6,6 @@
 |---|---|---|---|---|---|---|
 | KOSPI | Pending | Pending | Pending | Pending | Pending | Pending |
 | KOSDAQ | Pending | Pending | Pending | Pending | Pending | Pending |
-| KOSPI 200 | Pending | Pending | Pending | Pending | Pending | Pending |
-| KOSDAQ 150 | Pending | Pending | Pending | Pending | Pending | Pending |
 | KRX 300 | Pending | Pending | Pending | Pending | Pending | Pending |
 
 Dates, index definitions, and providers will be verified against official index documentation. Historical data availability will be assessed separately by data source.
