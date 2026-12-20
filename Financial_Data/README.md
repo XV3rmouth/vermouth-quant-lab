@@ -1,17 +1,19 @@
 # Financial Data
 
-Financial data collection, validation, and dataset construction, organized by data type and market.
+Research on financial data sources, collection methods, coverage, and data quality, organized by data type and market.
 
-| Data Category | Description |
-|---|---|
-| [Equities](Equities/) | Equity prices, trading activity, security coverage, and corporate actions. |
-| [Fundamentals](Fundamentals/) | Financial statements, disclosures, and point-in-time availability. |
-| [Market Indices](Market_Indices/) | Market index data and coverage. |
-| [Exchange Rates](Exchange_Rates/) | Currency exchange rate data. |
-| [Interest Rates](Interest_Rates/) | Policy rates and market interest rates. |
-| [Bonds](Bonds/) | Bond prices, yields, and reference data. |
-| [ETFs](ETFs/) | Exchange-traded fund prices, reference data, and distributions. |
+| Data Category | Markets / Coverage | Data Types |
+|---|---|---|
+| [Equities](Equities/) | [South Korea](Equities/Korea/), [United States](Equities/US/), [Japan](Equities/Japan/) | Daily OHLCV, adjusted prices, trading value, market capitalization, shares outstanding, listing and delisting records, corporate actions |
+| [Fundamentals](Fundamentals/) | [South Korea](Fundamentals/Korea/), [United States](Fundamentals/US/), [Japan](Fundamentals/Japan/) | Balance sheets, income statements, cash flow statements, filing dates, amended filings, point-in-time availability |
+| [Market Indices](Market_Indices/) | Domestic and international equity markets | Index levels, returns, constituent information, index methodology |
+| [Exchange Rates](Exchange_Rates/) | Major currencies, including KRW, USD and JPY | Historical exchange rates, currency pairs, observation dates |
+| [Interest Rates](Interest_Rates/) | Domestic and international rate markets | Policy rates, government bond yields, yield curves |
+| [Bonds](Bonds/) | Government and corporate bonds | Bond prices, yields, coupons, maturities, reference information |
+| [ETFs](ETFs/) | Domestic and international ETF markets | OHLCV, net asset value (NAV), distributions, fund reference information |
 
-This section is under development. Category pages outline the intended scope; they do not indicate that data or validation results are available.
+Each category will document relevant data providers, historical coverage, collection methods, validation findings, and limitations.
+
+**Status:** This section is under development. The table describes the intended research scope, not confirmed data availability or completed validation. No datasets have been published in these pages yet.
 
 [Back to Vermouth Quant Lab](../README.md)
