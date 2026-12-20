@@ -2,9 +2,13 @@
 
 ## About
 
-Vermouth Quant Lab is an independent research initiative focused on quantitative finance, empirical asset pricing, and machine learning in financial markets.
+I am an undergraduate student majoring in Economics and Finance at Hanyang University, with research interests in quantitative finance, empirical asset pricing, and financial machine learning, particularly in the Korean equity market.
 
-The research aims to understand financial market behavior through empirical analysis, statistical validation, and reproducible computational methods, with a particular focus on the Korean equity market.
+Vermouth Quant Lab is an independent research initiative dedicated to exploring financial markets through empirical analysis, statistical validation, and reproducible computational methods.
+
+This repository aims to share not only research findings but also the methodologies, data collection pipelines, dataset construction procedures, and implementations behind them.
+
+Raw financial datasets are generally not redistributed due to licensing and data usage restrictions. Instead, the repository aims to provide data collection methods, daily update procedures, research code, and empirical results where permitted.
 
 ## Research Areas
 
@@ -37,5 +41,14 @@ An investigation of how reward function design influences portfolio allocation, 
 
 ## Contact
 
-- Researcher: Minwoo Koo
-- GitHub: [XV3rmouth](https://github.com/XV3rmouth)
+I welcome questions, feedback, constructive criticism, and suggestions for new research directions.
+
+If you identify methodological limitations, implementation issues, or opportunities to improve any of the research presented here, I would greatly appreciate hearing from you.
+
+I am also open to discussions and potential research collaborations.
+
+**Researcher:** Minwoo Koo
+
+**Affiliation:** Hanyang University
+
+**GitHub:** [XV3rmouth](https://github.com/XV3rmouth)
