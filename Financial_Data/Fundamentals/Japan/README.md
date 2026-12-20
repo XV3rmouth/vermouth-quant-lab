@@ -1,0 +1,7 @@
+# Japan — Fundamentals
+
+This page is reserved for research on fundamentals data in Japan.
+
+Data sources, coverage, collection methods, validation results, and limitations will be documented after review.
+
+[Back to Fundamentals](../README.md)
