@@ -16,4 +16,4 @@ A revised empirical analysis using adjusted closing prices is planned. Historica
 
 No empirical results, original submission, or collaborative source code are distributed on this page. Full publication is subject to contributor consent and applicable competition conditions.
 
-[Back to Factor Investing](../README.md)
+[Back to Alpha Research](../README.md)

@@ -12,10 +12,9 @@ The research aims to understand financial market behavior through empirical anal
 |---|---|
 | [Academic Notes](Academic_Notes/) | Selected research notes on finance, economics, and machine learning. |
 | [Applications](Applications/) | Independently developed financial software and simulation tools. |
+| [Empirical Finance](Empirical_Finance/) | Traditional quantitative finance, empirical asset pricing and rule-based investment research. |
 | [Financial Data](Financial_Data/) | Financial data collection, validation, and dataset construction. |
-| [Machine Learning](Machine_Learning/) | Machine learning and reinforcement learning applications in financial markets. |
-| [Portfolio Optimization](Portfolio_Optimization/) | Portfolio construction, risk management, and asset allocation. |
-| [Quantitative Research](Quantitative_Research/) | Empirical analysis of equity factors, market dynamics, and trading strategies. |
+| [Financial Machine Learning](Financial_Machine_Learning/) | Machine learning-based alpha research, portfolio management and paper replication. |
 | [Trading Systems](Trading_Systems/) | KIS Open API-based trading infrastructure and investment automation. |
 
 ## Main Research
@@ -24,7 +23,7 @@ The research aims to understand financial market behavior through empirical anal
 
 An empirical investigation of market concentration, corporate risk contributions, index weight constraints, and lead–lag relationships in the Korean equity market.
 
-### [Small-Cap Effect in the Korean Equity Market](Quantitative_Research/Factor_Investing/Small_Cap_Effect/)
+### [Small-Cap Effect in the Korean Equity Market](Empirical_Finance/Factor_Investing/Small_Cap_Effect/)
 
 *Ongoing*
 
