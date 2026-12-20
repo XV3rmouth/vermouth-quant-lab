@@ -19,6 +19,15 @@ The S&P 500 represents US large-cap equities; the DJIA tracks 30 leading US comp
 
 Candidate sources are listed for subsequent review. Historical coverage, access conditions, fields and redistribution rights are not yet verified.
 
+## External Datasets
+
+| Dataset | Index | Reported Historical Coverage | Reported Sources |
+|---|---|---|---|
+| [dow-sp500-100-years](https://github.com/fja05680/dow-sp500-100-years) | S&P 500, Dow | S&P 500: 1927-12-30 onward; Dow: 1885-05-02 onward | Yahoo Finance, MeasuringWorth |
+| [historical-index-api](https://github.com/jingerzz/historical-index-api) | S&P 500, DJIA | S&P 500: 1928-01-03 onward; DJIA: 1896-05-27 onward | Stooq, Yahoo Finance |
+
+Third-party dataset candidates only. Coverage and provenance are reported by the repositories and have not been independently validated. The pre-1896 Dow history may include predecessor averages. Check source definitions, continuity, licensing and redistribution rights before use.
+
 ## Data Validation
 
 No historical data collection or cross-source validation has been performed for this page.

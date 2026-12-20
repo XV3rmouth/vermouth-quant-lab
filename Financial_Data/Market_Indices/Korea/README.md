@@ -20,6 +20,16 @@ Base dates are not necessarily the earliest downloadable observations. Pre-launc
 |---|---|---|
 | [KRX Data Marketplace](https://data.krx.co.kr/contents/MDC/STAT/standard/MDCSTAT001.jsp) | Index OHLC, changes, trading volume, trading value and market capitalization are listed in the official interface. | Interface reviewed; historical coverage not yet tested. |
 
+## External Datasets
+
+This section is reserved for independently published historical KOSPI, KOSDAQ and KRX 300 datasets.
+
+| Dataset | Index | Reported Historical Coverage | Reported Sources |
+|---|---|---|---|
+| Pending review | — | — | — |
+
+Candidate datasets will be linked after reviewing provenance, index definitions, historical coverage and licensing. No third-party dataset has been validated or redistributed here.
+
 ## Data Validation
 
 Historical coverage, missing trading sessions, cross-source agreement and price versus total-return definitions remain to be verified. No historical series has been downloaded or published for this page.
