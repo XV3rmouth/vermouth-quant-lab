@@ -24,7 +24,7 @@ The research aims to understand financial market behavior through empirical anal
 
 An empirical investigation of market concentration, corporate risk contributions, index weight constraints, and lead–lag relationships in the Korean equity market.
 
-### Small-Cap Effect in the Korean Equity Market
+### [Small-Cap Effect in the Korean Equity Market](Quantitative_Research/Factor_Investing/Small_Cap_Effect/)
 
 *Ongoing*
 
