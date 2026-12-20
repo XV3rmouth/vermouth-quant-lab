@@ -15,8 +15,9 @@ The research aims to understand financial market behavior through empirical anal
 | [Machine Learning](Machine_Learning/) | Machine learning and reinforcement learning applications in financial markets. |
 | [Portfolio Optimization](Portfolio_Optimization/) | Portfolio construction, risk management, and asset allocation. |
 | [Fundamental Analysis](Fundamental_Analysis/) | Industry structure, corporate fundamentals, and business economics. |
-| [Trading Systems](Trading_Systems/) | Automated trading infrastructure and trading simulation. |
+| [Trading Systems](Trading_Systems/) | KIS Open API-based trading infrastructure and investment automation. |
 | [Academic Notes](Academic_Notes/) | Selected research notes on finance, economics, and machine learning. |
+| [Applications](Applications/) | Independently developed financial software and simulation tools. |
 
 ## Main Research
 
