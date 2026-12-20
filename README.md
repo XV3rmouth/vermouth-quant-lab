@@ -29,7 +29,7 @@ An empirical investigation of market concentration, corporate risk contributions
 
 An empirical investigation of the relationship between firm size and subsequent stock returns, with additional analysis of liquidity, extreme observations, and robustness.
 
-### Reward Design in Reinforcement Learning for Portfolio Allocation
+### [Reward Design in Reinforcement Learning for Portfolio Allocation](Financial_Machine_Learning/Portfolio_Management/Reward_Weights_in_DRL/)
 
 *Ongoing*
 

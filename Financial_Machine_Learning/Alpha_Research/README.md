@@ -12,4 +12,14 @@ Extends conventional extreme-decile spread analysis by examining the structure o
 
 Pending empirical revalidation.
 
+## [OHLCV-Based Stock Selection](OHLCV_Based_Stock_Selection/)
+
+**Description**
+
+Investigates whether machine learning can use technical indicators derived from historical OHLCV to identify securities with favorable subsequent returns.
+
+**Conclusion**
+
+Pending empirical validation.
+
 [Back to Financial Machine Learning](../README.md)
