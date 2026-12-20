@@ -12,4 +12,4 @@ Course reference, dataset, model specification, evaluation methods and implement
 
 Pending review of the original experimental results. No performance claims, original coursework files or source code are published yet.
 
-[Back to Risk Management](../README.md)
+[Back to Coursework](../README.md)
