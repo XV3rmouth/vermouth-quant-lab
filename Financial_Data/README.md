@@ -6,7 +6,7 @@ Research on financial data sources, collection methods, coverage, and data quali
 |---|---|---|
 | [Equities](Equities/) | [South Korea](Equities/Korea/), [United States](Equities/US/), [Japan](Equities/Japan/) | Daily OHLCV, adjusted prices, trading value, market capitalization, shares outstanding, listing and delisting records, corporate actions |
 | [Fundamentals](Fundamentals/) | [South Korea](Fundamentals/Korea/), [United States](Fundamentals/US/), [Japan](Fundamentals/Japan/) | Balance sheets, income statements, cash flow statements, filing dates, amended filings, point-in-time availability |
-| [Market Indices](Market_Indices/) | Domestic and international equity markets | Index levels, returns, constituent information, index methodology |
+| [Market Indices](Market_Indices/) | [South Korea](Market_Indices/Korea/), [United States](Market_Indices/US/), [Japan](Market_Indices/Japan/) | Index levels, returns, constituent information, index methodology |
 | [Exchange Rates](Exchange_Rates/) | Major currencies, including KRW, USD and JPY | Historical exchange rates, currency pairs, observation dates |
 | [Interest Rates](Interest_Rates/) | Domestic and international rate markets | Policy rates, government bond yields, yield curves |
 | [Bonds](Bonds/) | Government and corporate bonds | Bond prices, yields, coupons, maturities, reference information |
