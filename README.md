@@ -10,13 +10,13 @@ The research aims to understand financial market behavior through empirical anal
 
 | Research Area | Description |
 |---|---|
-| Financial Data | Financial data collection, validation, and dataset construction. |
-| Quantitative Research | Empirical analysis of equity factors, market dynamics, and trading strategies. |
-| Machine Learning | Machine learning and reinforcement learning applications in financial markets. |
-| Portfolio Optimization | Portfolio construction, risk management, and asset allocation. |
-| Fundamental Analysis | Industry structure, corporate fundamentals, and business economics. |
-| Trading Systems | Automated trading infrastructure and trading simulation. |
-| Academic Notes | Selected research notes on finance, economics, and machine learning. |
+| [Financial Data](Financial_Data/) | Financial data collection, validation, and dataset construction. |
+| [Quantitative Research](Quantitative_Research/) | Empirical analysis of equity factors, market dynamics, and trading strategies. |
+| [Machine Learning](Machine_Learning/) | Machine learning and reinforcement learning applications in financial markets. |
+| [Portfolio Optimization](Portfolio_Optimization/) | Portfolio construction, risk management, and asset allocation. |
+| [Fundamental Analysis](Fundamental_Analysis/) | Industry structure, corporate fundamentals, and business economics. |
+| [Trading Systems](Trading_Systems/) | Automated trading infrastructure and trading simulation. |
+| [Academic Notes](Academic_Notes/) | Selected research notes on finance, economics, and machine learning. |
 
 ## Main Research
 
