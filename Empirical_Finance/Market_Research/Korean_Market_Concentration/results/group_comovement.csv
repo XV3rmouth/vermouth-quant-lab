@@ -1,0 +1,3 @@
+group,raw_correlation_change,raw_ci_lower,raw_ci_upper,market_adjusted_change,adjusted_interval_includes_zero
+Samsung-related,0.168,0.095,0.230,0.014,true
+SK,0.157,0.073,0.222,0.013,true

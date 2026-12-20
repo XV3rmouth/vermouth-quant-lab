@@ -19,7 +19,7 @@ The research aims to understand financial market behavior through empirical anal
 
 ## Main Research
 
-### Market Concentration and Corporate Influence in the Korean Equity Market
+### [Market Concentration and Corporate Influence in the Korean Equity Market](Empirical_Finance/Market_Research/Korean_Market_Concentration/)
 
 An empirical investigation of market concentration, corporate risk contributions, index weight constraints, and lead–lag relationships in the Korean equity market.
 

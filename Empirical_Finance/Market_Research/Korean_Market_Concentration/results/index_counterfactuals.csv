@@ -1,0 +1,5 @@
+index,cumulative_price_return_pct,annualized_volatility_pct,maximum_drawdown_pct
+Official KOSPI,260.72,22.68,-43.90
+Unrestricted candidate,257.62,22.71,-43.59
+Individual 5% cap,147.47,20.20,-48.39
+Both firms excluded,91.77,19.75,-51.26
