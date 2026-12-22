@@ -12,8 +12,8 @@ Research on financial data sources, collection methods, coverage, and data quali
 | [Bonds](Bonds/) | Government and corporate bonds | Bond prices, yields, coupons, maturities, reference information |
 | [ETFs](ETFs/) | Domestic and international ETF markets | OHLCV, net asset value (NAV), distributions, fund reference information |
 
-Each category will document relevant data providers, historical coverage, collection methods, validation findings, and limitations.
+Each category documents relevant data providers, historical coverage, collection methods, validation findings, and limitations as evidence becomes available. Offline-tested local workflows include [KIS domestic equity backfill and daily update](Equities/Korea/KIS/) and [OpenDART receipt history](Fundamentals/Korea/OpenDART/). For reproducing datasets without publishing raw observations, see [Data quality and point-in-time guidelines](DATA_QUALITY.md).
 
-**Status:** This section is under development. The table describes the intended research scope, not confirmed data availability or completed validation. No datasets have been published in these pages yet.
+**Status:** Under development. The table describes the intended scope, not confirmed availability or completed live validation. The KIS price collector, OpenDART receipt-metadata collector and Naver response parsers are designed for local use; no raw datasets are published.
 
 [Back to Vermouth Quant Lab](../README.md)

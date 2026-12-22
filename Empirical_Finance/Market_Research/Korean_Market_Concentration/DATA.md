@@ -23,6 +23,6 @@ The original integrated report recorded 52 tests and four subtests passing in pa
 - [Naver Finance](https://stock.naver.com/)
 - [Korea Fair Trade Commission](https://www.ftc.go.kr/)
 
-Raw data, source responses and database extracts are not redistributed. Full reproducibility remains pending data-rights and implementation review.
+Raw data, source responses and database extracts are not redistributed. The portable analysis accepts a locally prepared candidate panel and independent calendar. See [reproduction](REPRODUCTION.md). Full source reconstruction remains pending data-rights and implementation review.
 
 [Back to research](README.md)

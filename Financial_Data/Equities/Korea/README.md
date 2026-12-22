@@ -10,7 +10,7 @@ Official exchange statistics for historical market prices, trading activity, mar
 
 ### [KIS](KIS/)
 
-Authenticated brokerage API for daily and intraday equity prices, including original and adjusted price options on supported endpoints. Historical universe construction requires complementary listing and delisting records.
+Authenticated brokerage API for daily and intraday equity prices, including original and adjusted price options on supported endpoints. The local SQLite [historical backfill and daily update implementation](KIS/) has offline tests; live validation is pending. Historical universe construction requires complementary listing and delisting records.
 
 ### [Naver Finance](Naver_Finance/)
 

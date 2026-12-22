@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm

@@ -1,25 +1,15 @@
 # Academic Notes
 
-Selected learning notes and code implementations in finance, economics, statistics, and machine learning.
+Selected study notes and independent educational implementations in finance, economics, statistics and machine learning.
 
 ## Study Areas
 
-### [Coursework](Coursework/)
+- [Coursework](Coursework/) — university course topics, with explicit course references and separately written exercises.
+- [Textbook Studies](Textbook_Studies/) — book and chapter references with original numerical exercises.
+- [Paper Studies](Paper_Studies/) — algorithm and methodology notes. Empirical financial machine learning replications belong under [Financial Machine Learning](../Financial_Machine_Learning/Paper_Replication/).
 
-Code and study notes developed while taking university courses. Each entry will identify the course title, relevant topics, and implementation scope.
+## Attribution
 
-### Textbook Studies
-
-Independent implementations and exercises based on textbooks. Each entry will identify the book title, author, edition where applicable, and relevant chapters.
-
-### Paper Studies
-
-Notes and educational implementations developed to understand academic papers and algorithms. Empirical financial machine learning replications are organized separately under [Financial Machine Learning](../Financial_Machine_Learning/Paper_Replication/).
-
-## Reference and Attribution
-
-Each study will identify its original course, textbook, or paper, distinguish original implementations from adapted examples, and provide relevant source links and licensing information where applicable.
-
-Study materials will be added after review. Coursework project descriptions may be listed before their code and results are published.
+Original assignments, instructor-provided code, book examples, lecture slides and third-party datasets are not reproduced without permission. Any independently written exercise is distinguished from the original source, and synthetic results are not presented as empirical findings.
 
 [Back to Vermouth Quant Lab](../README.md)

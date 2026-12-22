@@ -9,6 +9,6 @@ The study combines four empirical components:
 
 The fixed-pair comparison uses 1,227 common sessions in 2015–2019 and 954 in 2023 through November 30, 2026. The Top 10 group sample is selected ex post and is not an investable historical membership universe.
 
-This document summarizes the original design. Full implementation and reproducible inputs have not yet been published.
+This document summarizes the original design. The selected daily allocation, concentration, risk decomposition, descriptive temporal diagnostics and return-statistics routines are supplied in this public edition. The complete historical reconstruction, corporate-group inference and forecast pipeline remain unpublished; see [reproduction](REPRODUCTION.md).
 
 [Back to research](README.md)

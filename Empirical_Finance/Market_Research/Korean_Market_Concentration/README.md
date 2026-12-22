@@ -14,7 +14,8 @@ Market concentration and the risk contributions of Samsung Electronics and SK Hy
 - [Methodology](METHODOLOGY.md)
 - [Data and limitations](DATA.md)
 - [Selected aggregate results](results/README.md)
+- [Offline calculation and reproduction guide](REPRODUCTION.md)
 
-The original study was completed within its defined scope. This public edition summarizes the recorded findings; it is not a newly executed replication. Raw data, original figures, operational code and full reproduction inputs are not included pending review of data rights and portability.
+The original study was completed within its defined scope. This public edition summarizes the recorded findings; it is not a newly executed replication. Selected offline analytical code is now available; no new real-market experiment was executed. Raw data, original figures, and full reconstruction inputs remain unpublished.
 
 [Back to Market Research](../README.md)
