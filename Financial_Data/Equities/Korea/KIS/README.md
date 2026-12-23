@@ -1,5 +1,9 @@
 # KIS — Korean Equities
 
+## Arthur Phase 1 Stock — Collection Specification
+
+The [Phase 1 Stock Data Coverage & Collection Specification](PHASE_1_STOCK_DATA_COVERAGE.md) records the broader Arthur research pipeline's eleven Daily/Historical data groups, KIS API/TR and field mapping, current implementation versus collection targets, priority historical reconstruction gaps, KRX supplementation, PIT and delisted-security validation, and deferred dividends. It is a development specification dated December 23, 2026, not evidence of live collection or production acceptance. The standalone public price implementation below remains unchanged.
+
 ## Data Coverage and Research Experience
 
 The official brokerage API supports domestic daily and intraday price queries. The [domestic historical chart example](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/domestic_stock/inquire_daily_itemchartprice/inquire_daily_itemchartprice.py) documents original and adjusted prices and a maximum of 100 observations per request for both real and demo environments. Those parameters apply to this endpoint only.
