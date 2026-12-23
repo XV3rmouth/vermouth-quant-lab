@@ -2,6 +2,10 @@
 
 Research on financial data sources, collection methods, coverage, and data quality, organized by data type and market.
 
+## Arthur collection scope
+
+See the [agreed Arthur collection scope](ARTHUR_COLLECTION_SCOPE.md) for ETF exclusions, sovereign-only individual bonds, and the on-demand Phase 4 intraday boundary. The broader categories below describe source research, not automatic ingestion authorization.
+
 | Data Category | Markets / Coverage | Data Types |
 |---|---|---|
 | [Equities](Equities/) | [South Korea](Equities/Korea/), [United States](Equities/US/), [Japan](Equities/Japan/) | Daily OHLCV, adjusted prices, trading value, market capitalization, shares outstanding, listing and delisting records, corporate actions |
