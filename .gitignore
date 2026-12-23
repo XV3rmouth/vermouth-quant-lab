@@ -1,0 +1,41 @@
+# Local environments and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# User-supplied market inputs, private outputs, local databases and logs
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.zip
+*.parquet
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.h5
+*.npz
+*.npy
+data/
+datasets/
+output/
+outputs/
+artifacts/
+synthetic.json
+my_snapshot.json
+my_authorized_prices.csv
+
+# CSV observations and backtest exports: add only reviewed aggregate outputs explicitly.
+*.csv

@@ -2,6 +2,14 @@
 
 Classical portfolio construction, allocation and risk management.
 
-Research materials will be added after review.
+## [Mean–Variance Portfolio Allocation](Mean_Variance_Allocation/)
+
+**Description**
+
+Compares constrained portfolio weights, simulated portfolios, and the efficient frontier from user-supplied historical returns.
+
+**Conclusion**
+
+The numerical allocation implementation is available; out-of-sample portfolio performance is not established.
 
 [Back to Empirical Finance](../README.md)

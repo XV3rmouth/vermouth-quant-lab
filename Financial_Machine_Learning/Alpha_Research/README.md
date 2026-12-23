@@ -2,7 +2,7 @@
 
 Machine learning for understanding factor effects, return structure and investment signals.
 
-## [Cluster-BasedDecile Analysis](Cluster_Based_Decile_Analysis/)
+## [Cluster-Based Decile Analysis](Cluster_Based_Decile_Analysis/)
 
 **Description**
 
@@ -20,6 +20,6 @@ Investigates whether machine learning can use technical indicators derived from 
 
 **Conclusion**
 
-Pending empirical validation.
+The legacy raw-price performance is invalid; feature calculation code is available and a corrected empirical validation is pending.
 
 [Back to Financial Machine Learning](../README.md)

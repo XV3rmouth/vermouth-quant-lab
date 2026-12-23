@@ -8,13 +8,13 @@ Vermouth Quant Lab is an independent research initiative dedicated to exploring 
 
 This repository aims to share not only research findings but also the methodologies, data collection pipelines, dataset construction procedures, and implementations behind them.
 
-Raw financial datasets are generally not redistributed due to licensing and data usage restrictions. Instead, the repository aims to provide data collection methods, daily update procedures, research code, and empirical results where permitted.
+Raw financial datasets are generally not redistributed due to licensing and data usage restrictions. Instead, the repository aims to provide data collection methods, daily update procedures, research code, and empirical results where permitted. Examples using synthetic data are labeled separately from historical market results. See [reproduction and publication notes](REPRODUCIBILITY.md) for validation scope and data responsibilities.
 
 ## Research Areas
 
 | Research Area | Description |
 |---|---|
-| [Academic Notes](Academic_Notes/) | Selected research notes on finance, economics, and machine learning. |
+| [Academic Notes](Academic_Notes/) | University coursework, textbook exercises, and algorithm studies. |
 | [Applications](Applications/) | Independently developed financial software and simulation tools. |
 | [Empirical Finance](Empirical_Finance/) | Traditional quantitative finance, empirical asset pricing and rule-based investment research. |
 | [Financial Data](Financial_Data/) | Financial data collection, validation, and dataset construction. |
@@ -25,17 +25,17 @@ Raw financial datasets are generally not redistributed due to licensing and data
 
 ### [Market Concentration and Corporate Influence in the Korean Equity Market](Empirical_Finance/Market_Research/Korean_Market_Concentration/)
 
-An empirical investigation of market concentration, corporate risk contributions, index weight constraints, and lead–lag relationships in the Korean equity market.
+An empirical investigation of market concentration, corporate risk contributions, index weight constraints, and lead–lag relationships in the Korean equity market. The existing study documents increasing concentration and sample-dependent trade-offs from index weight constraints; predictive spillover evidence is limited.
 
 ### [Small-Cap Effect in the Korean Equity Market](Empirical_Finance/Factor_Investing/Small_Cap_Effect/)
 
-*Ongoing*
+*Pending Revalidation*
 
 An empirical investigation of the relationship between firm size and subsequent stock returns, with additional analysis of liquidity, extreme observations, and robustness.
 
 ### [Reward Design in Reinforcement Learning for Portfolio Allocation](Financial_Machine_Learning/Portfolio_Management/Reward_Weights_in_DRL/)
 
-*Ongoing*
+*Ongoing — original materials pending publication review*
 
 An investigation of how reward function design influences portfolio allocation, realized risk, and investment performance.
 

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'none'"
+  />
+  <title>Trading Simulator • Market replay</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <strong
+        ><svg width="32" height="25" viewBox="0 0 32 25">
+          <path
+            fill="#60dfc1"
+            d="M0 23 14 1h5L5 23zm10 0L21 6l11 17h-6l-5-8-5 8z"
+          /></svg
+        >TRADING SIMULATOR</strong
+      >
+      <button id="start">New session</button
+      ><button id="sessions">Sessions</button><button id="review">Review</button
+      ><span class="grow"></span><button id="dataset">Import</button
+      ><input hidden type="file" id="file" accept=".json" /><button
+        id="options"
+      >
+        Settings
+      </button>
+    </header>
+    <div id="bar" hidden>
+      <b id="mode"></b
+      ><select id="tf">
+        <option>D</option>
+        <option>W</option>
+        <option>M</option>
+      </select>
+      <button id="reset">Reset</button><button id="sync">Sync</button
+      ><button id="studies">Indicators</button><button id="focus">Expand</button
+      ><button id="capture">Capture</button> <span class="grow"></span
+      ><input type="date" id="jump" /><b id="today"></b
+      ><span id="playback"
+        ><button id="play">▶︎</button
+        ><select id="speed">
+          <option>1×</option>
+          <option>2×</option>
+          <option>5×</option></select
+        ><button id="five">+5</button><button id="twenty">+20</button
+        ><button class="primary" id="next">Next day →</button></span
+      >
+    </div>
+    <main>
+      <section id="welcome">
+        <small>TRADING SIMULATOR　 /　 OFFLINE　 /　 PUBLIC PREVIEW</small>
+        <h1>Market replay</h1>
+        <p>Explore historical charts and practice trading at your own pace.</p>
+        <button class="primary" id="choose">Import dataset</button>
+        <span> &nbsp; .json</span>
+        <p id="status">Market data stays on this device.</p>
+      </section>
+      <aside hidden id="tools">
+        <button title="Pan" data-tool="Pan">✥</button
+        ><button title="Trend line · T" data-tool="Trend">╱</button
+        ><button title="Horizontal · H" data-tool="Horizontal">─</button
+        ><button title="Vertical · V" data-tool="Vertical">│</button>
+        <input type="color" title="Line color" id="ink" /><input
+          type="number"
+          id="weight"
+          title="Width"
+          min="1"
+          max="8"
+        />
+        <button id="undo" title="Undo">↶</button
+        ><button id="redo" title="Redo">↷</button
+        ><button id="remove" title="Delete">×</button
+        ><button id="clear" title="Clear chart">⌫</button
+        ><button id="show" title="Show drawings">◉</button>
+      </aside>
+      <div id="grid" hidden></div>
+    </main>
+    <footer hidden id="bottom">
+      <button id="fold">▾</button><span id="summary" class="grow"></span
+      ><button id="orders">Orders</button
+      ><button id="buy" class="primary">Buy</button
+      ><button id="sell">Sell</button><button id="end">End session</button>
+    </footer>
+    <dialog id="modal"></dialog>
+    <div id="toast" hidden></div>
+    <script src="vendor/html-to-image.js"></script>
+    <script src="market.js"></script>
+    <script src="engine.js"></script>
+    <script src="chart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
