@@ -8,7 +8,7 @@ Research on Korean equity prices, historical security universes, trading activit
 
 ### [KRX](KRX/README.en.md)
 
-Official exchange statistics for historical market prices, trading activity, market capitalization, shares outstanding and security universe reconstruction. Historical adjusted-price availability requires further review.
+Official exchange statistics for historical market prices, trading activity, market capitalization, listed shares and security universe reconstruction. [Official FSC API daily-screen and historical collectors](KRX/README.en.md) implement collection of reported unadjusted prices, activity, capitalization and listed shares from 2020 onward, with offline tests. Adjusted prices are unavailable, publication is next business day, and live response and delisting-coverage validation are pending. No KRX web scraping is used.
 
 ### [KIS](KIS/README.en.md)
 
