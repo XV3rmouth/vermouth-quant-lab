@@ -4,6 +4,10 @@
 
 Research on Korean equity prices, historical security universes, trading activity, and corporate actions.
 
+## Current Implementation Scope (2026-12-27)
+
+For now, Korean equity price collection code is limited to **KIS, FSC, Naver Finance and Yahoo Finance (yfinance)**. KIS and FSC are official API routes subject to applicable terms; Naver and Yahoo remain research references with no established automated-collection authorization, not approved operational sources. Other brokerage APIs are outside the current implementation scope due to overlapping functionality, separate accounts and permissions, and independent validation needs.
+
 ## Primary Data Sources
 
 ### [Financial Services Commission (FSC)](FSC/README.en.md)
@@ -28,6 +32,8 @@ Shared research reference for Korean individual-equity Historical and regional D
 [KRX](KRX/README.en.md) is excluded from direct automated collection as of December 27, 2026. Its website prohibits automated collection and the legacy Open API is scheduled to close; free direct access is documented as manual viewing and official file downloads.
 
 [KIND](https://kind.krx.co.kr/) provides listing and delisting information, corporate-action disclosures and market notices. It is a complementary reference rather than a primary equity price source.
+
+[FnGuide/CompanyGuide](https://comp.fnguide.com/) is classified only as a manual-reading reference and excluded from new VQL collector implementation and publication. [FnGuide's December 8, 2026 terms revision notice](https://help-fnguide.fnguide.com/ko/articles/%EC%A0%95%EC%B1%85-%EC%9D%B4%EC%9A%A9%EC%95%BD%EA%B4%80-%EA%B0%9C%EC%A0%95-%EC%95%88%EB%82%B4-20261208-d8700b51) specifies restrictions on unauthorized extraction, database construction and AI training. The free CompanyGuide's specific applicable terms and technical blocking status remain unverified; do not automate collection without applicable permission. FnSpace is an official paid financials and consensus API but currently states that individual equity prices are unavailable. This decision does not delete existing Noah code.
 
 ## Data Validation
 
