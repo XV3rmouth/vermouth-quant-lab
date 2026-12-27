@@ -42,7 +42,7 @@ Vermouth Quant Lab은 실증 분석, 통계적 검증, 재현 가능한 계산 �
 
 ### [강화학습 기반 포트폴리오 배분의 보상함수 설계](Financial_Machine_Learning/Portfolio_Management/Reward_Weights_in_DRL/)
 
-*진행 중 — 원본 자료 공개 검토 대기*
+*진행 중*
 
 보상함수 설계가 포트폴리오 배분, 실현 위험 및 투자 성과에 미치는 영향을 연구합니다.
 

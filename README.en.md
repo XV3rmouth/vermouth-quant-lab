@@ -39,7 +39,7 @@ An empirical investigation of the relationship between firm size and subsequent 
 
 ### [Reward Design in Reinforcement Learning for Portfolio Allocation](Financial_Machine_Learning/Portfolio_Management/Reward_Weights_in_DRL/README.en.md)
 
-*Ongoing — original materials pending publication review*
+*Ongoing*
 
 An investigation of how reward function design influences portfolio allocation, realized risk, and investment performance.
 
