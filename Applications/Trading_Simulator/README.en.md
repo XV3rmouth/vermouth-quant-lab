@@ -6,7 +6,7 @@ Practice buying and selling against historical price charts, one trading day at 
 
 The application places no real orders and provides no trade recommendations. It requires neither a brokerage account nor an external database. Once a dataset is prepared, replay works offline.
 
-**Current version: 0.2.0-rc.11 (release candidate).** Actual data retrieval and simulation-engine checks have passed; Windows desktop acceptance is pending.
+**Current version: 0.2.0-rc.12 (release candidate).** Actual data retrieval and simulation-engine checks have passed; Windows desktop acceptance is pending.
 
 [Download Windows ZIP](Dune-Windows.zip) · [SHA-256](Dune-Windows.zip.sha256) · [Quick-start checklist (Korean)](START_KO.txt)
 
@@ -47,20 +47,20 @@ If you already have a compatible dataset, skip the data preparation step. The ap
 | --- | --- |
 | Data source | Yahoo Finance via yfinance |
 | Instruments | User-selected stocks and exchange-traded funds (ETFs), up to 50 |
-| Markets | South Korea, United States and Japan, subject to identity, exchange and currency validation |
-| Ticker examples | Samsung Electronics 005930.KS, Apple AAPL, Toyota 7203.T |
+| Markets | No fixed country allowlist; subject to instrument, exchange, currency, timezone and price validation |
+| Ticker examples | Samsung Electronics 005930.KS, Apple AAPL, Vodafone VOD.L, Tencent 0700.HK, BHP BHP.AX |
 | Frequency | Daily bars (weekly and monthly charts derived from daily data) |
 | Request dates | January 1, 2010 through the previous UTC day, inclusive |
-| Minimum history | At least 62 consecutive valid daily bars per instrument; longer sessions require more data |
+| Minimum history | At least 62 valid daily bars per instrument; longer sessions require more data |
 
-Not every country, asset class or symbol listed by Yahoo Finance is supported. Search depends on the provider; Korean or Japanese names may return no results. Use an English name or exact ticker and check the listing. Full history for the requested date range is not guaranteed.
+There is no fixed country allowlist, but a stock or ETF must pass the application’s identity and data checks. Forex, futures, indices and cryptocurrencies are outside scope. Search depends on the provider; Korean or Japanese names may return no results. Use an English name or exact ticker and check the listing. Full history for the requested date range is not guaranteed.
 
 ## Data and simulation limitations
 
 - No actual market prices are bundled with the source or ZIP. Users retrieve authorized data and store it locally. yfinance is not an official Yahoo product. Consult the [yfinance project](https://github.com/ranaroussi/yfinance) and [Yahoo terms](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html). Data access and redistribution rights are separate from the software license.
 - Simulated open, high, low and close prices are rescaled by the adjusted-close/close ratio. Dividends and splits are not applied again; exchange rates are not modeled. New sessions use virtual prices normalized to 100 at the start.
-- Missing or invalid sessions and suspicious price discontinuities break continuous runs. The longest valid run per instrument is retained. Genuine price jumps can also be excluded; review the coverage report.
-- Daily-bar execution does not reconstruct actual intraday sequencing, fill availability, historical broker fees/taxes or a point-in-time investment universe. Practice results are not actual investment performance or statistical backtest evidence.
+- Where an independent calendar is available, missing or invalid sessions and suspicious price discontinuities break continuous runs. For unmapped exchanges, only provider-observed dates are used; missing trading sessions cannot be independently verified. Invalid observed rows and gaps longer than seven calendar days break runs. The longest valid run per instrument is retained. Genuine price jumps can also be excluded; review the coverage report.
+- New exchanges default to an illustrative 0.1% each side and zero separate tax, adjustable in Settings. Daily-bar execution does not reconstruct actual intraday sequencing, fill availability, historical broker fees/taxes or a point-in-time investment universe. Practice results are not actual investment performance or statistical backtest evidence.
 
 Data and practice records are stored locally. Keep the same browser profile and extraction path; deleting browser storage, using a private window or moving the folder can make prior records unavailable. CSV is not a complete backup.
 
@@ -68,7 +68,7 @@ Data and practice records are stored locally. Keep the same browser profile and 
 
 [Design and calculation rules](DESIGN.md) · [Verification record and remaining checks](VERIFICATION.md)
 
-Full source, tests and the Windows package are available in this repository. Actual-data checks covered six instruments and a 129-step shared portfolio, plus a separate three-instrument, 60-step session. Automated regression checks passed. Windows first launch, calendar interaction, browser record restoration, display scaling and clipboard remain unverified.
+Full source, tests and the Windows package are available in this repository. Actual-data checks covered 14 global instruments and 54 shared portfolio steps; a newly generated legacy rc.11 six-instrument snapshot passed 129 steps on the updated engine. Automated regression checks passed. Windows first launch, calendar interaction, browser record restoration, display scaling and clipboard remain unverified.
 
 From the full source directory (not the extracted portable package):
 

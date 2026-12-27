@@ -1,3 +1,15 @@
+# Release candidate 0.2.0-rc.12
+
+**GLOBAL_LIVE_ENGINE_PASS / DESKTOP_PENDING.** Removed the fixed country allowlist for Yahoo equities and ETFs. Provider identity and daily price validation remain mandatory. Unmapped exchanges use provider-observed dates with explicit missing-session limitations; universal coverage is not guaranteed. New exchange fees are illustrative and adjustable.
+
+- Reconstructed the earlier rc.12 candidate from rc.11 and the recorded implementation changes after loss of the execution workspace. Repeated the automated and actual-data checks on the restored source.
+- Actual 2024 dataset: VOD.L, 0700.HK, BHP.AX, SHOP.TO, AIR.PA, RELIANCE.NS, 2330.TW, VALE3.SA, SIE.DE, AAPL, 005930.KS, 7203.T, SPY, VUSA.L. All 14 passed, including London-listed ETF VUSA.L. Thirteen used reference calendars; RELIANCE.NS used observed dates. Search for Vodafone returned international listings.
+- All 14 individual accounting, indicators and 54 shared portfolio advances (the full reported common window) passed. A newly generated rc.11 six-instrument Yahoo snapshot also passed 129 shared advances on rc.12. Actual prices and coverage reports remain local.
+- Python: 26 core tests passed, one optional browser smoke skipped. JavaScript: 16 regression groups passed. Independent indicator comparisons: 13 passed. Public repository additionally retains three CSV-converter tests.
+- Windows GUI, launcher and browser acceptance remain pending; this is not empirical price accuracy or actual trade execution verification.
+
+---
+
 # Release candidate 0.2.0-rc.11 · 2026-12-27
 
 **LIVE_SEARCH_AND_ENGINE_PASS / DESKTOP_PENDING.** Based on rc.10. Added explicit company/ETF name search, selectable result table, exact identity preview and confirmation, and bounded date picker. Engine, replay UI, stored format and prior DB removal unchanged. No automatic search, external uploads or raw data included.

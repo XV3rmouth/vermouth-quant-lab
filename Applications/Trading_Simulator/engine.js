@@ -7,6 +7,11 @@ const initialCosts = {
 function session(assets, day, cash, version) {
   if (!(cash > 0 && Number.isFinite(cash))) throw Error("Check capital");
   let ids = assets.map((a) => a.id);
+  const costs = structuredClone(initialCosts);
+  for (const a of assets) {
+    if (/^X-[A-Z0-9]{1,12}$/.test(a.market) && !Object.hasOwn(costs, a.market))
+      costs[a.market] = [10, 0, 0, 0]; // illustrative, not a historical fee schedule
+  }
   return {
     id: crypto.randomUUID(),
     version,
@@ -19,8 +24,8 @@ function session(assets, day, cash, version) {
     orders: [],
     log: [],
     curve: [[day, cash]],
-    costs: structuredClone(initialCosts),
-    benchmarkCosts: { costs: structuredClone(initialCosts), legacy: false },
+    costs,
+    benchmarkCosts: { costs: structuredClone(costs), legacy: false },
     seq: 0,
     lines: {},
     orderCap: 1000000,
@@ -45,7 +50,8 @@ function ensureBenchmark(s) {
 }
 function setSessionCosts(s, costs, useTax) {
   if (s.ended || s.review) throw Error("Read-only session");
-  if (Object.keys(initialCosts).some((m) => !Array.isArray(costs[m]) ||
+  if (Object.keys(costs).length !== Object.keys(s.costs).length ||
+      Object.keys(s.costs).some((m) => !Object.hasOwn(costs, m) || !Array.isArray(costs[m]) ||
       costs[m].length !== 4 || costs[m].some((x) => !Number.isFinite(x) || x < 0 || x > 1000)))
     throw Error("Check fees");
   const next = structuredClone(costs);
