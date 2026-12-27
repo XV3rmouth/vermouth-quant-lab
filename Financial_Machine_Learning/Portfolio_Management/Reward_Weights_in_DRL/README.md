@@ -1,23 +1,22 @@
-# Reward Weights in Reinforcement Learning for Portfolio Allocation
+**한국어** | [English](README.en.md)
 
-## Description
+# 강화학습 포트폴리오 배분의 보상 가중치
 
-The first research question of a collaborative undergraduate research project investigates how changing the relative importance of return and downside risk in a PPO reward function affects learned portfolio allocations and realized investment outcomes.
+## 설명
+학부 공동연구 프로젝트의 첫 연구 질문은 PPO 보상함수에서 수익률과 하방위험의 상대적 중요도 변화가 학습 포트폴리오 및 실현 투자 결과에 미치는 영향을 조사하는 것입니다.
 
-## Research Design
-
-The reward combines normalized return and normalized downside semivariance:
+## 연구 설계
+정규화 수익률과 정규화 하방준분산을 결합합니다.
 
 $$R_t=(1-\beta)\widetilde{r}_t-\beta\widetilde{DSV}_t$$
 
-The original design compares beta values of 0, 0.25, 0.5, 0.75 and 1, using a DJIA 30 equity universe, long-only allocation, weekly rebalancing, a 10-basis-point transaction cost assumption and downside semivariance calculated from five-minute returns. The main experimental design uses ten walk-forward folds and ten seeds per weight, with an equal-weight benchmark.
+기존 설계는 beta 0, 0.25, 0.5, 0.75, 1을 비교하며, DJIA 30 종목군, 매수 전용 배분, 주간 리밸런싱, 거래비용 10bp, 5분 수익률 기반 하방준분산을 사용합니다. 본실험은 가중치별 10개 워크포워드 구간과 10개 시드, 동일가중 벤치마크를 사용합니다.
 
-The primary hypothesis is that increasing the downside-risk weight tends to reduce realized downside risk, without requiring strict monotonicity. Return, Sharpe ratio and maximum drawdown are also evaluated; no directional hypothesis is imposed on these measures.
+주 가설은 엄격한 단조성을 요구하지 않고 하방위험 가중치 증가에 따라 실현 하방위험이 감소하는 경향이 있다는 것입니다. 수익률, 샤프비율, 최대낙폭을 평가하며 이 지표에는 방향성 가설을 설정하지 않습니다.
 
-## Conclusion
+## 결론
+실험은 진행했으나 최종 수치와 통계 해석은 검토 대기로 공개하지 않습니다. 첫 연구 질문은 후속 보상함수 비교 제안과 구분합니다.
 
-Experiments have been conducted, but final numerical results and statistical interpretation are not published here pending review. The first research question is distinguished from subsequent proposed reward-function comparisons.
+공동연구 코드, 원천 데이터 및 원본 보고서는 배포하지 않습니다. 추가 공개는 공동연구자 동의와 실험 근거 검토가 필요합니다.
 
-No collaborative source code, raw data or original report is distributed here. Further publication requires contributor consent and review of the experimental evidence.
-
-[Back to Portfolio Management](../README.md)
+[포트폴리오 관리로 돌아가기](../README.md)

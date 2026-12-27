@@ -1,15 +1,14 @@
-# Neural Network-Based Default Probability Estimation
+**한국어** | [English](README.en.md)
 
-## Description
+# 신경망 기반 부도확률 추정
 
-A university coursework project on neural network-based default probability estimation and credit risk assessment.
+## 설명
+신경망을 활용한 부도확률 추정 및 신용위험 평가 대학 과제입니다.
 
-## Research Materials
+## 연구 자료
+원본 과제 검토 후 과목 출처, 데이터셋, 모형 명세, 평가 방법 및 구현을 문서화할 예정입니다.
 
-Course reference, dataset, model specification, evaluation methods and implementation will be documented after reviewing the original assignment.
+## 결론
+원본 실험 결과 검토 대기 중입니다. 현재 성과 주장이나 원본 과제 파일·코드는 공개하지 않습니다.
 
-## Conclusion
-
-Pending review of the original experimental results. No performance claims, original coursework files or source code are published yet.
-
-[Back to Coursework](../README.md)
+[대학 강의로 돌아가기](../README.md)

@@ -1,13 +1,13 @@
-# Equities
+**한국어** | [English](README.en.md)
 
-Equity prices, trading activity, security coverage, and corporate actions.
+# 주식
 
-## Markets
+주가, 거래활동, 종목 커버리지 및 기업행사.
+## 시장
+- [한국](Korea/)
+- [미국](US/)
+- [일본](Japan/)
 
-- [Korea](Korea/)
-- [United States](US/)
-- [Japan](Japan/)
+이 분류의 연구 자료는 아직 공개하지 않았습니다.
 
-Research materials have not yet been published in this section.
-
-[Back to Financial Data](../README.md)
+[금융 데이터로 돌아가기](../README.md)

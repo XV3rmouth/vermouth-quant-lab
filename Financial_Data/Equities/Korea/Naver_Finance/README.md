@@ -1,93 +1,79 @@
-# Naver Finance — Korean Equities
+**한국어** | [English](README.en.md)
 
-Two local Python collection workflows are provided: a single-security historical series and a latest-completed-trading-day market screen. They reuse the existing chart parser and the daily-price pagination and reconciliation approach from prior research. No trading, database, scheduler, personal configuration, credentials, or raw observations are included.
+# 네이버 금융 — 한국 주식
 
-## Installation
+로컬 Python 수집 코드 두 가지를 제공합니다. 개별 종목의 지정 기간 과거 데이터(Historical)와 최근 확정 거래일의 전체 제공처 등재 종목 스크리닝(Daily Screen)입니다. 기존 차트 파서 및 일별 시세 페이지 분할·대사 방식을 활용했습니다. 거래, DB, 스케줄러, 개인 설정, 인증정보, 원천 데이터는 포함하지 않습니다.
 
-Python 3.10+ (tested offline with 3.12). From this directory:
-
+## 설치
+Python 3.10 이상(3.12에서 오프라인 테스트). 이 폴더에서 실행합니다.
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
+네트워크 진입점은 네이버 웹 서비스 인터페이스이며 **공식 문서화된 공개 시장 데이터 API가 아닙니다.** 이 프로젝트는 접근·자동화·데이터 이용 권한을 확인하지 않았습니다. 예시의 `--authorized`는 요청 및 이용 권한이 있다는 운영자의 명시적 확인일 뿐 권한을 부여하지 않습니다. [네이버 이용약관](https://policy.naver.com/policy/service.html), 해당 데이터 제공처 권리 및 [서비스 면책 고지](https://policy.naver.com/policy/disclaimer.html)를 확인하세요. 허가 없이는 원천 데이터를 재배포하지 않습니다. 로그인 모방, 접근제어 우회, 프록시 순환, 브라우저 사칭, 병렬 요청 집중, 접근 거부·제한 후 재시도는 하지 않습니다. 요청은 순차적으로 최소 1초 간격을 둡니다.
 
-The network entry points use Naver web-service interfaces, **not a documented public market-data API**. Access, automation and data-use authorization have not been established by this project. The examples require `--authorized` as an explicit acknowledgement that the operator has permission for the intended requests and use. It does not grant permission. Check the [Naver terms](https://policy.naver.com/policy/service.html), applicable data-provider rights and [service disclaimer](https://policy.naver.com/policy/disclaimer.html). Do not redistribute raw data without permission. There is no login simulation, access-control bypass, proxy rotation, browser impersonation, parallel request burst, or retry on access denial or throttling. Requests are sequential, at least one second apart.
-
-## 1. Historical — one security and date range
-
+## 1. Historical — 개별 종목 및 지정 기간
 ```bash
 python historical.py 005930 2020-01-01 2025-12-31 samsung_history.csv --authorized
 ```
+입력 기간은 양 끝을 포함하고 종목코드의 앞자리 0을 보존합니다. 날짜순으로 원천 보고 OHLCV, 원 단위 거래대금, 정규장 종가, 별도 네이버 최종 종가 및 기존 차트 수정종가를 출력합니다. 과거 시가총액은 **의도적으로 제외**합니다. 현재 주식수로 과거 시총을 역산할 수 없습니다.
 
-Input dates are inclusive, and security codes retain their leading zeros. Output is sorted by date. Columns include raw reported OHLCV, transaction value in KRW, regular-session close, the separate Naver final close, and the legacy adjusted close. Historical market capitalization is **intentionally excluded**: Naver's current market capitalization cannot be projected backward using today's share count.
+날짜 내림차순 페이지 및 보고 건수를 사용하고 날짜 중복, 페이지 순서 불안정, 페이지 한도에 따른 잘림을 확인합니다. 독립 기존 차트를 날짜와 코드 기준으로 정확히 결합하며 단일 원천에만 있는 날짜를 보존하고 누락 필드를 표시합니다. 가격을 임의 생성하지 않습니다. 원천 역사보다 이른 시작일은 짧은 결과를 반환할 수 있으며 거래소 달력 전체 커버리지를 보장하지 않습니다. 당일 봉은 KST 20:15 이전에 거부합니다.
 
-The collector follows date-descending pages with the reported count and checks for duplicate dates, unstable page order, and page-limit truncation. It joins the independent legacy chart by exact date and code, retains source-only dates and marks missing fields rather than inventing prices. A requested start before the available source history may return a shorter series; no exchange-calendar coverage guarantee is implied. Today's returned bar is rejected before 20:15 KST.
-
-## 2. Daily Screen — latest completed trading date
-
-First check a small subset in an environment with permitted access:
-
+## 2. Daily Screen — 최근 확정 거래일
+허가된 환경에서 먼저 소규모 테스트를 수행합니다.
 ```bash
 python daily_screen.py sample.csv --sample-size 3 --authorized
 ```
-
-For the provider's complete domestic individual-stock listing:
-
+제공처의 전체 국내 개별 주식 목록:
 ```bash
 python daily_screen.py daily_screen.csv --authorized
 ```
+마감된 KOSPI·KOSDAQ 지수 날짜가 일치해야 하며 해당일이 오늘이면 KST 20:15 이후여야 합니다. 네이버 개별 주식 목록을 순회하고 보고된 총수와 중복 페이지를 확인합니다. 현재 KOSPI·KOSDAQ의 시가총액 목록과 종목별 해당일 가격·독립 수정주가 차트를 결합합니다. 저장 직전 시장 기준일을 재확인하여 서로 다른 거래일이 혼합되지 않게 합니다. 과거 종목군이 아닌 스냅샷입니다. 전체 실행은 보수적인 요청 간격에서 수 시간 걸릴 수 있으며 진행률과 ETA를 출력합니다. 해당 요청량의 허가 없이 전체 스캔을 실행하지 마세요.
 
-The script requires matching, closed KOSPI and KOSDAQ index dates; if the date is today it must be at least 20:15 KST. It enumerates Naver's individual-stock listing, checks the reported total and rejects duplicate pages. It joins Naver's current KOSPI/KOSDAQ market-cap listing and fetches the requested date for each security, including the independent adjusted chart. Before writing, it rechecks the market anchor to avoid mixing trading dates. This is a market snapshot, not a historical universe. A full run can take hours at the conservative interval; progress and ETA are printed. Do not run a full scan unless you have permission for that volume of requests.
+동일 날짜 가격 또는 시총이 없어도 열거한 종목은 모두 출력에 남깁니다. ETF/ETN이 아닌 개별주식 엔드포인트 기준입니다. KONEX, 거래정지, 우선주 및 신규상장 등을 포함한 완전한 거래소 커버리지는 독립적으로 확인하지 못했습니다. 시총 조회는 KOSPI·KOSDAQ만 해당하고 다른 종목은 결측 시총 및 상태와 함께 보존합니다. **완전한 KRX 종목군을 의미하지 않습니다.** 샘플은 별도 표시하며 완전한 스크린으로 보고하지 않습니다.
 
-All enumerated securities remain in the output even if they have no same-date observation or capitalization. The individual-stock endpoint is used rather than the ETF/ETN list. Its complete exchange coverage, including KONEX, suspended securities, preferred shares and recently listed securities, has not been independently established. The market-cap lookup only covers KOSPI and KOSDAQ; other listed securities are retained with missing capitalization and a status. This is **not a claim of an exhaustive KRX universe**. A sample is labeled and never reported as a complete screen.
-
-### Fields and price definitions
-
-| Field | Basis |
+### 출력 필드 및 가격 정의
+| 필드 | 기준 |
 |---|---|
-| `date`, `code` | Korean trading date and Naver domestic security code |
-| `open`, `high`, `low`, `volume`, `trading_value` | Reported by the daily-price interface; turnover is the raw numeric field, not an estimate from price × volume |
-| `close` | `regularMarketClosingPrice`, the separately reported regular-market close |
-| `final_close` | `closingPrice`, Naver's final close, potentially including after-market trades |
-| `adjusted_close` | Legacy chart close, as returned; split adjustment has prior evidence, and dividend-total-return adjustment is unverified |
-| `price_basis`, `adjusted_close_basis` | Explicit source/price-basis labels; adjusted close is not represented as an adjusted regular-session close |
-| `market_cap` (screen only) | Raw KRW market capitalization from `marketValueRaw`; current snapshot, never multiplied from current shares and past price |
-| `market_cap_basis`, `market_cap_snapshot_at` | Matching regular/final quote basis, whether quote date was reported, and KST snapshot time; absent dates rely on the closed market anchor and exact quote match |
-| `status` | `ok` means expected fields were received, not certified accuracy. Non-ok rows identify missing or inconsistent values. |
-| `universe_scope` (screen only) | Provider individual-stock listing or explicit sample |
+| `date`, `code` | 한국 거래일 및 네이버 국내 종목코드 |
+| `open`, `high`, `low`, `volume`, `trading_value` | 일별 시세 응답 원본. 거래대금은 가격×거래량 추정이 아닌 숫자 필드 |
+| `close` | `regularMarketClosingPrice`, 별도 보고 정규장 종가 |
+| `final_close` | `closingPrice`, 시간외 거래를 포함할 수 있는 네이버 최종 종가 |
+| `adjusted_close` | 기존 차트가 반환한 종가. 분할 조정 근거는 있으나 배당 총수익 조정은 미검증 |
+| `price_basis`, `adjusted_close_basis` | 명시적 원천·가격 기준. 수정종가가 정규장 수정종가라고 표시하지 않음 |
+| `market_cap` (스크린 전용) | `marketValueRaw` 원 단위 현 시점 시총. 현재 주식수와 과거 가격을 곱한 값이 아님 |
+| `market_cap_basis`, `market_cap_snapshot_at` | 정규장·최종 호가 기준 일치, 호가 날짜 보고 여부 및 KST 스냅샷 시각. 날짜 미보고 시 마감 기준·정확한 호가 일치에 의존 |
+| `status` | `ok`는 예상 필드 수신이며 정확성 인증 아님. 그 외는 누락·불일치 |
+| `universe_scope` (스크린 전용) | 제공처 개별주식 목록 또는 명시적 샘플 |
 
-The earlier corporate-action comparison established that the legacy chart adjusts for splits and that its recent close could match Naver's final (rather than regular) close. It did **not** establish total-return adjustment, PIT revision history, or regular-session-only OHLCV. A prior cross-source check also identified occasional high-price differences. These columns are not certified exchange-regular-session bars and should remain distinct from KRX/KIS data. A same-day legacy/final-close discrepancy is flagged in the daily screen. Missing regular-market close is never replaced with the final close, and market caps with mismatched/stale quotes are not filled.
+기존 기업행사 비교에서 차트의 분할 조정 및 최근 종가가 정규장 종가가 아닌 네이버 최종 종가와 일치할 수 있음을 확인했습니다. 총수익 조정, PIT 정정 이력, 정규장 전용 OHLCV는 검증하지 못했습니다. 기존 원천 간 비교에서도 간헐적인 고가 차이를 확인했습니다. 거래소 정규장 봉 인증값이 아니므로 KRX/KIS 데이터와 구분해야 합니다. 당일 기존 차트·최종 종가 불일치는 스크린에서 표시합니다. 정규장 종가 누락을 최종 종가로 대체하거나 오래된·불일치 호가의 시총을 채우지 않습니다.
 
-The market list's reported date, when present, must match the selected date. Otherwise a close-price match is a weaker snapshot association, not independent proof of date or official regular-session capitalization. Market caps are retained as exact integer KRW values; rounded human-readable amounts are not treated as exact. Use an independently verified exchange data source when exact PIT capitalization, calendar coverage or historical market membership is required.
+시장 목록의 날짜가 있다면 선택일과 일치해야 합니다. 날짜가 없을 때 가격 일치는 더 약한 스냅샷 연계 근거이지 날짜 또는 공식 정규장 시총에 대한 독립 증명이 아닙니다. 시총은 원 단위 정확한 정수로 보존하고 반올림된 표시 금액은 정확값으로 간주하지 않습니다. 정확한 PIT 시총, 거래일 커버리지 또는 과거 종목군이 필요하면 독립 검증 거래소 원천을 활용하세요.
 
-### Exit codes and controls
-
-| Code | Meaning |
+### 종료 코드 및 제어
+| 코드 | 의미 |
 |---|---|
-| 0 | Collection finished and expected fields were present; provider coverage and definitions remain uncertified |
-| 1 | Provider failure, invalid structure, unstable pagination, request budget or date-anchor failure; no replacement CSV written |
-| 2 | CSV saved with missing/inconsistent rows, or an explicitly requested sample |
+| 0 | 수집 종료 및 예상 필드 수신. 커버리지와 정의는 미인증 |
+| 1 | 제공처 실패, 잘못된 구조, 불안정한 페이지, 요청 한도 또는 기준일 실패. 기존 CSV 교체 없음 |
+| 2 | 누락·불일치 행이 있는 CSV 저장 또는 명시적 샘플 |
 
-Both entry points permit `--delay` (minimum 1 second), `--timeout`, `--max-requests`, and explicit `--chart legacy|finance` source selection. The legacy chart is the default inherited interface; the alternative is available as a separate candidate and is never silently substituted after a failure. The historical command also accepts `--max-pages`. Outputs are written atomically; a failed run does not replace an existing output. Inspect the status column and exit code before using any result.
+두 진입점 모두 `--delay`(최소 1초), `--timeout`, `--max-requests`, 명시적 `--chart legacy|finance` 원천 선택을 지원합니다. 기존 차트가 기본이며 대안은 별도 후보로, 실패 후 자동 대체하지 않습니다. Historical은 `--max-pages`도 지원합니다. 원자적 파일 저장을 사용하여 실패 시 기존 파일을 교체하지 않습니다. 결과 이용 전 상태 열과 종료 코드를 확인합니다.
 
-## Existing offline parsers
-
-The original commands remain available for lawfully obtained snapshots, without network calls:
-
+## 기존 오프라인 파서
+적법하게 확보한 스냅샷을 네트워크 없이 처리하는 기존 명령입니다.
 ```bash
 python backfill.py chart.txt 005930 2020-01-01 2025-12-31 chart_prices.csv
 python daily_update.py daily.html 005930 daily_prices.csv
 ```
+기존 OHLCV 전용 스키마를 유지하며 수정 기준·세션 대사 없이 독립 시계열을 혼합하지 않습니다.
 
-These legacy scripts retain their original OHLCV-only schema; their independent output series should not be mixed without adjustment/session reconciliation.
+## 검증 상태 및 한계
+- 합성 오프라인 테스트: 기존 파서 두 개, 정확 정수, 페이지 중복·건수·한도, 단일 원천 날짜, 결측, 시총·날짜·호가 일치, 시장 기준일 전환, 요청 승인·거부, 원자적 저장을 검증합니다.
+- 일별 페이지 응답 구조, 정규장·최종 종가 차이, 분할 조정은 기존 조사에 근거합니다. 개별주식 및 시총 어댑터는 공개 설명의 웹 응답 구조를 사용합니다. **이 개발 환경에서 실제 응답과 전체 시장 실행을 검증하지 않았습니다.** 허가된 소규모 샘플과 최신 스키마 검증부터 수행하세요. 이번 변경에서 라이브 수집 또는 외부 데이터 재배포는 하지 않았습니다.
+- 생존편향은 주요 한계: 현재 상장 종목만으로 과거 시장 종목군이나 가용하지 않은 상장폐지 종목을 복원할 수 없습니다.
+- 웹 응답 구조는 예고 없이 변경될 수 있습니다. 거부·제한된 요청을 다른 엔드포인트나 신원으로 재시도하지 않습니다.
 
-## Validation status and limitations
+참고: [네이버 금융](https://stock.naver.com/), [국내 웹 서비스 엔드포인트 공개 설명](https://github.com/dd3ok/naverstock-api-skill/blob/main/references/api-domestic.md), [marketValueRaw 단위 공개 보고](https://github.com/Haweee47/custom-stock-analyst/blob/main/CLAUDE.md). 커뮤니티 설명은 공식 권한이나 정확성 보장이 아닙니다.
 
-- Offline synthetic tests cover both legacy parsers, exact integer fields, page overlap/count/limit, source-only dates, missing fields, capitalization/date/quote matching, market-anchor rollover, request authorization and denial, and atomic CSV output.
-- The daily-price paging schema, regular-vs-final close distinction and split-adjustment behavior draw on prior research. The individual-stock and capitalization listing adapters use publicly described web-response contracts; **live responses and full-market execution have not been verified in this development environment**. Run a permitted small sample first and inspect current schemas before relying on the collectors. No live market collection or external data redistribution was performed for this change.
-- Survivorship bias remains a major limitation: historical use of currently listed companies cannot reconstruct a historical market universe or recover unavailable delisted securities.
-- Web response contracts can change without notice. Do not retry a denied or rate-limited request via another endpoint or identity.
-
-References: [Naver Finance](https://stock.naver.com/), [public description of domestic web-service endpoints](https://github.com/dd3ok/naverstock-api-skill/blob/main/references/api-domestic.md), [public report on marketValueRaw units](https://github.com/Haweee47/custom-stock-analyst/blob/main/CLAUDE.md). These community descriptions are not official authorization or a guarantee of correctness.
-
-[Back to Korean Equities](../README.md)
+[한국 주식으로 돌아가기](../README.md)

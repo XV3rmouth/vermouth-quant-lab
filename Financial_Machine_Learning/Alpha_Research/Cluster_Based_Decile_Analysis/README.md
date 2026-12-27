@@ -1,19 +1,18 @@
-# Cluster-Based Decile Analysis of Value and Size Strategies in the Korean Equity Market
+**한국어** | [English](README.en.md)
 
-**Status: Under Revision**
+# 한국 주식시장에서 가치 및 규모 전략의 군집 기반 10분위 분석
 
-## Overview
+**상태: 수정 중**
 
-This study examines whether traditional equity strategies differ not only in average returns but also in the dependence structure of their decile portfolio returns. It originated as a collaborative research submission to the first economics and finance research competition at Hanyang University.
+## 개요
+전통 주식 전략이 평균 수익률뿐 아니라 10분위 포트폴리오 수익률의 의존 구조에서도 차이가 있는지 연구합니다. 한양대학교 제1회 경제금융 연구 공모전 공동 연구 제출작에서 출발했습니다.
 
-## Research Design
+## 연구 설계
+2016년 3월~2025년 3월 한국 주식 데이터로 장부가치/시가(B/M), 이익/주가(E/P), 규모 전략을 분석했습니다. 10분위 분류, 연간 및 월별 리밸런싱, Newey–West 추론, 롤링 분석, 상관 기반 군집화, 랜덤 행렬 이론 기반 잡음 제거, 주요 공통성분 제거(detoning)를 결합했습니다.
 
-The original submission examined book-to-market (B/M), earnings-to-price (E/P), and size strategies using Korean equity data from March 2016 to March 2025. The methodology combined decile portfolio sorts, annual and monthly rebalancing, Newey–West inference, rolling-window analysis, correlation-based clustering, random matrix theory denoising, and removal of the leading common component (detoning).
+## 수정 계획
+수정종가 기반 실증 분석을 계획합니다. 수정 결과 공개 전 과거 종목군 커버리지, 기업행사, 시점별 가용 입력, 제출 방법론과 구현의 일관성을 검토해야 합니다.
 
-## Revision
+실증 결과, 원본 제출물 및 공동연구 소스 코드는 배포하지 않습니다. 전체 공개는 공동연구자 동의와 공모전 조건 확인이 필요합니다.
 
-A revised empirical analysis using adjusted closing prices is planned. Historical universe coverage, corporate actions, point-in-time inputs, and consistency between the submitted methodology and implementation require review before revised results are published.
-
-No empirical results, original submission, or collaborative source code are distributed on this page. Full publication is subject to contributor consent and applicable competition conditions.
-
-[Back to Alpha Research](../README.md)
+[알파 연구로 돌아가기](../README.md)

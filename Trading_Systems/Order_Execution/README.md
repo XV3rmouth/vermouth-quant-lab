@@ -1,13 +1,14 @@
-# Order Execution
+**한국어** | [English](README.en.md)
 
-Validate order specifications, track a simulated order through a durable journal, and distinguish order acceptance, open quantity, rejection, cancellation and fill status.
+# 주문 실행
 
-## Implementation — offline-tested
+주문 명세를 검증하고 영속 저널로 모의 주문을 추적하며 접수, 미체결 수량, 거부, 취소 및 체결 상태를 구분합니다.
 
-[orders.py](orders.py) provides a built-in in-memory broker simulator and a persistent local SQLite journal. The journal reserves an immutable ticket ID and specification before submission. A lost response leaves a blocking `UNKNOWN` state. New tickets are blocked while any active or uncertain ticket exists; even terminal tickets cannot be submitted again with the same ID. Explicit fill or rejection quantities must support the order-state classification; zero remaining quantity alone does not establish a fill.
+## 구현 — 오프라인 검증
+[orders.py](orders.py)는 내장 인메모리 증권사 시뮬레이터와 영속 로컬 SQLite 저널을 제공합니다. 제출 전 불변 주문표 ID 및 명세를 예약합니다. 응답 유실 시 차단 상태 `UNKNOWN`이 남습니다. 활성 또는 불확실 주문표가 존재하면 신규 주문표를 차단하고, 종료된 주문표도 동일 ID 재제출이 불가능합니다. 주문 상태 분류는 명시적 체결·거부 수량으로 뒷받침되어야 하며 잔량 0만으로 체결을 확립할 수 없습니다.
 
-Explicit approval is required for simulated submission and cancellation. An unresolved submission must be reconciled first. A restarted journal with no corresponding simulated broker evidence stays blocked rather than assuming a cancellation or submission failure. Interrupted in-flight transitions require manual review. The simulator is single-process and its simulated order book is not persistent. Cancellation can be simulated, but amendment, live API connectivity, venue-specific tick/lot rules, account buying-power controls and settlement are outside this implementation. No simulated plan is automatically submitted.
+모의 주문 제출 및 취소에는 명시적 승인이 필요합니다. 미해결 제출은 먼저 대사해야 합니다. 재시작 후 해당 모의 증권사 증거가 없는 저널은 실패·취소를 가정하지 않고 차단을 유지합니다. 중단된 진행 상태 전이는 수동 검토가 필요합니다. 시뮬레이터는 단일 프로세스이며 모의 주문장은 영속적이지 않습니다. 취소를 모의할 수 있으나 정정, 라이브 API 연결, 시장별 호가·거래단위 규칙, 구매력 통제 및 정산은 미구현입니다. 모의 계획도 자동 제출하지 않습니다.
 
-See [the offline example](../demo.py) for a lost receipt and reconciliation. Do not connect this simulator to a real broker or use its fills as evidence of real execution. Connecting any real or paper KIS broker would require an independently reviewed adapter and real account/order reconciliation controls.
+응답 유실과 대사는 [오프라인 예제](../demo.py)를 참고하세요. 실제 증권사에 연결하거나 모의 체결을 실거래 체결 증거로 사용하지 마세요. 실전·모의 KIS 증권사 연결에는 독립 검토 어댑터와 실제 계좌·주문 대사 통제가 필요합니다.
 
-[Back to Trading Systems](../README.md)
+[트레이딩 시스템으로 돌아가기](../README.md)

@@ -1,21 +1,20 @@
-# Market Concentration and Corporate Influence in the Korean Equity Market
+**한국어** | [English](README.en.md)
 
-**Description**
+# 한국 주식시장의 집중도와 기업 영향력
 
-An empirical study of concentration, risk contributions, counterfactual index construction, corporate-group comovement and lead–lag dynamics.
+## 설명
+시장 집중도, 위험 기여, 가상 지수 구성, 기업집단 동조화 및 선후행 관계를 실증 분석합니다.
 
-**Conclusion**
+## 결론
+시장 집중도와 삼성전자·SK하이닉스의 위험 기여도는 크게 증가했습니다. 비중 상한은 일부 일별 위험 측정치를 낮췄으나 모든 위험 및 성과를 개선하지는 않았습니다. 기업집단 동조화는 증가했지만 고정된 Top 10 종목쌍 표본에서 시장 요인 조정 후 통계적으로 증가가 확립되지 않았습니다. 기업·집단에서 시장으로의 안정적인 표본 외 예측 개선은 확인되지 않았습니다.
 
-Market concentration and the risk contributions of Samsung Electronics and SK Hynix increased substantially. Weight caps reduced some measures of daily risk but did not uniformly improve risk or performance. Corporate-group comovement increased, but the increase was not statistically established after market adjustment in the fixed-pair Top 10 sample. Stable out-of-sample predictive improvement from firms or groups to the market was not established.
+## 연구 자료
+- [연구 보고서](RESEARCH_REPORT.md)
+- [방법론](METHODOLOGY.md)
+- [데이터 및 한계](DATA.md)
+- [주요 집계 결과](results/README.md)
+- [오프라인 계산 및 재현 안내](REPRODUCTION.md)
 
-## Research Materials
+기존 연구는 정의된 범위 내에서 완료되었습니다. 공개판은 기록된 결과를 요약한 것으로 새롭게 실행한 재현 실험이 아닙니다. 선별 오프라인 분석 코드를 제공하며 실제 시장 실험을 새로 수행하지 않았습니다. 원천 데이터, 원본 그림 및 전체 재구성 입력은 비공개입니다.
 
-- [Research report](RESEARCH_REPORT.md)
-- [Methodology](METHODOLOGY.md)
-- [Data and limitations](DATA.md)
-- [Selected aggregate results](results/README.md)
-- [Offline calculation and reproduction guide](REPRODUCTION.md)
-
-The original study was completed within its defined scope. This public edition summarizes the recorded findings; it is not a newly executed replication. Selected offline analytical code is now available; no new real-market experiment was executed. Raw data, original figures, and full reconstruction inputs remain unpublished.
-
-[Back to Market Research](../README.md)
+[시장 연구로 돌아가기](../README.md)

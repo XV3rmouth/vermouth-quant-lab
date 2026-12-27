@@ -1,13 +1,14 @@
-# System Monitoring
+**한국어** | [English](README.en.md)
 
-Assess workflow readiness, identify missing data dates and dependency failures, and provide bounded recovery recommendations.
+# 시스템 모니터링
 
-## Implementation — offline-tested reference
+워크플로의 준비 상태 평가, 데이터 날짜 누락·의존성 실패 확인 및 제한된 복구 권고를 수행합니다.
 
-[health.py](health.py) takes an externally validated list of expected/completed dates, stage-completion statuses, simulated ticket status and a retry budget. It reports missing dates, failed dependencies and nonterminal tickets. It recommends a data retry only while the budget permits; otherwise it reports escalation. An active or uncertain order causes a reconciliation/manual review request, never an automatic resend. Readiness does not grant execution permission.
+## 구현 — 오프라인 검증 참조
+[health.py](health.py)는 외부 검증된 예상·완료 일자 목록, 단계별 완료 상태, 모의 주문표 상태 및 재시도 예산을 입력받습니다. 누락 날짜, 실패 의존성 및 미종결 주문을 보고합니다. 예산이 허용할 때만 데이터 재시도를 권고하고 초과 시 상위 대응을 보고합니다. 활성·불확실 주문은 대사 또는 수동 검토를 요청하며 자동 재전송하지 않습니다. 준비 상태는 실행 승인과 다릅니다.
 
-This is an advisory monitor, not an installed schedule or process supervisor. Expected dates and completed-date evidence must come from a verified exchange calendar and data-validation workflow; the caller must persist retry counts and verify job status. Scheduling, real process monitoring, automatic restart orchestration and operational alert delivery remain pending implementation.
+설치된 스케줄러 또는 프로세스 관리자가 아닌 권고형 모니터입니다. 예상·완료일 증거는 검증된 거래소 달력과 데이터 검증 워크플로에서 가져와야 하고 호출자가 재시도 건수 영속화 및 작업 상태를 확인해야 합니다. 일정 예약, 실제 프로세스 모니터링, 자동 재시작 조율 및 운영 알림 전달은 구현 대기 중입니다.
 
-See [the offline example](../demo.py) and the [suggested KST schedule](../README.md#suggested-schedule-kst-utc9).
+[오프라인 예제](../demo.py) 및 [권장 KST 일정](../README.md#suggested-schedule-kst-utc9)을 참고하세요.
 
-[Back to Trading Systems](../README.md)
+[트레이딩 시스템으로 돌아가기](../README.md)

@@ -1,7 +1,6 @@
-# Trading Strategies
+**한국어** | [English](README.en.md)
 
-Rule-based investment and trading strategies.
+# 트레이딩 전략
+규칙 기반 투자 및 거래 전략입니다. 검토 후 연구 자료를 추가합니다.
 
-Research materials will be added after review.
-
-[Back to Empirical Finance](../README.md)
+[실증 금융으로 돌아가기](../README.md)

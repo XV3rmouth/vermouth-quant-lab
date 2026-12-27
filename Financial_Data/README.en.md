@@ -1,0 +1,25 @@
+[한국어](README.md) | **English**
+
+# Financial Data
+
+Research on financial data sources, collection methods, coverage, and data quality, organized by data type and market.
+
+## Arthur collection scope
+
+See the [agreed Arthur collection scope](ARTHUR_COLLECTION_SCOPE.md) for ETF exclusions, sovereign-only individual bonds, and the on-demand Phase 4 intraday boundary. The broader categories below describe source research, not automatic ingestion authorization.
+
+| Data Category | Markets / Coverage | Data Types |
+|---|---|---|
+| [Equities](Equities/README.en.md) | [South Korea](Equities/Korea/README.en.md), [United States](Equities/US/README.en.md), [Japan](Equities/Japan/README.en.md) | Daily OHLCV, adjusted prices, trading value, market capitalization, shares outstanding, listing and delisting records, corporate actions |
+| [Fundamentals](Fundamentals/README.en.md) | [South Korea](Fundamentals/Korea/README.en.md), [United States](Fundamentals/US/README.en.md), [Japan](Fundamentals/Japan/README.en.md) | Balance sheets, income statements, cash flow statements, filing dates, amended filings, point-in-time availability |
+| [Market Indices](Market_Indices/README.en.md) | [South Korea](Market_Indices/Korea/README.en.md), [United States](Market_Indices/US/README.en.md), [Japan](Market_Indices/Japan/README.en.md) | Index levels, returns, constituent information, index methodology |
+| [Exchange Rates](Exchange_Rates/README.en.md) | Major currencies, including KRW, USD and JPY | Historical exchange rates, currency pairs, observation dates |
+| [Interest Rates](Interest_Rates/README.en.md) | Domestic and international rate markets | Policy rates, government bond yields, yield curves |
+| [Bonds](Bonds/README.en.md) | Government and corporate bonds | Bond prices, yields, coupons, maturities, reference information |
+| [ETFs](ETFs/README.en.md) | Domestic and international ETF markets | OHLCV, net asset value (NAV), distributions, fund reference information |
+
+Each category documents relevant data providers, historical coverage, collection methods, validation findings, and limitations as evidence becomes available. Offline-tested local workflows include [KIS domestic equity backfill and daily update](Equities/Korea/KIS/README.en.md), [OpenDART receipt history](Fundamentals/Korea/OpenDART/README.en.md), and [Naver historical and daily-screen collectors](Equities/Korea/Naver_Finance/README.en.md). For reproducing datasets without publishing raw observations, see [Data quality and point-in-time guidelines](DATA_QUALITY.md).
+
+**Status:** Under development. The table describes the intended scope, not confirmed availability or completed live validation. The KIS price collector, OpenDART receipt-metadata collector and Naver collectors are designed for local use; live Naver collection requires applicable permission and verification, and no raw datasets are published.
+
+[Back to Vermouth Quant Lab](../README.en.md)
