@@ -35,6 +35,17 @@ Shared research reference for Korean individual-equity Historical and regional D
 
 [FnGuide/CompanyGuide](https://comp.fnguide.com/) is classified only as a manual-reading reference and excluded from new VQL collector implementation and publication. [FnGuide's December 8, 2026 terms revision notice](https://help-fnguide.fnguide.com/ko/articles/%EC%A0%95%EC%B1%85-%EC%9D%B4%EC%9A%A9%EC%95%BD%EA%B4%80-%EA%B0%9C%EC%A0%95-%EC%95%88%EB%82%B4-20261208-d8700b51) specifies restrictions on unauthorized extraction, database construction and AI training. The free CompanyGuide's specific applicable terms and technical blocking status remain unverified; do not automate collection without applicable permission. FnSpace is an official paid financials and consensus API but currently states that individual equity prices are unavailable. This decision does not delete existing Noah code.
 
+## Collection Libraries Excluded from Separate Implementation (2026-12-27)
+
+[FinanceDataReader](https://github.com/FinanceData/FinanceDataReader) and [pykrx](https://github.com/sharebook-kr/pykrx) are open-source tools for accessing existing providers, not independent Korean equity price sources. VQL will not add separate collectors or dependencies for them.
+
+| Library | Observed access method and reason for exclusion |
+|---|---|
+| FinanceDataReader | Its [source-selection code](https://github.com/FinanceData/FinanceDataReader/blob/master/src/FinanceDataReader/data.py) defaults to Naver for Korean individual-equity prices and also supports Yahoo. KRX listings, capitalization, and selected indices now use a [GitHub CSV cache](https://github.com/FinanceData/fdr_krx_data_cache). Individual KRX prices and delisted-security prices not present in the cache have limited support. Sources overlap with existing VQL implementations, and separate KRX data-use and redistribution authorization for the cache has not been established. |
+| pykrx | Its [individual-equity daily-bar implementation](https://github.com/sharebook-kr/pykrx/blob/master/pykrx/stock/stock_api.py) uses Naver for its default adjusted-price requests, and KRX for unadjusted prices and major market-level queries. Its [login and session-management changes](https://github.com/sharebook-kr/pykrx/releases) concern technical access, not automated-collection permission. Its underlying sources overlap with existing VQL implementations. |
+
+[KRX's December 25, 2026 usage notice](https://data.krx.co.kr/) permits viewing statistics without login but restricts automated collection and unauthorized copying or distribution. [Naver's official guidance](https://help.pay.naver.com/faq/content.help?faqId=17106) and [Yahoo's Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html) are not superseded by the use of a library. Open-source code licensing, technical data accessibility, and data-use or redistribution rights are distinct. This is a VQL scope decision, not a determination that every use of these libraries is unlawful. Based on public documentation, source code and repository metadata reviewed on December 27, 2026; no live collection or verification of cache-data permissions or actual availability was performed.
+
 ## Data Validation
 
 | Research issue | Required check |
