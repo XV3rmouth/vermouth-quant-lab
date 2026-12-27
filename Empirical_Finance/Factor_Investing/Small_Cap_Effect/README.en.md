@@ -2,47 +2,52 @@
 
 # Small-Cap Effect in the Korean Equity Market
 
-**Status — research design approved; data validation pending.** No implementation of the new specification or verified empirical results is published yet.
+Do smaller firms earn higher subsequent stock returns than larger firms? This study examines whether that relationship exists in the Korean equity market, whether it survives alternative research specifications, and whether it has economic value after transaction costs and liquidity constraints.
 
-Does firm size relate to subsequent equity returns in Korea? Does the relationship survive alternative specifications, and is there economic value after costs and liquidity constraints? This study revalidates earlier analysis using improved data to address historical adjusted-price and capitalization limitations. It does not assume the existence of a small-cap effect.
+The study revisits earlier research using newly obtained data intended to address limitations in adjusted closing prices and historical market capitalization. The sample overlaps with the earlier analysis, so this is not an independent out-of-sample test. The quality of the new data has not yet been verified, and the existence of a small-cap effect is not assumed.
+
+**Status:** Research design complete · Data validation pending · No new empirical results published
 
 ## Research Design
 
-| Item | Planned baseline |
+| Item | Research specification |
 |---|---|
-| Market | Point-in-time KOSPI/KOSDAQ common stocks, including financials and subsequently delisted stocks while listed |
-| Sample | Feb 2011–Nov 2026 (up to 190 months); sensitivity ending Dec 2025 (up to 179 months) |
-| Sort and weights | Monthly capitalization deciles; value-weighted (by market capitalization) primary, equal-weighted supplementary |
-| Confirmation | C1 pooled breakpoints, C2 KOSPI breakpoints, C3 Fama–MacBeth size coefficient; Holm correction |
-| Risk and costs | Risk adjustment, robustness, liquidity and transaction-cost assessment |
+| Eligible stocks | KOSPI and KOSDAQ common stocks, including financial firms. Preferred shares, special purpose acquisition companies and real estate investment trusts are excluded |
+| Delisted stocks | Stocks listed at the relevant observation date are included irrespective of subsequent delisting |
+| Sample period | Planned return period: February 2011–November 2026 (190 months). A sample ending in December 2025 (179 months) is also examined for sensitivity to the 2026 delisting-rule changes |
+| Sorting and weights | Monthly market-capitalization deciles. Value weighting, proportional to market capitalization, is primary; equal weighting is supplementary |
+| Returns | Adjusted closing prices; distinguish price returns from total returns according to the treatment of cash dividends |
+| Main tests | Small-minus-large return differences using pooled-market and KOSPI-only breakpoints, each applied to the full eligible universe, and the size coefficient in a Fama–MacBeth regression. Apply the Holm multiple-testing correction |
 
-### Experiments
+The difference in returns between the smallest and largest capitalization groups is the primary measure. Actual sample coverage and data definitions will be finalized after data validation.
 
-| Experiment | Question |
+## Experiments
+
+| Experiment | Research question |
 |---|---|
-| Experiment 1. Data Validation | Are adjusted prices, capitalization, delistings and point-in-time data reliable? |
-| Experiment 2. Decile Analysis | Are there return differences and monotonicity across size bins? |
-| Experiment 3. Holding Period Analysis | How does the effect vary by holding horizon and reclassification frequency? |
-| Experiment 4. Distribution Analysis | Are average returns driven by extreme observations or a few stocks? |
-| Experiment 5. Robustness Analysis | Does the relation survive microcap, illiquidity and measurement changes? |
-| Experiment 6. Temporal & Market Analysis | Does it differ across markets, periods, seasons and market conditions? |
-| Experiment 7. Fama–MacBeth Regression | Does the firm-level size association survive characteristic controls? |
-| Experiment 8. Strategy Backtest | Does economic value survive costs and execution constraints? |
+| 1. Data Validation | Are adjusted prices, capitalization, delisting histories and point-in-time data availability reliable? |
+| 2. Decile Analysis | Do smaller firms earn higher subsequent returns across the capitalization groups, and do differences survive risk adjustment? |
+| 3. Holding Period and Reclassification Analysis | How does the relationship vary with holding periods and portfolio reclassification frequency? |
+| 4. Return Distribution Analysis | Are average returns driven by extreme observations or a few stocks? |
+| 5. Robustness Analysis | Does the relationship survive changes such as excluding microcap, low-priced or illiquid stocks? |
+| 6. Temporal and Market Analysis | Does the relationship differ across markets, periods, seasons or market conditions? |
+| 7. Fama–MacBeth Regression | Does the relationship between firm size and subsequent returns survive characteristic controls? |
+| 8. Strategy Backtest | Does the relationship retain economic value after transaction costs and execution constraints? |
 
-**[Detailed methodology](METHODOLOGY.en.md)** · [한국어 방법론](METHODOLOGY.md) · [Data requirements](DATA.md)
+[Detailed methodology](METHODOLOGY.en.md) · [Data requirements](DATA.md)
 
-Clustering, machine learning, Quality controls and combined factor strategies are outside this study. Existence, robustness and implementability are interpreted separately.
+The focus is a single-factor assessment of the size effect. Clustering, machine learning, quality-related controls such as profitability and financial soundness, combined factor strategies, and post-result optimization are outside the scope. Existence, robustness and practical implementability are evaluated separately.
 
-## Scope of existing code
+## Scope of Public Code
 
-The previous SQL and local CSV implementations remain available for historical reference. **They are not implementations of the new specification or new-database validation results.** Reproduction instructions for the new specification will be updated after implementation and verification.
+The currently published code is the implementation used for the earlier study. **It does not implement the new research design and has not been validated against the new database.** Reproduction instructions will be updated after development and verification.
 
 <details>
-<summary>Earlier (legacy) analysis code and execution instructions</summary>
+<summary>Earlier analysis code and execution instructions</summary>
 
-### Earlier implementation
+### Full analysis
 
-The [source directory](src/) contains the existing research implementation, adapted only to remove private database defaults. The original full workflow requires a compatible local MariaDB schema. A portable baseline decile workflow also accepts validated CSV inputs; it does not download market data.
+The [source code](src/) preserves the earlier research implementation with private database defaults removed. The full analysis requires a compatible local MariaDB database.
 
 ```bash
 pip install -r requirements.txt
@@ -50,11 +55,11 @@ cd src
 python run_all.py
 ```
 
-For legacy runs only, configure the environment variables described in the [legacy interface](DATA.md#legacy-interface). Do not point this implementation at the new database without validation.
+For earlier runs only, configure the environment variables described in the [previous database specification](DATA.md#legacy-interface). Do not connect this code directly to the new database.
 
-### Earlier local CSV baseline
+### Decile analysis using local CSV files
 
-Use [the local data specification](DATA.md#portable-baseline) to prepare formation membership, all endpoint prices and a consecutive month-end calendar. The standalone baseline provides the original decile sorts and return statistics; the legacy SQL workflow still contains additional robustness and Fama–MacBeth analyses.
+Following the [local data specification](DATA.md#portable-baseline), prepare stock membership at portfolio formation, endpoint prices and a consecutive month-end trading calendar. The local CSV workflow provides the earlier decile sorts and return statistics without downloading market data. The earlier database workflow includes the additional robustness and Fama–MacBeth analyses.
 
 ```bash
 python -m unittest discover -s tests -v
@@ -65,6 +70,6 @@ python src/run_csv.py --formation /path/to/formation.csv --prices /path/to/price
 
 ## Results
 
-[Results](results/README.en.md) contains no verified results for the new design. The author previously reported an apparent small-cap effect, but the underlying results are not available for independent verification and are not assumed by this research. Numerical results will be published only after data validation, confirmation and code review.
+No verified results from the new research design are available in [Research Results](results/README.en.md). The earlier findings have not been independently verified and are not treated as conclusions of this study. Numerical results and limitations will be published after the data, implementation and empirical results have been reviewed.
 
 [Back to Factor Investing](../README.en.md)
