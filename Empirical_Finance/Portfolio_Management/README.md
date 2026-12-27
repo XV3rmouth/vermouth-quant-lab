@@ -2,6 +2,9 @@
 
 # 포트폴리오 관리
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 전통적인 포트폴리오 구성, 배분 및 위험관리입니다.
 
 ## [평균–분산 포트폴리오 배분](Mean_Variance_Allocation/)

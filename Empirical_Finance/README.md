@@ -2,6 +2,9 @@
 
 # 실증 금융
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 통계 및 규칙 기반 방법을 활용한 전통 퀀트 금융과 실증 연구입니다.
 
 - [팩터 투자](Factor_Investing/) — 주식 팩터와 이후 수익률.

@@ -2,6 +2,9 @@
 
 # 강화학습 포트폴리오 배분의 보상 가중치
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 ## 설명
 학부 공동연구 프로젝트의 첫 연구 질문은 PPO 보상함수에서 수익률과 하방위험의 상대적 중요도 변화가 학습 포트폴리오 및 실현 투자 결과에 미치는 영향을 조사하는 것입니다.
 

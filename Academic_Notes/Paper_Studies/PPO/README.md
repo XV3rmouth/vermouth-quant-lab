@@ -2,6 +2,9 @@
 
 # Proximal Policy Optimization (PPO)
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 **논문:** John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov (2017), [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347).
 
 PPO-Clip은 수집한 경험에서 정책을 개선할 때 이전 정책의 우도를 고정 기준으로 사용합니다. 확률비 r은 동일 상태·행동에 대한 새 정책과 이전 정책의 우도를 비교합니다. 클리핑된 대리 목적함수는 r과 advantage의 곱 및 클리핑된 비율과 advantage의 곱 중 작은 값을 취합니다.

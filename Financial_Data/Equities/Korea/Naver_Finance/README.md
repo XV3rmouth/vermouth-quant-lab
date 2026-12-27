@@ -2,6 +2,9 @@
 
 # 네이버 금융 — 한국 주식
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 로컬 Python 수집 코드 두 가지를 제공합니다. 개별 종목의 지정 기간 과거 데이터(Historical)와 최근 확정 거래일의 전체 제공처 등재 종목 스크리닝(Daily Screen)입니다. 기존 차트 파서 및 일별 시세 페이지 분할·대사 방식을 활용했습니다. 거래, DB, 스케줄러, 개인 설정, 인증정보, 원천 데이터는 포함하지 않습니다.
 
 ## 설치

@@ -2,6 +2,9 @@
 
 # 순유동자산가치 (NCAV)
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 **상태: 재검증 대기 — 과거 신호 계산 구현 완료.**
 
 ## 연구 설명

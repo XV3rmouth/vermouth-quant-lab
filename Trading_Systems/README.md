@@ -2,6 +2,9 @@
 
 # 트레이딩 시스템
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 한국투자증권(KIS) Open API 규약에 맞춘 경량 참조 워크플로입니다. 현재 공개판은 읽기 전용 데이터 클라이언트 주입, 명시적인 사용자 정의 목표 및 모의 주문을 사용합니다. 실전 배포가 가능한 거래 시스템이 아닙니다.
 
 ## 모듈

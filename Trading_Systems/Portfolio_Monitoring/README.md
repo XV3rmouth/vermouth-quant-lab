@@ -2,6 +2,9 @@
 
 # 포트폴리오 모니터링
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 계좌 스냅샷 입력을 검증하고 리밸런싱에 투명한 시가 평가를 제공합니다.
 
 ## 구현 — 오프라인 검증 참조

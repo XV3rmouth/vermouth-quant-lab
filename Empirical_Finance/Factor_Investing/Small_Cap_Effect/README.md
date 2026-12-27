@@ -2,6 +2,9 @@
 
 # 한국 주식시장의 소형주 효과
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 **상태: 진행 중 — 분석 코드 공개, 실증 결과 대기.**
 
 기업 규모가 이후 한국 주식 수익률을 예측하는지, 대안적 가중방식·이상치 처리·특성 통제 후에도 관계가 유지되는지 검증합니다.

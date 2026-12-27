@@ -2,6 +2,9 @@
 
 # 알파 연구
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 팩터 효과, 수익률 구조 및 투자 신호를 이해하기 위한 머신러닝 연구입니다.
 
 ## [군집 기반 10분위 분석](Cluster_Based_Decile_Analysis/)

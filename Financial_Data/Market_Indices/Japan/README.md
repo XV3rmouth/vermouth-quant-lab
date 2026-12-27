@@ -2,6 +2,9 @@
 
 # 일본 — 시장지수
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 | 지수 | 제공처 | 기준일 | 기준값 | 발표 시작일 | 최초 가용 데이터 | 가중 방식 |
 |---|---|---|---|---|---|---|
 | Nikkei 225 | 대기 | 대기 | 대기 | 대기 | 대기 | 대기 |

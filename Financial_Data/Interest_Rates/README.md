@@ -1,6 +1,10 @@
 **한국어** | [English](README.en.md)
 
 # 금리
+
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 정책금리, 국채 수익률 및 수익률곡선 관련 지표.
 
 ## 원천 후보

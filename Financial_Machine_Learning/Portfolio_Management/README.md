@@ -2,6 +2,9 @@
 
 # 포트폴리오 관리
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 머신러닝 기반 포트폴리오 배분, 투자 의사결정 및 위험관리.
 
 ## [강화학습 포트폴리오 배분의 보상 가중치](Reward_Weights_in_DRL/)

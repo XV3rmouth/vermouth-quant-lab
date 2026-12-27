@@ -2,6 +2,9 @@
 
 # KRX — 한국 주식
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 ## 데이터 커버리지 및 연구 경험
 거래소 공식 통계는 과거 종목군 재구성과 가격·거래활동 교차 검증에 유용합니다. 기존 Open API 카탈로그의 국내 주식 일별 매매 데이터는 2010-01-04부터로 안내되었으며, 별도 웹이나 라이선스 상품의 커버리지와 같다고 볼 수 없습니다.
 

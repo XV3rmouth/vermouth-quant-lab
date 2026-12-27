@@ -2,6 +2,9 @@
 
 # 대학 강의
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 대학교 학습 주제 및 교육용 구현입니다. 원본 강의 자료와 제출 과제는 배포하지 않습니다.
 
 ## [계량경제학 특수주제](Advanced_Topics_in_Econometrics/)

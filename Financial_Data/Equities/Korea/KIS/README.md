@@ -2,6 +2,9 @@
 
 # KIS — 한국 주식
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 ## Arthur Phase 1 Stock — 수집 명세
 [Phase 1 주식 데이터 커버리지 및 수집 명세](PHASE_1_STOCK_DATA_COVERAGE.md)는 Arthur 연구 파이프라인의 Daily/Historical 11개 데이터군, KIS API/TR·필드 매핑, 현재 구현과 수집 목표, 우선 과거 복원 공백, KRX 보완, PIT·상장폐지 검증 및 배당 보류 항목을 기록합니다. 2026-12-23 개발 명세이며 라이브 수집이나 운영 인수 근거가 아닙니다. 아래 공개 독립 가격 구현은 변경하지 않았습니다.
 

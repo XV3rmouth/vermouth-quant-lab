@@ -2,6 +2,9 @@
 
 # 시장 분석
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 분석을 위해 일별 가격 지표를 계산합니다. 자동으로 전략을 선택하거나 거래를 승인하지 않습니다.
 
 ## 구현 — 오프라인 검증

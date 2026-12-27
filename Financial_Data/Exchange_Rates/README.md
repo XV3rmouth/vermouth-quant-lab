@@ -1,6 +1,10 @@
 **한국어** | [English](README.en.md)
 
 # 환율
+
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 환율 시계열입니다. 분자·분모 통화, 관측 방식, 세션 시각, 단위 및 공개일을 기록합니다.
 
 ## 원천 후보

@@ -2,6 +2,9 @@
 
 # 금융 데이터
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 금융 데이터 원천, 수집 방법, 커버리지 및 품질에 관한 연구를 데이터 유형과 시장별로 정리합니다.
 
 ## Arthur 수집 범위

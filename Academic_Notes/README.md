@@ -2,6 +2,9 @@
 
 # 학습 자료 (Academic Notes)
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 금융·경제·통계·머신러닝의 선별된 학습 노트와 독립적으로 작성한 교육용 구현을 정리합니다.
 
 ## 학습 분야

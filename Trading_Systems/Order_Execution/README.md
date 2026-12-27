@@ -2,6 +2,9 @@
 
 # 주문 실행
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 주문 명세를 검증하고 영속 저널로 모의 주문을 추적하며 접수, 미체결 수량, 거부, 취소 및 체결 상태를 구분합니다.
 
 ## 구현 — 오프라인 검증

@@ -2,6 +2,9 @@
 
 # 교재 학습
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 출판사 예제의 복제가 아닌 독립 교육용 구현입니다.
 
 - [Numerical Methods and Optimization in Finance](Numerical_Methods_and_Optimization_in_Finance/) — Manfred Gilli, Dietmar Maringer, Enrico Schumann (Academic Press, 2011), 제4장 수치해석.
