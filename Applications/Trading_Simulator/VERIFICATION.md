@@ -16,13 +16,13 @@
 
 Actual search and metadata requests were user-directed. Search filters cannot guarantee completeness; no permission from Yahoo for general redistribution or automated access is implied. The previous direct CLI remains compatible; GUI adds explicit review. Retained windows may be shorter than requested. Actual provider data and reports were kept local.
 
-Public package recheck: 28 Python tests passed (including the three retained offline CSV converter tests), one optional browser smoke skipped; all 15 Node regression suites and 13 independent indicator comparisons passed. Both prior local actual-data snapshots were rechecked (129 and 60 shared steps); no new provider requests. The public ZIP differs from the internal archive only in README and verification documentation; all executable members match.
+Public package recheck: 28 Python tests passed (including the three retained offline CSV converter tests), one optional browser smoke skipped; all 15 Node regression suites and 13 independent indicator comparisons passed. Both prior local actual-data snapshots were rechecked (129 and 60 shared steps); no new provider requests. At that recheck, the public ZIP differed from the internal archive only in documentation; all executable members matched.
 
 ---
 
 # Release candidate 0.2.0-rc.10 · 2026-12-27
 
-**LIVE_DATA_ENGINE_PASS / DESKTOP_PENDING.** Based on rc.9. The Dune database and CSV preparation route has been removed, including its launcher, connection code, dependencies and dedicated tests; the portable snapshot serialiser remains. Existing legacy snapshot import and session/engine/UI code are unchanged. No external databases or credentials are needed for current dataset generation.
+**LIVE_DATA_ENGINE_PASS / DESKTOP_PENDING.** Based on rc.9. The earlier database-dependent preparation route was removed; the portable snapshot serialiser remains. Existing legacy snapshot import and session/engine/UI code are unchanged. No external databases or credentials are needed for current dataset generation.
 
 ## Actual yfinance verification
 
