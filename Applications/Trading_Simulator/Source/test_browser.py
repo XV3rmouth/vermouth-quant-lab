@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     def local(route):
         name = route.request.url.split("/")[-1]
         if name == "index.html" and os.getenv("PORTABLE"):
-            with ZipFile("Dune-Windows.zip") as package:
+            with ZipFile(Path(__file__).resolve().parent.parent / "Dune-Windows.zip") as package:
                 route.fulfill(
                     body=package.read("Dune/index.html"), content_type="text/html"
                 )

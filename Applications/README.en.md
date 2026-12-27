@@ -4,10 +4,10 @@
 
 Independently developed financial software and simulation tools.
 
-### [Trading Simulator](Trading_Simulator/README.en.md)
+### [Project Dune — Trading Simulator](Trading_Simulator/README.en.md)
 
 Practice trading and review your decisions by replaying historical price charts for instruments you choose. Prepare a dataset from Yahoo Finance, then replay it offline.
 
-[User guide](Trading_Simulator/README.en.md) · [Windows ZIP](Trading_Simulator/Dune-Windows.zip) · [Verification](Trading_Simulator/VERIFICATION.md)
+**[⬇ Download Windows ZIP](https://github.com/XV3rmouth/vermouth-quant-lab/raw/refs/heads/main/Applications/Trading_Simulator/Dune-Windows.zip)** · [User guide](Trading_Simulator/README.en.md) · [Verification](Trading_Simulator/Source/VERIFICATION.md)
 
 [Back to Vermouth Quant Lab](../README.en.md)

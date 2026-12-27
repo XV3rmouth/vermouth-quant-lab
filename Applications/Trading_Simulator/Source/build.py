@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
+DIST = ROOT.parent
 
 
 def read(name):
@@ -36,7 +37,7 @@ def bundle():
 
 
 if __name__ == "__main__":
-    with ZipFile(ROOT / "Dune-Windows.zip", "w") as archive:
+    with ZipFile(DIST / "Dune-Windows.zip", "w") as archive:
         for name in (
             "index.html",
             "Dune.cmd",
@@ -62,9 +63,9 @@ if __name__ == "__main__":
                 ZipInfo("Dune/" + name), text.encode(), compress_type=ZIP_DEFLATED
             )
 
-    path = ROOT / "Dune-Windows.zip"
+    path = DIST / "Dune-Windows.zip"
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    (ROOT / "Dune-Windows.zip.sha256").write_bytes(
+    (DIST / "Dune-Windows.zip.sha256").write_bytes(
         f"{digest}  {path.name}\n".encode()
     )
     print(read("VERSION").strip(), digest)

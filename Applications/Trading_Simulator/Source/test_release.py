@@ -14,6 +14,7 @@ from test_yahoo import DAYS, FIRST, LAST, TODAY, dataset
 from yahoo_builder import build_dataset
 
 ROOT = Path(__file__).resolve().parent
+DIST = ROOT.parent
 EXPECTED = {"index.html", "Dune.cmd", "Yahoo-Dataset.cmd", "yahoo_builder.py",
             "yahoo_gui.py", "yahoo_lookup.py", "yahoo_dates.py", "START_KO.txt", "VERSION", "README.md", "DESIGN.md",
             "VERIFICATION.md", "vendor/LICENSE.txt", "export.py"}
@@ -21,9 +22,9 @@ EXPECTED = {"index.html", "Dune.cmd", "Yahoo-Dataset.cmd", "yahoo_builder.py",
 
 class LocalPackage(unittest.TestCase):
     def test_archive(self):
-        p = ROOT / "Dune-Windows.zip"
+        p = DIST / "Dune-Windows.zip"
         self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(),
-                         (ROOT / "Dune-Windows.zip.sha256").read_text().split()[0])
+                         (DIST / "Dune-Windows.zip.sha256").read_text().split()[0])
         with ZipFile(p) as z:
             self.assertIsNone(z.testzip())
             self.assertEqual(set(z.namelist()), {"Dune/" + f for f in EXPECTED})
@@ -45,7 +46,7 @@ class LocalPackage(unittest.TestCase):
 
     def test_extracted_builder_is_standalone(self):
         with tempfile.TemporaryDirectory() as tmp:
-            with ZipFile(ROOT / "Dune-Windows.zip") as z:
+            with ZipFile(DIST / "Dune-Windows.zip") as z:
                 z.extractall(tmp)
             result = subprocess.run([sys.executable, "yahoo_builder.py", "--help"],
                                     cwd=Path(tmp) / "Dune", capture_output=True, text=True, check=True)
@@ -59,7 +60,7 @@ class LocalPackage(unittest.TestCase):
         from desktop_check import check
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            with ZipFile(ROOT / "Dune-Windows.zip") as z:
+            with ZipFile(DIST / "Dune-Windows.zip") as z:
                 html = Path(z.extract("Dune/index.html", root))
             p = build_dataset("AAPL,005930.KS,7203.T", str(FIRST), str(LAST), root,
                 authorized=True, fetch=lambda t, *_: dataset(t, {"AAPL":"US","005930.KS":"KR","7203.T":"JP"}[t]),
