@@ -1,5 +1,9 @@
 [한국어](README.md) | **English**
 
-# Results
+# Research Results
 
-Pending the KIS-based rerun and validation. Expected outputs: decile, diagnosis, robustness, basic Fama–MacBeth and controlled Fama–MacBeth workbooks. Publish only reviewed results with documented data coverage and limitations.
+No verified empirical results from the new research design are available yet. The planned analysis includes data validation, decile analysis, holding-period analysis, return distribution analysis, robustness analysis, temporal and market analysis, Fama–MacBeth regression, and strategy backtesting.
+
+The source, actual coverage and quality of the new data remain to be verified. Reviewed results will be published with their data coverage, limitations and reproduction instructions.
+
+[Back to Research Overview](../README.en.md)
