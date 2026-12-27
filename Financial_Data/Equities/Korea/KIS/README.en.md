@@ -2,9 +2,18 @@
 
 # KIS — Korean Equities
 
-## Arthur Phase 1 Stock — Collection Specification
+**Status: Arthur development in progress; standalone example offline-tested, live API validation pending.**
 
-The [Phase 1 Stock Data Coverage & Collection Specification](PHASE_1_STOCK_DATA_COVERAGE.md) records the broader Arthur research pipeline's eleven Daily/Historical data groups, KIS API/TR and field mapping, current implementation versus collection targets, priority historical reconstruction gaps, KRX supplementation, PIT and delisted-security validation, and deferred dividends. It is a development specification dated December 23, 2026, not evidence of live collection or production acceptance. The standalone public price implementation below remains unchanged.
+The official KIS API is used in two distinct scopes.
+
+| Scope | Content |
+|---|---|
+| VQL standalone example | Single-security historical backfill and daily updates (prices, volume, trading value), local SQLite |
+| Arthur Phase 1 | Development specification covering full-market daily collection and additional fields such as historical capitalization |
+
+## Arthur Phase 1 — Stock Data Collection Specification
+
+The [Phase 1 Stock Data Coverage & Collection Specification](PHASE_1_STOCK_DATA_COVERAGE.md) records the broader Arthur research pipeline's eleven Daily/Historical data groups, KIS API/TR and field mapping, current implementation versus collection targets, priority historical reconstruction gaps, KRX supplementation, PIT and delisted-security validation, and deferred dividends. It is a development specification dated December 23, 2026, not evidence of live collection or production acceptance. The standalone public example below focuses on prices; it does not include full-market or capitalization collection.
 
 ## Data Coverage and Research Experience
 
@@ -12,7 +21,7 @@ The official brokerage API supports domestic daily and intraday price queries. T
 
 Prior research found KIS useful for Korean small-cap coverage and historical price collection. Historical universe reconstruction combined KIS with KRX delisting information; KIS alone was not established as sufficient to eliminate survivorship bias. Adjustment factors, cash dividends, delisting returns, session-specific coverage and earliest available dates require separate validation.
 
-## Implementation — Offline-Verified; Live Validation Pending
+## Standalone Example
 
 This standalone implementation adapts the request parameters, price field mapping and separate adjustment handling used in earlier research. It does not depend on an operational trading system or database.
 
@@ -24,7 +33,7 @@ This standalone implementation adapts the request parameters, price field mappin
 
 Only the KRX market code `J` and six-digit stock codes are implemented. The other market/securities in the official API are outside this example. Dates are split into non-overlapping windows of up to 90 calendar days, below the chart endpoint's documented maximum. There is no assertion that all sessions or the entire historical universe are available.
 
-## Setup and Backfill
+## Setup and Historical Backfill
 
 Use Python 3.10+; no third-party Python dependencies are needed. Obtain a valid access token for your authorized KIS environment using the official authentication examples. Set `KIS_APP_KEY`, `KIS_APP_SECRET` and `KIS_ACCESS_TOKEN` **locally**, outside version control. Token creation and renewal are deliberately separate from this price collector. The script does not place orders.
 
@@ -56,7 +65,7 @@ python daily_update.py --db local_prices.sqlite --symbol 005930 --environment de
 
 The example requires that the requested date be eligible for the security. A missing row is reported as missing, not as a successful holiday or a valid zero return. The script does not schedule tasks, issue tokens, or decide the exchange calendar automatically.
 
-## Storage and Coverage
+## Storage and Data Validation
 
 Prices and trading values are validated as finite nonnegative decimal text (prices must be positive), preserving decimal precision in SQLite; volume is an integer. Convert text explicitly to the appropriate numeric representation for analysis. Rows with invalid prices, unknown dates or inconsistent OHLC fail validation; zero-volume days with valid prices can be stored. Suspended securities and zero-OHLC records need separate status handling.
 

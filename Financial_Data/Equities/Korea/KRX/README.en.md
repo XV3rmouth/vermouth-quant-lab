@@ -2,20 +2,29 @@
 
 # KRX — Korean Equities (Manual Download Reference)
 
-**Status: excluded from direct automated collection in Vermouth Quant Lab as of December 27, 2026.**
+> [!IMPORTANT]
+> **Excluded — no direct automated KRX collection (2026-12-27).** This page is a reference for manual downloads and official data products.
 
 Official KRX statistics remain useful for date-specific historical security universes, prices, capitalization, listed shares and delisting records. Following the membership changes effective December 25, 2026, free statistical screens can be accessed without login. KRX explicitly prohibits automated collection (including crawling) of its web screens and data, and unauthorized copying and distribution. Removing the login requirement does not grant scraping permission.
 
-## Access options
+## Access Options
 
-- **Free direct access:** manually view the official website and use its built-in download feature for CSV or other offered files. This repository does not provide a web crawler.
-- **Legacy KRX Open API:** new key issuance has stopped and the official homepage announces closure in Q1 2027. Existing key holders should check their access terms before closure; it is not a long-term automated collection source.
-- **Paid data products:** period-based purchases and subscriptions are available subject to product and contractual terms.
-- **Public Data Portal:** separate automated collectors through the Financial Services Commission API are retained under [FSC](../FSC/README.en.md). The underlying exchange data originates from KRX but the access route is not direct KRX collection.
+| Access route | VQL classification |
+|---|---|
+| Free website viewing | Manually view the official site and download CSV or other offered files. No crawler is provided. |
+| Legacy KRX Open API | New key issuance has stopped; closure is scheduled for Q1 2027. Existing key holders should check current notices and terms before closure. Not adopted for long-term automated collection. |
+| Paid data products | Period-based purchases or subscriptions, subject to product and contractual terms. |
+| Public Data Portal | The separate official [FSC](../FSC/README.en.md) API collector is retained. This is not direct KRX collection. |
 
-The legacy KRX API catalog reports daily domestic equity data from January 4, 2010; the FSC stock-price API starts January 2, 2020. The maximum historical span of manual downloads requires separate verification. Delisted-stock screens support universe research but do not independently establish complete historical coverage, suspension records, delisting proceeds or point-in-time accuracy.
+## Historical Data Coverage
 
-## Official references
+- Legacy KRX API catalog: daily domestic equity data **from 2010-01-04**.
+- FSC stock-price API: **from 2020-01-02**.
+- KRX manual downloads: maximum historical span remains under review.
+
+Delisted-stock screens support universe research but do not independently establish complete historical coverage, suspension records, delisting proceeds or point-in-time accuracy.
+
+## Official References
 
 - [KRX Data Marketplace](https://data.krx.co.kr/) — usage notices and manual downloads
 - [All-stock daily prices](https://data.krx.co.kr/contents/MDC/STAT/standard/MDCSTAT015.jsp)

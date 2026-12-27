@@ -10,6 +10,7 @@
 > **Individual US and Japanese equity history is implemented, but daily prices and universe screens may differ from actual exchange data and listings.** The same limitation applies to Korea. Complete market coverage, final regular-session prices, volume, adjusted prices, trading dates, new listings and delisted securities have not been live-validated. Official US and Japanese sources are researched separately.
 
 ## Usage restrictions and sources (reviewed 2026-12-27)
+
 - [Yahoo Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html): restricts automated data access and collection for any purpose without express prior permission.
 - [yfinance project](https://github.com/ranaroussi/yfinance): independent, unaffiliated tool intended for research and education, with a personal-use notice for Yahoo data. Library licensing and data rights held by Yahoo and content providers are separate.
 - [Yahoo Finance Screener](https://finance.yahoo.com/research-hub/screener/equity/), [yfinance EquityQuery](https://ranaroussi.github.io/yfinance/reference/api/yfinance.EquityQuery.html), [screen](https://ranaroussi.github.io/yfinance/reference/api/yfinance.screen.html), [PriceHistory](https://ranaroussi.github.io/yfinance/reference/yfinance.price_history.html): evidence of documented functionality, not of permission or accuracy.
@@ -49,7 +50,20 @@ Exit 0 means expected fields were received and saved; 1 means failure without re
 
 ## Coverage and validation
 
-- On 2026-12-27, the publicly viewed Yahoo Finance South Korea screener displayed **2,668 stocks**. [KRX's official previous-business-day listing overview](https://data.krx.co.kr/contents/MDC/EASY/visualController/MDCEASY201.cmd) reported 934 KOSPI and 1,841 KOSDAQ securities (2,775 combined; 108 KONEX separately). The count ratio is 96.14%; definitions, identifiers and dates were not reconciled, so this is not a coverage estimate. The displayed count was not obtained by running yfinance.
+### Korean Market — Security Count Comparison (2026-12-27)
+
+| Universe | Securities |
+|---|---:|
+| Yahoo Finance South Korea screener (public display) | 2,668 |
+| [KRX previous-business-day listing overview](https://data.krx.co.kr/contents/MDC/EASY/visualController/MDCEASY201.cmd) — KOSPI | 934 |
+| KRX — KOSDAQ | 1,841 |
+| KRX — KOSPI and KOSDAQ combined | 2,775 |
+| KRX — KONEX (separate) | 108 |
+
+The raw count ratio is 96.14%. Market definitions, security identifiers and dates were not reconciled, and the Yahoo count was not obtained by running yfinance. **This is not an estimate of collection coverage.** See the [Korean equity source comparison](../Korea/README.en.md) for source-specific capabilities.
+
+### Common Validation Limitations
+
 - US and Japanese total-universe and price coverage were not audited. Accessible daily securities and prices may differ from the real exchange.
 - A current screener is not a historical point-in-time universe. Delisted history and complete coverage remain unverified; survivorship bias is not eliminated.
 - **Offline validation used only mock library responses and synthetic bars.** All 19 offline tests passed. Actual installed-yfinance integration, live Yahoo quote requests and full-market screens were not tested.
