@@ -2,40 +2,75 @@
 
 # Trading Simulator
 
-Practice discretionary trading against historical daily charts, without a broker connection or trade recommendations. Trading Simulator is the public name of Project Dune; the internal Dune filenames, launchers and local storage paths remain unchanged.
+Practice buying and selling against historical price charts, one trading day at a time. Choose the instruments and dates you want, retrieve data from Yahoo Finance, and make simulated trades without seeing future prices. Review your decisions after the session.
 
-**0.2.0-rc.11 — release candidate; Windows desktop acceptance pending.** Source code and the portable package include no actual market prices. [Design](DESIGN.md) · [Verification and limitations](VERIFICATION.md)
+The application places no real orders and provides no trade recommendations. It requires neither a brokerage account nor an external database. Once a dataset is prepared, replay works offline.
 
-## Getting started on Windows
+**Current version: 0.2.0-rc.11 (release candidate).** Actual data retrieval and simulation-engine checks have passed; Windows desktop acceptance is pending.
 
-1. Download [Dune-Windows.zip](Dune-Windows.zip) and check its [SHA-256](Dune-Windows.zip.sha256). Extract the Dune folder to a fixed location.
-2. Run **Yahoo-Dataset.cmd** with Python 3.12 (3.11+) and Tkinter installed. The first run installs pinned dependencies into a dedicated virtual environment (yfinance 1.9.0, exchange_calendars 4.11.3, pandas 2.3.3). Internet access is needed for installation and collection only.
-3. If you are authorized to access the data, search by company or ETF name (English recommended) or enter the exact ticker. Select the intended listing and add it to the list. Examples: 005930.KS, AAPL, 7203.T. Supported markets are KR, US and JP, with stocks and supported ETFs. Select dates using the calendar or YYYY-MM-DD (inclusive, 2010-01-01 to the previous UTC day).
-4. Select **Review & build**, check the exact ticker, identity, exchange, type, currency and date range, then **Confirm & build**. The builder rejects identity changes, invalid inputs and failed instruments; up to 50 tickers and at least 62 continuous valid bars per instrument are required. No partial snapshot is published on failure. Check coverage.report.json for retained ranges and excluded rows.
-5. Use Open Folder to find the generated .dune file. Run **Dune.cmd** or open the packaged index.html in a compatible browser, and import the file. Replay works offline thereafter; an existing compatible dataset can also be imported without Python or internet.
+[Download Windows ZIP](Dune-Windows.zip) · [SHA-256](Dune-Windows.zip.sha256) · [Quick-start checklist (Korean)](START_KO.txt)
 
-Search depends on Yahoo results: a Korean or Japanese company name may yield no results, so use the English name or ticker and verify the specific share class and exchange. Data are stored under the local Dune directory (Windows: %LOCALAPPDATA%\Dune\Yahoo\Runs); existing snapshots and browser records are not overwritten. When updating an old installation, remove obsolete Prepare.cmd, prepare.py and arthur.py manually while preserving your data and browser profile.
+## Features
 
-## Simulation
+- **Instrument selection:** search by company name or ticker and build a dataset for the instruments and dates you choose.
+- **Blind replay:** random starting dates, optional instrument/date concealment, daily stepping and autoplay.
+- **Chart analysis:** daily, weekly and monthly bars, technical indicators, drawing tools, zoom and pan.
+- **Simulated orders:** individual or portfolio sessions, buy and sell orders, limit orders, edits and cancellations, maximum quantity and configurable trading costs.
+- **Review:** equity curve, win rate by completed holding cycle, buy-and-hold comparison, trade replay, CSV and image export.
 
-- Individual and portfolio modes, random starting windows, optional date and name concealment, virtual starting price 100 (P), configurable capital and fees, and adjustable session duration.
-- Daily, weekly and monthly charts, indicators, drawing, zoom, chart explorer and keyboard shortcuts.
-- Long-only simulated orders: current close, next open and supported limit orders, quantity and Max, edits and cancellations.
-- Equity curve, cycle win rates, optional Buy & Hold comparison, trade replay, CSV and screenshot export.
+## Getting started
 
-See the [Korean quick-start checklist](START_KO.txt) and [design](DESIGN.md). Keep the same browser profile and path for access to IndexedDB records; CSV export is not a full backup. Avoid editing one session in multiple tabs.
+### 1. Prepare data on Windows
 
-## Data and limitations
+Extract the ZIP to a fixed folder. Data collection requires Python 3.12 (recommended; 3.11 or newer), Tkinter and an internet connection.
 
-The optional Yahoo retrieval is explicitly user-triggered; there is no automatic background collection or broker integration. The software is not a Yahoo product. yfinance's software license does not grant rights to the provider's data. Consult the [yfinance project](https://github.com/ranaroussi/yfinance) and [Yahoo terms](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html) and obtain authorized inputs. No redistribution rights or blanket permission for data use are implied, including noncommercial use. Do not redistribute retrieved data unless permitted.
+1. Run **Yahoo-Dataset.cmd**. On first launch it installs the required Python packages into a dedicated virtual environment.
+2. Confirm that you are authorized to access the data. Enter a company name (English recommended) or ticker in **Search**, select the correct listing and click **Add selected tickers**, or enter the tickers directly.
+3. Choose the start and end dates in the calendar, or type them.
+4. Select **Review & build**, verify the names, tickers, exchanges, types, currencies and dates, then click **Confirm & build**.
+5. When the build succeeds, select **Open Folder** to find the .dune dataset.
 
-For practice, OHLC is rescaled using Adj Close/Close; splits and dividends are not applied again, volume is as provided and FX is not modeled. Missing and invalid sessions and suspicious boundaries split continuous runs; the longest valid segment per instrument is retained. Out-of-calendar rows are discarded only if volume and corporate actions are all zero. Requested coverage is not guaranteed. The simulator does not establish actual historical execution prices, point-in-time universe membership or investment returns.
+A dataset is generated only if all requested instruments pass validation. Check coverage.report.json for failures, excluded dates and retained ranges.
 
-The previously published standalone offline CSV converter remains available for authorized inputs (market, code, name, date, open, high, low, close, volume); run python make_snapshot.py --help. It emits a legacy price-only format and does not independently validate trading sessions or corporate actions.
+### 2. Start a practice session
 
-## Development and checks
+1. Run **Dune.cmd** or open the packaged index.html in a compatible browser. Unlike data preparation, replay requires neither Python nor an internet connection.
+2. Select **Import** and open the .dune file.
+3. In **New session**, choose Individual or Portfolio, instruments, the practice period and initial capital.
+4. Use **Buy / Sell** to place simulated orders and advance the date. Open **Review** for results and **Replay trades** to revisit the charts at execution.
 
-From this directory, run:
+If you already have a compatible dataset, skip the data preparation step. The application uses an English interface.
+
+## Data coverage
+
+| Item | Current support |
+| --- | --- |
+| Data source | Yahoo Finance via yfinance |
+| Instruments | User-selected stocks and exchange-traded funds (ETFs), up to 50 |
+| Markets | South Korea, United States and Japan, subject to identity, exchange and currency validation |
+| Ticker examples | Samsung Electronics 005930.KS, Apple AAPL, Toyota 7203.T |
+| Frequency | Daily bars (weekly and monthly charts derived from daily data) |
+| Request dates | January 1, 2010 through the previous UTC day, inclusive |
+| Minimum history | At least 62 consecutive valid daily bars per instrument; longer sessions require more data |
+
+Not every country, asset class or symbol listed by Yahoo Finance is supported. Search depends on the provider; Korean or Japanese names may return no results. Use an English name or exact ticker and check the listing. Full history for the requested date range is not guaranteed.
+
+## Data and simulation limitations
+
+- No actual market prices are bundled with the source or ZIP. Users retrieve authorized data and store it locally. yfinance is not an official Yahoo product. Consult the [yfinance project](https://github.com/ranaroussi/yfinance) and [Yahoo terms](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html). Data access and redistribution rights are separate from the software license.
+- Simulated open, high, low and close prices are rescaled by the adjusted-close/close ratio. Dividends and splits are not applied again; exchange rates are not modeled. New sessions use virtual prices normalized to 100 at the start.
+- Missing or invalid sessions and suspicious price discontinuities break continuous runs. The longest valid run per instrument is retained. Genuine price jumps can also be excluded; review the coverage report.
+- Daily-bar execution does not reconstruct actual intraday sequencing, fill availability, historical broker fees/taxes or a point-in-time investment universe. Practice results are not actual investment performance or statistical backtest evidence.
+
+Data and practice records are stored locally. Keep the same browser profile and extraction path; deleting browser storage, using a private window or moving the folder can make prior records unavailable. CSV is not a complete backup.
+
+## Development and verification
+
+[Design and calculation rules](DESIGN.md) · [Verification record and remaining checks](VERIFICATION.md)
+
+Full source, tests and the Windows package are available in this repository. Actual-data checks covered six instruments and a 129-step shared portfolio, plus a separate three-instrument, 60-step session. Automated regression checks passed. Windows first launch, calendar interaction, browser record restoration, display scaling and clipboard remain unverified.
+
+From the full source directory (not the extracted portable package):
 
 ```sh
 python build.py
@@ -44,6 +79,4 @@ node test.js
 python test_reference.py
 ```
 
-For local actual-data engine validation: node test_live_snapshot.js PATH STEPS. Browser tests require Playwright and Chromium. The current verification records actual provider search, confirmed retrieval, replay-engine checks and separate synthetic regressions; Windows launchers, Tk calendar interaction, browser file-origin storage, DPI and clipboard are still pending. No actual prices are included in this repository or ZIP.
-
-Third-party html-to-image 1.11.13 notice: [vendor/LICENSE.txt](vendor/LICENSE.txt). Public source availability does not by itself grant a software license; see [repository publication notes](../../REPRODUCIBILITY.md).
+A separate offline converter for authorized CSV inputs produces the legacy price-only format; run `python make_snapshot.py --help` from the source directory. It does not independently validate sessions or corporate actions. See [third-party notices](vendor/LICENSE.txt) and [repository publication notes](../../REPRODUCIBILITY.md).
