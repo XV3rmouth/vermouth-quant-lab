@@ -22,4 +22,6 @@ Each category documents relevant data providers, historical coverage, collection
 
 **Status:** Under development. The table describes the intended scope, not confirmed availability or completed live validation. The KIS price collector, OpenDART receipt-metadata collector and FSC collectors are designed for local use. The FSC API supplies unadjusted prices from 2020 onward; live validation is pending. [Direct KRX access](Equities/Korea/KRX/README.en.md) is excluded from automated collection and documented only as a manual-download reference. Under Naver's official usage restrictions, do not automate collection or use the data without separate applicable permission; the preserved research code is not an operational data source. No raw datasets are published.
 
+The shared [Yahoo Finance (yfinance)](Equities/Yahoo_Finance/README.en.md) Historical and Daily Screen for Korea, the US and Japan are also **Research Reference Implementations**. Yahoo restricts automated collection without express prior permission; live authorization, complete coverage, prices and session definitions remain unverified. In particular, US and Japanese individual-equity access and daily screens are not guaranteed to match or represent actual exchange data.
+
 [Back to Vermouth Quant Lab](../README.en.md)

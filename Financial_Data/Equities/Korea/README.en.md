@@ -20,6 +20,9 @@ Authenticated brokerage API for daily and intraday equity prices, including orig
 
 The existing Historical and Daily Screen code is preserved as a **Research Reference Implementation**. The [official help center](https://help.pay.naver.com/faq/content.help?faqId=17106) prohibits processing data for use in personal programs or websites beyond directly viewing the service; general crawler access is also restricted. Do not automate collection or use the data without separate applicable permission. This is neither an official public API nor an operational data source. Historical market capitalization is excluded; complete historical universe, live responses and session coverage remain unverified.
 
+### [Yahoo Finance (yfinance)](../Yahoo_Finance/README.en.md)
+Shared research reference for Korean individual-equity Historical and regional Daily Screen. Exact KOSPI/KOSDAQ universe agreement, exchange daily prices and delisted coverage remain unverified. Under [Yahoo's Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html), do not automate collection or use the results without applicable separate prior permission.
+
 ## Supplementary Sources and Manual Downloads
 
 [KRX](KRX/README.en.md) is excluded from direct automated collection as of December 27, 2026. Its website prohibits automated collection and the legacy Open API is scheduled to close; free direct access is documented as manual viewing and official file downloads.
