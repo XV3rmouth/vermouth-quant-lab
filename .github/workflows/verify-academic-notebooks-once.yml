@@ -1,0 +1,34 @@
+name: Verify academic notebooks (one-off)
+on:
+  push:
+    branches:
+      - 'verify/academic-notebooks-71e566b'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Academic_Implementations/Textbook_Studies
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install notebook dependencies
+        run: |
+          python --version
+          python -m pip install --disable-pip-version-check -r requirements.txt
+          python -m pip check
+      - name: Verify environment
+        run: python -c "import sys,numpy,pandas,scipy,sklearn,matplotlib; print(sys.version); print('numpy',numpy.__version__,'pandas',pandas.__version__,'scipy',scipy.__version__,'scikit-learn',sklearn.__version__,'matplotlib',matplotlib.__version__)"
+      - name: Compile all nine notebooks
+        run: python verify_notebooks.py --syntax-only
+      - name: Run seven selected numerical checks
+        run: python verify_numerical_core.py
+      - name: Execute all nine notebooks
+        run: python verify_notebooks.py
