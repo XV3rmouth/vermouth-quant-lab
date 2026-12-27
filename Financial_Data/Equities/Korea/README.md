@@ -14,7 +14,7 @@ Authenticated brokerage API for daily and intraday equity prices, including orig
 
 ### [Naver Finance](Naver_Finance/)
 
-Historical price charts and individual listed-company analysis. Useful for selected-security time series and cross-checks, but not established as a complete historical market universe.
+Historical price charts and individual listed-company analysis. The [historical and daily-screen collectors](Naver_Finance/) provide a single-security range and latest provider-listed market snapshot, with offline tests and explicit source/authorization limitations. Historical market capitalization is excluded. Not established as a complete historical market universe; live access and cross-source session coverage require validation.
 
 ## Supplementary Data Sources
 
