@@ -2,13 +2,11 @@
 
 # 금융 머신러닝
 
-> [!NOTE]
-> **English version available.** [Read this page in English.](README.en.md)
+금융시장의 예측력, 포트폴리오 배분, 학습 목표와 위험을 직접 연구합니다. 연구 질문, 설계, 검증 결과 및 한계를 구분하여 기록합니다.
 
-금융시장에서 머신러닝을 활용한 퀀트 연구입니다.
+- [알파 연구](Alpha_Research/) — 종목 선정, 예측력 및 시장 정보의 기여도.
+- [포트폴리오 관리](Portfolio_Management/) — 학습 기반 배분, 보상 설계 및 위험관리.
 
-- [알파 연구](Alpha_Research/) — 팩터 구조, 신호 및 수익률 예측.
-- [포트폴리오 관리](Portfolio_Management/) — 학습 기반 배분, 투자 의사결정 및 위험관리.
-- [논문 재현](Paper_Replication/) — 금융 머신러닝 연구 재현.
+선행연구의 학습과 재현은 [학술 구현 — 논문 학습](../Academic_Implementations/Paper_Studies/)에서 관리합니다. 여기에 포함된 공동연구는 공개 가능한 연구 설명만 제공하며, 공개 허락이 확인되지 않은 코드·데이터·결과는 배포하지 않습니다.
 
 [메인으로 돌아가기](../README.md)

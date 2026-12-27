@@ -2,26 +2,23 @@
 
 # Alpha Research
 
-Machine learning for understanding factor effects, return structure and investment signals.
+Research on return structure, stock selection and the predictive contribution of market information in Korean equities. New Decode studies are distinguished from earlier exploratory results.
 
-## [Cluster-Based Decile Analysis](Cluster_Based_Decile_Analysis/README.en.md)
+## Decode studies
 
-**Description**
+| Study | Main research question | Status |
+| --- | --- | --- |
+| [Decode 1](Decode_1/README.en.md) | Predictive power and persistence of technical indicators | Research design |
+| [Decode 2](Decode_2/README.en.md) | Which features and combinations contribute predictive information? | Follow-up candidate |
+| [Decode 3](Decode_3/README.en.md) | Does predictive power depend on prior price behavior? | Follow-up candidate |
+| [Decode 4](Decode_4/README.en.md) | Incremental predictive information beyond prices | Follow-up candidate |
+| [Decode 5](Decode_5/README.en.md) | Can numerical price series classify observed chart patterns? | Follow-up candidate |
 
-Extends conventional extreme-decile spread analysis by examining the structure of factor effects through clustering and cluster stability. The study investigates whether factor-return relationships are monotonic or threshold-like, with implications for ranking-based versus threshold-based stock selection.
+Decode 1 has priority. The names and scope of 2–5 are provisional. No new Decode empirical results are available.
 
-**Conclusion**
+## Earlier research
 
-Pending empirical revalidation.
-
-## [OHLCV-Based Stock Selection](OHLCV_Based_Stock_Selection/README.en.md)
-
-**Description**
-
-Investigates whether machine learning can use technical indicators derived from historical OHLCV to identify securities with favorable subsequent returns.
-
-**Conclusion**
-
-The legacy raw-price performance is invalid; feature calculation code is available and a corrected empirical validation is pending.
+- [Cluster-Based Decile Analysis](Cluster_Based_Decile_Analysis/README.en.md) — Dependence structure of factor effects. Public collaborative-research description; empirical revalidation pending.
+- [OHLCV-Based Stock Selection](OHLCV_Based_Stock_Selection/README.en.md) — An earlier exploration informing Decode. Legacy raw-price performance is invalid; only previously published feature-calculation code is retained. It is not evidence of new predictive power or investment performance.
 
 [Back to Financial Machine Learning](../README.en.md)

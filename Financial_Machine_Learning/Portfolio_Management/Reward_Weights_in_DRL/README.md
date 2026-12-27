@@ -22,4 +22,6 @@ $$R_t=(1-\beta)\widetilde{r}_t-\beta\widetilde{DSV}_t$$
 
 공동연구 코드, 원천 데이터 및 원본 보고서는 배포하지 않습니다. 추가 공개는 공동연구자 동의와 실험 근거 검토가 필요합니다.
 
+관련한 별도 연구 질문은 [UROP 보상 통제 실험](../UROP_Reward_Controlled_Experiment/)을 참고하세요. 본 페이지와 실험·결과를 혼용하지 않습니다.
+
 [포트폴리오 관리로 돌아가기](../README.md)

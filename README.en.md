@@ -18,11 +18,11 @@ Raw financial datasets are generally not redistributed due to licensing and data
 
 | Research Area | Description |
 |---|---|
-| [Academic Implementations](Academic_Implementations/README.en.md) | Textbook-based implementations, methods from research papers, and independent computational exercises. |
+| [Academic Implementations](Academic_Implementations/README.en.md) | Textbook studies, published-paper methods and reproduction studies, and independent computational exercises. |
 | [Applications](Applications/README.en.md) | Independently developed financial software and simulation tools. |
 | [Empirical Finance](Empirical_Finance/README.en.md) | Traditional quantitative finance, empirical asset pricing and rule-based investment research. |
 | [Financial Data](Financial_Data/README.en.md) | Financial data collection, validation, and dataset construction. |
-| [Financial Machine Learning](Financial_Machine_Learning/README.en.md) | Machine learning-based alpha research, portfolio management and paper replication. |
+| [Financial Machine Learning](Financial_Machine_Learning/README.en.md) | Machine learning-based stock selection, predictive research and portfolio management. |
 | [Trading Systems](Trading_Systems/README.en.md) | KIS Open API-based trading infrastructure and investment automation. |
 
 ## Main Research

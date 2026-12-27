@@ -21,11 +21,11 @@ Vermouth Quant Lab은 실증 분석, 통계적 검증, 재현 가능한 계산 �
 
 | 분야 | 설명 |
 |---|---|
-| [학술 구현](Academic_Implementations/) | 교재 기반 구현, 논문 방법론 및 독립 계산·통계 실습 |
+| [학술 구현](Academic_Implementations/) | 교재 학습, 논문 방법론·재현 학습 및 독립 계산·통계 실습 |
 | [애플리케이션](Applications/) | 독립 개발 금융 소프트웨어 및 시뮬레이션 도구 |
 | [실증 금융](Empirical_Finance/) | 전통 퀀트 금융, 실증 자산가격결정 및 규칙 기반 투자 연구 |
 | [금융 데이터](Financial_Data/) | 금융 데이터 수집, 검증 및 데이터셋 구축 |
-| [금융 머신러닝](Financial_Machine_Learning/) | 머신러닝 기반 알파 연구, 포트폴리오 관리 및 논문 재현 |
+| [금융 머신러닝](Financial_Machine_Learning/) | 머신러닝 기반 종목 선정, 예측력 연구 및 포트폴리오 관리 |
 | [트레이딩 시스템](Trading_Systems/) | KIS Open API 기반 거래 인프라 및 투자 자동화 |
 
 ## 주요 연구

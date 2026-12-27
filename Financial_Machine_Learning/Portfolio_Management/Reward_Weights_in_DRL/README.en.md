@@ -22,4 +22,6 @@ Experiments have been conducted, but final numerical results and statistical int
 
 No collaborative source code, raw data or original report is distributed here. Further publication requires contributor consent and review of the experimental evidence.
 
+For a related but separate research question, see [UROP Reward-Controlled Experiment](../UROP_Reward_Controlled_Experiment/README.en.md). The experiments and results are not combined with this study.
+
 [Back to Portfolio Management](../README.en.md)

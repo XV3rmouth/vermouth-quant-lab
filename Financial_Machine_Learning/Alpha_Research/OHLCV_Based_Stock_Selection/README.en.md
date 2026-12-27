@@ -35,4 +35,6 @@ The output `monthly_features.csv` contains month-end features and a completeness
 
 Before implementing a fair rerun, verify historical eligibility at each signal, define open-to-open returns using exact trading sessions and terminal proceeds, avoid dropping test candidates based on the availability of future returns, enforce the label-availability embargo, model fees and executable turnover, and compare against momentum/equal-weight benchmarks with out-of-sample Rank IC and uncertainty. Earlier price-only prototypes did not establish these conditions; the performance/backtest code is not distributed as a validated system.
 
+The new research design building on this earlier exploration is managed in [Decode 1](../Decode_1/README.en.md). Legacy performance is not evidence for the new study.
+
 [Back to Alpha Research](../README.en.md)
