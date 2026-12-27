@@ -17,7 +17,7 @@ The integration was tested in Python 3.12 with the installed NumPy, pandas and S
 
 | Area | Local verification |
 | --- | --- |
-| Academic Notes | 8 unit tests: synthetic binary response, finite differences and PPO objective |
+| Academic Implementations (formerly Academic Notes) | 8 unit tests: synthetic binary response, finite differences and PPO objective |
 | Applications | 3 CSV converter tests; JavaScript replay-engine regression script passed |
 | Empirical Finance | 23 tests: concentration, small-cap CSV baseline, NCAV and mean–variance allocation |
 | Financial Machine Learning | 3 OHLCV feature tests |
@@ -27,6 +27,10 @@ The integration was tested in Python 3.12 with the installed NumPy, pandas and S
 All 77 Python tests passed. JavaScript syntax checks and the replay-engine script also passed. The browser regression did not run because the local Chromium executable was unavailable; the browser test is provided for independent execution. No fresh dependency installation was performed; installed versions were used. The legacy live SQL workflow, browser-based application acceptance, financial-provider access, true market data, GPU training, Windows/desktop scheduling, real accounts, order submission and other SQL database engines remain outside this validation scope.
 
 Run tests from each project's documented working directory; the research folders intentionally have independent module namespaces.
+
+## Academic Implementations: textbook notebooks
+
+The restructured academic area retains the existing independent exercises and paper algorithm implementations. Seven revised finance-machine-learning notebooks and two condensed textbook workflow notebooks were added. All nine passed code compilation and cleared-output checks; seven selected numerical checks passed. Full notebook execution remains pending because SciPy, scikit-learn and Matplotlib were unavailable in the review environment. See [notebook verification](Academic_Implementations/Textbook_Studies/VERIFICATION.md). These tests are distinct from the historical integration tests above.
 
 ## Trading Simulator 0.2.0-rc.11 (2026-12-27)
 

@@ -4,7 +4,7 @@
 
 **Source:** Manfred Gilli, Dietmar Maringer and Enrico Schumann, *Numerical Methods and Optimization in Finance*, Academic Press, 2011. Chapter 4: Finite difference methods.
 
-The original private study archive contains chapter notes and independently reconstructed MATLAB examples. This public folder contains a separate Python educational implementation based on the underlying mathematical method, not copied textbook listings.
+Independent Python exercises based on the underlying mathematical methods. Original textbook code is not redistributed.
 
 ## Exercises
 
