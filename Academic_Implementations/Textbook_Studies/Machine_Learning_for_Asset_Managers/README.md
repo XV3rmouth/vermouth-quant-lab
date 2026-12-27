@@ -6,14 +6,14 @@ Marcos M. López de Prado, Cambridge University Press, 2020.
 
 금융 머신러닝 교재의 2–8장에 제시된 개념과 코드 예제를 학습하면서, 일부 계산 과정을 검증된 Python 환경에 맞게 다시 작성한 노트북입니다. 금융 데이터의 상관구조, 레이블 생성, 특성 평가와 포트폴리오 배분 등을 작은 합성 데이터로 살펴봅니다.
 
-## 원본과 VQL 학습용 재작성본
+## 원본과 학습용 재작성본
 
 - [원서 (Cambridge University Press)](https://www.cambridge.org/core/elements/abs/machine-learning-for-asset-managers/6D9211305EA2E425D33A9F38D0AE3545) — 각 장의 원본 방법론과 코드 예제에 대한 출처입니다.
 - [저자 출판물 목록](https://www.quantresearch.org/Publications.htm) — 저자의 원서 및 관련 연구를 확인할 수 있습니다.
 
 저자 또는 출판사가 별도로 공개한 공식 코드 파일은 확인하지 못했습니다. 따라서 원서의 장을 원본 출처로 안내하며, 제3자 구현을 공식 원본 코드라고 표시하지 않습니다.
 
-| 원서의 장 | 학습 주제 | VQL 학습용 노트북 |
+| 원서의 장 | 학습 주제 | 학습용 노트북 |
 | --- | --- | --- |
 | 2 | 상관행렬의 잡음 제거와 공통 성분 분리 | [Examples.ipynb](Chapter_02/Examples.ipynb) |
 | 3 | 엔트로피, 상호정보량과 정보 기반 거리 | [Examples.ipynb](Chapter_03/Examples.ipynb) |
@@ -28,7 +28,7 @@ Marcos M. López de Prado, Cambridge University Press, 2020.
 - 원서의 방법을 바탕으로 선택한 예제의 계산을 다시 작성하고, 지정된 NumPy·pandas·SciPy·scikit-learn 버전에 맞추어 실행 가능한 형태로 정리했습니다.
 - 작은 합성 데이터와 일부 수치 검사를 사용하여 계산 과정을 확인할 수 있도록 했습니다. 원서의 본문, 공식 코드 파일, 원래 실험 출력은 재배포하지 않습니다.
 
-VQL의 기여 범위는 선택한 예제의 재작성과 실행·수치 검증이며, 원서의 모든 코드나 수치 결과를 재현하지는 않습니다.
+이 자료의 수정 범위는 선택한 예제의 재작성과 실행·수치 검증이며, 원서의 모든 코드나 수치 결과를 재현하지는 않습니다.
 
 ## 해석 시 유의사항
 

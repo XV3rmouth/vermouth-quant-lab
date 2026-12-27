@@ -6,7 +6,7 @@ Collection code and source references for Korean daily equity prices, historical
 
 ## Data Source Comparison
 
-As of 2026-12-27, VQL limits Korean equity price collection to four sources: **KIS, the Financial Services Commission (FSC), Naver Finance, and Yahoo Finance (yfinance).**
+As of 2026-12-27, this repository limits Korean equity price collection to four sources: **KIS, the Financial Services Commission (FSC), Naver Finance, and Yahoo Finance (yfinance).**
 
 - **Daily Screen:** collect security-level observations for the latest available trading date.
 - **Historical:** collect a single security’s daily time series over a specified date range.
@@ -41,7 +41,7 @@ As of 2026-12-27, VQL limits Korean equity price collection to four sources: **K
 - **Under review / pending:** insufficient evidence or outstanding validation.
 - **Not provided / not implemented:** a limitation of the specified API, response, or current public implementation.
 
-¹ Arthur’s full-market KIS daily collection is under development. VQL’s standalone public example is limited to individual-security prices and daily updates, with offline tests completed. The capitalization reference date and closing-session basis remain under review.
+¹ Arthur’s full-market KIS daily collection is under development. The standalone public example is limited to individual-security prices and daily updates, with offline tests completed. The capitalization reference date and closing-session basis remain under review.
 
 ² FSC updates after 13:00 KST on the next business day. Date-specific universes and historical capitalization/listed-share fields are documented, but actual responses from 2020-01-02 onward and coverage of delisted, suspended and newly listed securities remain under review.
 
@@ -98,14 +98,14 @@ Other brokerage APIs are outside the current scope because of overlapping functi
 
 ### FinanceDataReader and pykrx
 
-These two libraries access existing providers rather than independent price sources. VQL does not add them as separate collectors or dependencies.
+These two libraries access existing providers rather than independent price sources. This repository does not add them as separate collectors or dependencies.
 
 | Library | Underlying sources | Reason for exclusion |
 |---|---|---|
 | [FinanceDataReader](https://github.com/FinanceData/FinanceDataReader) | [Source-selection code](https://github.com/FinanceData/FinanceDataReader/blob/master/src/FinanceDataReader/data.py): Naver by default for Korean individual equities, also Yahoo. Listings, cap and selected indices use a [KRX CSV cache](https://github.com/FinanceData/fdr_krx_data_cache). | Overlapping sources. Limited access to individual KRX and delisted prices absent from the cache; cache-data use and redistribution permission unconfirmed. |
 | [pykrx](https://github.com/sharebook-kr/pykrx) | [Daily-bar implementation](https://github.com/sharebook-kr/pykrx/blob/master/pykrx/stock/stock_api.py): Naver for default adjusted prices, KRX for unadjusted prices and major market-level queries. | Overlapping sources. [Login and session-management changes](https://github.com/sharebook-kr/pykrx/releases) concern technical access, not automated-collection permission. |
 
-Restrictions in the [KRX 2026-12-25 usage notice](https://data.krx.co.kr/), [Naver's official guidance](https://help.pay.naver.com/faq/content.help?faqId=17106), and [Yahoo's Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html) are not superseded by libraries. Open-source licensing, technical access, and data-use or redistribution rights are distinct. This is a VQL scope decision, not a finding that every use of either library is unlawful. Based on documentation, source code and repository metadata reviewed on 2026-12-27; no live collection or verification of cache-data rights or actual availability was performed.
+Restrictions in the [KRX 2026-12-25 usage notice](https://data.krx.co.kr/), [Naver's official guidance](https://help.pay.naver.com/faq/content.help?faqId=17106), and [Yahoo's Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html) are not superseded by libraries. Open-source licensing, technical access, and data-use or redistribution rights are distinct. This is a decision about the scope of this repository, not a finding that every use of either library is unlawful. Based on documentation, source code and repository metadata reviewed on 2026-12-27; no live collection or verification of cache-data rights or actual availability was performed.
 
 ## Data Validation Criteria
 

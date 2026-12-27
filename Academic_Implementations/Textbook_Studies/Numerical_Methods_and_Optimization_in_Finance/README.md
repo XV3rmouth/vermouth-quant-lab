@@ -6,11 +6,11 @@ Manfred Gilli, Dietmar Maringer, Enrico Schumann, *Numerical Methods and Optimiz
 
 원서의 MATLAB 예제와 수학적 방법을 참고하여 선택한 계산을 Python으로 다시 작성한 학습 자료입니다. 미분방정식과 유럽형 풋옵션에서 수치 근사값을 해석적 해와 비교합니다.
 
-## 원본과 VQL Python 실습
+## 원본과 Python 실습
 
 [원서 (Elsevier)](https://www.sciencedirect.com/science/book/9780123756626) · [저자 교재 안내](https://enricoschumann.net/NMOF.htm) · [초판 공식 예제 저장소](https://gitlab.com/NMOF/NMOF1-Code) · [4장 원본 MATLAB 파일](https://gitlab.com/NMOF/NMOF1-Code/-/tree/master/C-FiniteDifferences/M)
 
-| 학습 주제 | 저자의 관련 원본 파일 | VQL Python 실습 |
+| 학습 주제 | 저자의 관련 원본 파일 | Python 실습 |
 | --- | --- | --- |
 | 명시적 오일러법 | [ODE1a.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/ODE1a.m) | [finite_difference.py](finite_difference.py) |
 | 유럽형 풋옵션 유한차분법 및 해석적 가격 비교 | [FDM1DEuPut.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/FDM1DEuPut.m), [GridU1D.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/GridU1D.m), [BSput.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/BSput.m) | [finite_difference.py](finite_difference.py) |
@@ -35,6 +35,6 @@ python -m unittest -v test_finite_difference
 
 ## 출처 및 이용 범위
 
-수학적 방법과 원본 MATLAB 예제의 출처는 Gilli, Maringer, Schumann의 교재와 위 공식 저장소입니다. VQL 자료는 해당 방법을 학습하기 위한 Python 재작성본이며, 원본 파일은 재배포하지 않고 링크로 제공합니다. 모든 수치 모수는 계산 방법을 설명하기 위한 예시로, 실제 옵션의 적정가격이나 투자 성과를 평가하지 않습니다.
+수학적 방법과 원본 MATLAB 예제의 출처는 Gilli, Maringer, Schumann의 교재와 위 공식 저장소입니다. 이 자료는 해당 방법을 학습하기 위한 Python 재작성본이며, 원본 파일은 재배포하지 않고 링크로 제공합니다. 모든 수치 모수는 계산 방법을 설명하기 위한 예시로, 실제 옵션의 적정가격이나 투자 성과를 평가하지 않습니다.
 
 [교재 학습으로 돌아가기](../README.md)

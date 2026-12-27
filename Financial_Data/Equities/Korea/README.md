@@ -9,7 +9,7 @@
 
 ## 데이터 원천 비교
 
-2026-12-27 기준, VQL의 국내 주식 시세 수집 범위는 **KIS, 금융위원회(FSC), 네이버 금융, Yahoo Finance(yfinance)** 네 가지입니다.
+2026-12-27 기준, 이 저장소의 국내 주식 시세 수집 범위는 **KIS, 금융위원회(FSC), 네이버 금융, Yahoo Finance(yfinance)** 네 가지입니다.
 
 - **일별 적재 (Daily Screen):** 최근 수집 가능한 거래일의 종목별 시세를 확보합니다.
 - **기간 적재 (Historical):** 특정 종목의 지정 기간 내 일별 시세를 확보합니다.
@@ -44,7 +44,7 @@
 - **확인 중:** 근거가 부족하거나 검증이 아직 남아 있습니다.
 - **미제공 / 미구현:** 해당 API·응답 또는 현재 공개 코드 범위에서 제공하지 않거나 구현하지 않은 기능입니다.
 
-¹ KIS의 전체 시장 일별 적재는 Arthur에서 개발 중입니다. VQL의 독립 공개 예제는 개별 종목의 가격 수집 및 일별 갱신에 한정되며 오프라인 테스트를 완료했습니다. 시가총액의 기준일·마감 시점은 확인 중입니다.
+¹ KIS의 전체 시장 일별 적재는 Arthur에서 개발 중입니다. 독립 공개 예제는 개별 종목의 가격 수집 및 일별 갱신에 한정되며 오프라인 테스트를 완료했습니다. 시가총액의 기준일·마감 시점은 확인 중입니다.
 
 ² FSC는 다음 영업일 13시(KST) 이후 갱신됩니다. 날짜별 종목군과 과거 시가총액·상장주식수 필드가 문서화돼 있으나, 2020-01-02 이후 실제 응답과 상장폐지·거래정지·신규상장 커버리지는 확인 중입니다.
 
@@ -108,7 +108,7 @@ FnGuide의 [2026-12-08 약관 개정 안내](https://help-fnguide.fnguide.com/ko
 | [FinanceDataReader](https://github.com/FinanceData/FinanceDataReader) | [원천 선택 코드](https://github.com/FinanceData/FinanceDataReader/blob/master/src/FinanceDataReader/data.py): 국내 개별 종목 기본 네이버, Yahoo 지원. 종목 목록·시가총액·일부 지수 등은 [KRX CSV 캐시](https://github.com/FinanceData/fdr_krx_data_cache). | 원천 중복. 캐시에 없는 개별 KRX 가격·상장폐지 가격 지원 제한, 캐시 데이터 이용·재배포 허락 미확인. |
 | [pykrx](https://github.com/sharebook-kr/pykrx) | [일봉 구현](https://github.com/sharebook-kr/pykrx/blob/master/pykrx/stock/stock_api.py): 기본 수정주가 네이버, 비수정주가 및 주요 시장 단위 조회 KRX. | 원천 중복. [로그인·세션 관리 변경](https://github.com/sharebook-kr/pykrx/releases)은 기술적 접근 방식이지 데이터 자동 수집 허가가 아닙니다. |
 
-[KRX 2026-12-25 이용수칙](https://data.krx.co.kr/), [네이버 공식 안내](https://help.pay.naver.com/faq/content.help?faqId=17106), [Yahoo 이용약관](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)의 제한은 라이브러리를 사용해도 해소되지 않습니다. 코드의 오픈소스 라이선스, 기술적 접근 가능성, 데이터 이용·재배포 권한은 구분합니다. 이는 VQL 구현 범위에 대한 결정이며 모든 라이브러리 이용이 불법이라는 판단은 아닙니다. 2026-12-27 공개 문서·소스코드·저장소 메타데이터 검토 기준이며 라이브 수집 및 캐시 데이터 권한·실제 가용성은 확인하지 않았습니다.
+[KRX 2026-12-25 이용수칙](https://data.krx.co.kr/), [네이버 공식 안내](https://help.pay.naver.com/faq/content.help?faqId=17106), [Yahoo 이용약관](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)의 제한은 라이브러리를 사용해도 해소되지 않습니다. 코드의 오픈소스 라이선스, 기술적 접근 가능성, 데이터 이용·재배포 권한은 구분합니다. 이는 이 저장소의 구현 범위에 대한 결정이며 모든 라이브러리 이용이 불법이라는 판단은 아닙니다. 2026-12-27 공개 문서·소스코드·저장소 메타데이터 검토 기준이며 라이브 수집 및 캐시 데이터 권한·실제 가용성은 확인하지 않았습니다.
 
 ## 데이터 검증 기준
 

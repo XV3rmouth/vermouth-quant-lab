@@ -6,14 +6,14 @@ Marcos M. López de Prado, Cambridge University Press, 2020.
 
 These study notebooks revisit selected calculations from the methods and code examples in chapters 2–8, rewritten for a verified Python environment. Small synthetic datasets illustrate financial correlation structures, labeling, feature evaluation, and portfolio allocation, among other topics.
 
-## Original source and VQL study notebooks
+## Original source and study notebooks
 
 - [Book (Cambridge University Press)](https://www.cambridge.org/core/elements/abs/machine-learning-for-asset-managers/6D9211305EA2E425D33A9F38D0AE3545) — the original reference for the methods and examples discussed in each chapter.
 - [Author's publications](https://www.quantresearch.org/Publications.htm) — the author's books and related research.
 
 No separate official code files published by the author or publisher could be verified. The corresponding book chapters are therefore identified as the original reference; third-party implementations are not presented as official source code.
 
-| Book chapter | Learning topic | VQL study notebook |
+| Book chapter | Learning topic | Study notebook |
 | --- | --- | --- |
 | 2 | Correlation-matrix denoising and common-component removal (detoning) | [Examples.ipynb](Chapter_02/Examples.ipynb) |
 | 3 | Entropy, mutual information, and information-based distance | [Examples.ipynb](Chapter_03/Examples.ipynb) |
@@ -28,7 +28,7 @@ No separate official code files published by the author or publisher could be ve
 - Selected calculations based on the book's methods have been rewritten and adapted to the specified versions of NumPy, pandas, SciPy, and scikit-learn.
 - Small synthetic datasets and selected numerical checks make the calculations easier to examine. The book's prose, official code files, and original experimental outputs are not redistributed.
 
-VQL's contribution is limited to rewriting selected examples and checking their execution and numerical properties; the materials do not replicate all of the book's code or numerical results.
+The scope of these revisions is limited to rewriting selected examples and checking their execution and numerical properties; the materials do not replicate all of the book's code or numerical results.
 
 ## Interpretation and limitations
 

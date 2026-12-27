@@ -9,7 +9,7 @@ Official KRX statistics remain useful for date-specific historical security univ
 
 ## Access Options
 
-| Access route | VQL classification |
+| Access route | Classification in this repository |
 |---|---|
 | Free website viewing | Manually view the official site and download CSV or other offered files. No crawler is provided. |
 | Legacy KRX Open API | New key issuance has stopped; closure is scheduled for Q1 2027. Existing key holders should check current notices and terms before closure. Not adopted for long-term automated collection. |

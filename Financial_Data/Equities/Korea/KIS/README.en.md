@@ -8,7 +8,7 @@ The official KIS API is used in two distinct scopes.
 
 | Scope | Content |
 |---|---|
-| VQL standalone example | Single-security historical backfill and daily updates (prices, volume, trading value), local SQLite |
+| Standalone public example | Single-security historical backfill and daily updates (prices, volume, trading value), local SQLite |
 | Arthur Phase 1 | Development specification covering full-market daily collection and additional fields such as historical capitalization |
 
 ## Arthur Phase 1 — Stock Data Collection Specification

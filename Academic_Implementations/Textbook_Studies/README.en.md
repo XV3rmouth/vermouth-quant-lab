@@ -2,19 +2,19 @@
 
 # Textbook Studies
 
-This collection contains study examples adapted or rewritten for a verified Python environment while working through textbooks on finance, statistics, and machine learning. The methods are credited to the original authors; VQL documents changes for software compatibility, study reimplementations, and execution checks.
+This collection contains study examples adapted or rewritten for a verified Python environment while working through textbooks on finance, statistics, and machine learning. The methods are credited to the original authors; this collection documents changes for software compatibility, study reimplementations, and execution checks.
 
-Each book's page distinguishes the original publication and official examples, where available, from the revised study materials in Vermouth Quant Lab (VQL), and explains what has changed.
+Each book's page distinguishes the original publication and official examples, where available, from the revised study materials in this repository, and explains what has changed.
 
 ## Books and exercises
 
-| Book | Learning topics | VQL material | Original source |
+| Book | Learning topics | Study materials | Original source |
 | --- | --- | --- | --- |
 | [Machine Learning for Asset Managers](Machine_Learning_for_Asset_Managers/README.en.md) | Financial machine learning: correlation structure, clustering, labeling, feature importance, portfolio allocation, and multiple testing | Seven Python notebooks (Ch. 2–8) | [Book](https://www.cambridge.org/core/elements/abs/machine-learning-for-asset-managers/6D9211305EA2E425D33A9F38D0AE3545) |
 | [Hands-On Machine Learning, second edition](Hands_On_Machine_Learning_2nd_Edition/README.en.md) | Regression and classification: data preparation, model fitting, and evaluation | Two Python notebooks (Ch. 2–3) | [Author's official notebooks](https://github.com/ageron/handson-ml2) |
 | [Numerical Methods and Optimization in Finance, first edition](Numerical_Methods_and_Optimization_in_Finance/README.en.md) | Numerical approximations of differential equations and option prices | Python script (Ch. 4) | [Authors' official MATLAB examples](https://gitlab.com/NMOF/NMOF1-Code/-/tree/master/C-FiniteDifferences/M) |
 
-The VQL study materials are not identical to the original files or copies of entire textbooks. Adapted official source code follows the applicable license. Where original files are not redistributed, links direct readers to the book or material published by the authors.
+The revised study materials are not identical to the original files or copies of entire textbooks. Adapted official source code follows the applicable license. Where original files are not redistributed, links direct readers to the book or material published by the authors.
 
 ## Getting started
 

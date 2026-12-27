@@ -2,19 +2,19 @@
 
 # 교재 학습 (Textbook Studies)
 
-금융·통계·머신러닝 교재를 공부하면서 정리한 예제를 검증된 Python 실행 환경에 맞게 수정하거나 다시 작성한 자료입니다. 교재에서 제시한 방법론은 원저자에게 출처를 밝히며, VQL에서는 예제의 실행 호환성 개선, 재작성 및 검증 범위를 기록합니다.
+금융·통계·머신러닝 교재를 공부하면서 정리한 예제를 검증된 Python 실행 환경에 맞게 수정하거나 다시 작성한 자료입니다. 교재에서 제시한 방법론은 원저자에게 출처를 밝히며, 이 저장소에서는 예제의 실행 호환성 개선, 재작성 및 검증 범위를 기록합니다.
 
-각 교재 페이지에서 원서와 공식 예제(확인 가능한 경우), VQL의 학습용 수정본 및 수정 범위를 비교할 수 있습니다.
+각 교재 페이지에서 원서와 공식 예제(확인 가능한 경우), 학습용 수정본 및 수정 범위를 비교할 수 있습니다.
 
 ## 교재 및 실습 목록
 
-| 교재 | 학습 내용 | VQL 자료 | 원본 자료 |
+| 교재 | 학습 내용 | 학습 자료 | 원본 자료 |
 | --- | --- | --- | --- |
 | [Machine Learning for Asset Managers](Machine_Learning_for_Asset_Managers/) | 금융 머신러닝: 상관구조, 군집화, 레이블, 특성 중요도, 포트폴리오 배분, 다중검정 | Python 노트북 7개 (2–8장) | [원서](https://www.cambridge.org/core/elements/abs/machine-learning-for-asset-managers/6D9211305EA2E425D33A9F38D0AE3545) |
 | [Hands-On Machine Learning, 2판](Hands_On_Machine_Learning_2nd_Edition/) | 회귀와 분류: 데이터 준비, 모형 학습, 평가 | Python 노트북 2개 (2–3장) | [저자 공식 노트북](https://github.com/ageron/handson-ml2) |
 | [Numerical Methods and Optimization in Finance, 초판](Numerical_Methods_and_Optimization_in_Finance/) | 미분방정식과 옵션 가격의 수치 근사 | Python 스크립트 (4장) | [저자 공식 MATLAB 예제](https://gitlab.com/NMOF/NMOF1-Code/-/tree/master/C-FiniteDifferences/M) |
 
-VQL 자료는 원본과 동일한 파일이나 교재 전체의 복제본이 아닙니다. 공식 소스 코드를 수정한 경우 해당 라이선스를 따르며, 원본 파일을 재배포하지 않는 경우에는 원서 또는 저자가 공개한 자료를 링크로 안내합니다.
+학습 자료는 원본과 동일한 파일이나 교재 전체의 복제본이 아닙니다. 공식 소스 코드를 수정한 경우 해당 라이선스를 따르며, 원본 파일을 재배포하지 않는 경우에는 원서 또는 저자가 공개한 자료를 링크로 안내합니다.
 
 ## 실행 방법
 

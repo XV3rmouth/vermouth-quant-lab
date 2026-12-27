@@ -6,11 +6,11 @@ Manfred Gilli, Dietmar Maringer, and Enrico Schumann, *Numerical Methods and Opt
 
 These study materials revisit selected calculations from the book's MATLAB examples and mathematical methods in Python. Numerical approximations of a differential equation and a European put option are compared with their analytical solutions.
 
-## Original files and VQL Python exercises
+## Original files and Python study exercises
 
 [Book (Elsevier)](https://www.sciencedirect.com/science/book/9780123756626) · [Authors' book website](https://enricoschumann.net/NMOF.htm) · [Official first-edition example repository](https://gitlab.com/NMOF/NMOF1-Code) · [Original chapter 4 MATLAB files](https://gitlab.com/NMOF/NMOF1-Code/-/tree/master/C-FiniteDifferences/M)
 
-| Learning topic | Related original files by the authors | VQL Python exercise |
+| Learning topic | Related original files by the authors | Python study exercise |
 | --- | --- | --- |
 | Explicit Euler method | [ODE1a.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/ODE1a.m) | [finite_difference.py](finite_difference.py) |
 | Finite differences for a European put and comparison with an analytical price | [FDM1DEuPut.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/FDM1DEuPut.m), [GridU1D.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/GridU1D.m), [BSput.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/BSput.m) | [finite_difference.py](finite_difference.py) |
@@ -35,6 +35,6 @@ python -m unittest -v test_finite_difference
 
 ## Attribution and scope
 
-The mathematical methods and original MATLAB examples are credited to Gilli, Maringer, and Schumann's book and the official repository linked above. The VQL material is a Python study reimplementation of those methods. Original files are linked rather than redistributed. All numerical parameters are illustrative; the exercises do not assess the fair value of actual options or investment performance.
+The mathematical methods and original MATLAB examples are credited to Gilli, Maringer, and Schumann's book and the official repository linked above. The study material is a Python study reimplementation of those methods. Original files are linked rather than redistributed. All numerical parameters are illustrative; the exercises do not assess the fair value of actual options or investment performance.
 
 [Back to Textbook Studies](../README.en.md)

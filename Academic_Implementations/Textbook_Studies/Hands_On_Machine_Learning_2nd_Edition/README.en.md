@@ -6,11 +6,11 @@ Aurélien Géron, *Hands-On Machine Learning with Scikit-Learn, Keras, and Tenso
 
 Selected regression and classification exercises based on the author's official second-edition notebooks have been adapted for a verified Python environment. The revised materials follow the original teaching workflow while providing condensed examples that run without external data downloads.
 
-## Original notebooks and VQL revisions
+## Original notebooks and study revisions
 
 [Book (O'Reilly)](https://www.oreilly.com/library/view/hands-on-machine-learning/9781492032632/) · [Author's official example repository](https://github.com/ageron/handson-ml2)
 
-| Chapter | Learning topic | Author's original notebook | VQL revision |
+| Chapter | Learning topic | Author's original notebook | Revised study notebook |
 | --- | --- | --- | --- |
 | 2 | End-to-end regression project: data splitting, preprocessing pipelines, model comparison, and evaluation | [02_end_to_end_machine_learning_project.ipynb](https://github.com/ageron/handson-ml2/blob/master/02_end_to_end_machine_learning_project.ipynb) | [Regression.ipynb](Chapter_02/Regression.ipynb) |
 | 3 | Classification: stratified splits, cross-validation, precision and recall, and decision thresholds | [03_classification.ipynb](https://github.com/ageron/handson-ml2/blob/master/03_classification.ipynb) | [Classification.ipynb](Chapter_03/Classification.ipynb) |
@@ -29,6 +29,6 @@ The [textbook-study guide](../README.en.md) describes the Python setup and how t
 
 ## Attribution and license
 
-The original examples are by Aurélien Géron. A [copy of the license](LICENSE) is included in accordance with the official code's [Apache License 2.0](https://github.com/ageron/handson-ml2/blob/master/LICENSE). VQL's contribution is limited to the study adaptations described above. The official code license does not grant redistribution rights to the book's prose or external datasets.
+The original examples are by Aurélien Géron. A [copy of the license](LICENSE) is included in accordance with the official code's [Apache License 2.0](https://github.com/ageron/handson-ml2/blob/master/LICENSE). The contribution of these materials is limited to the study adaptations described above. The official code license does not grant redistribution rights to the book's prose or external datasets.
 
 [Back to Textbook Studies](../README.en.md)
