@@ -8,11 +8,11 @@ Empirical research on equity factors and their implications for investment decis
 
 **Description**
 
-Examines whether smaller firms earn higher subsequent returns in the Korean equity market and whether the relationship survives robustness checks and characteristic controls.
+Examines the size–return relation in Korean equities, its robustness and economic value after costs. The [v3.1 research design](Small_Cap_Effect/METHODOLOGY.en.md) specifies eight experiments.
 
 **Conclusion**
 
-The author reported an initial small-cap effect in Korea. Numerical results and KIS-based revalidation remain pending; baseline code is available.
+Research design approved; new-database validation, implementation and verified empirical results remain pending. Earlier baseline code is preserved for reference.
 
 ## [Net Current Asset Value (NCAV)](NCAV/README.en.md)
 

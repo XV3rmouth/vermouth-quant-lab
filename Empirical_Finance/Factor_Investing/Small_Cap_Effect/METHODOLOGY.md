@@ -1,13 +1,194 @@
-# Methodology
+**한국어** | [English](METHODOLOGY.en.md)
 
-Formation occurs at month-end t using the eligible non-financial equity universe. The existing implementation computes the return using the exact next month-end price, independently of eligibility at t+1. D1 is the smallest capitalization decile and D10 the largest. The D1 minus D10 spread is a size-sort spread, not the canonical Fama–French SMB factor.
+# 연구 방법론 — 한국 주식시장의 소형주 효과
 
-The analysis compares equal-weighted, capitalization-weighted and median returns, then diagnoses missing prices, universe exits and extreme observations. Robustness scenarios include 1/99 percentile winsorization, exclusion of the bottom 1%, 3% or 5% by capitalization, KRW 1,000 and 2,000 price thresholds, combined filters, and preferred-share name heuristics.
+> [!IMPORTANT]
+> **연구 설계 v3.1 확정 (2026-12-27), 데이터 확인 대기.**
+> 이 문서는 개선된 데이터로 수행할 Mark 1의 사전 결정 연구 계획이다. 아직 새 DB의 구조·품질을 확인하지 않았으며 v3.1 코드, 백테스트 및 검증된 실증 결과는 공개하지 않았다. [기존 소스](src/)는 앞선 분석의 구현이며 아래 명세를 구현한 코드가 아니다.
 
-Monthly cross-sectional regressions examine log market capitalization alone and with inverse PBR, 12–1 momentum, log trading value, prior monthly return and three-month volatility. The implementation uses cross-sectional winsorization and standardization for controlled specifications and a default Newey–West lag of three.
+## 1. 연구 질문과 범위
 
-## Limitations requiring validation
+기업 규모와 이후 수익률의 관계를 다음 세 단계로 평가한다. 소형주 효과가 존재한다고 전제하지 않는다.
 
-The existing implementation uses a single close field for returns and price filters. Corporate-action adjustments and raw-price eligibility must be separated or reconciled before interpreting results. Missing delisting returns are not resolved merely by diagnosing missing prices. Row-based momentum lags require calendar-continuity checks. The final formation month has no forward return within the configured calendar. Point-in-time universe membership, valuation availability, duplicate keys, transaction costs and liquidity constraints require review. These are research associations, not evidence of a tradable net-return strategy.
+| 단계 | 질문 | 분석 |
+|---|---|---|
+| 존재성 | 규모가 작은 기업의 이후 수익률이 상대적으로 높은가? 규모와 수익률의 관계는 단조적인가? | Exp 2, Exp 7 |
+| 강건성 | 극소형주·저유동성·극단값·기간·시장·측정 방식의 영향을 바꾸어도 관계가 유지되는가? 보유기간과 위험조정에 따라 달라지는가? | Exp 1–7 |
+| 실현 가능성 | 거래비용과 체결 제약 이후에도 경제적 가치가 있는가? | Exp 8 |
 
-[Back to research](README.md)
+이는 일부 기간이 겹치는 이전 Decile 및 Fama–MacBeth 분석의 **개선 데이터 기반 재검증**이며, 새로운 표본 외 검증이 아니다. 클러스터링, 머신러닝, Quality(수익성·재무건전성) 통제, 다른 팩터와의 결합 및 결과를 본 뒤의 조건 최적화는 제외한다. 규모 효과와 관련된 특성 통제는 Exp 7에서만 사용한다.
+
+## 2. 표본 및 공통 설정
+
+| 항목 | 기본 설정 |
+|---|---|
+| 시장·유니버스 | 당시 KOSPI·KOSDAQ 상장 보통주, 금융주 포함. 우선주·SPAC·REIT 제외. |
+| 표본(예정 수익률 기간) | 2011-02~2026-11, 최대 190개월. 첫 형성일은 2011년 1월 말 가정. |
+| 기간 민감도 | 2011-02~2025-12, 최대 179개월. 2026년 1~11월은 별도 기술적 분석. |
+| 규모 | 형성 시점 Research Market Cap (검증된 보정만 적용). 원천 Reported Market Cap 별도 보존. |
+| 분류 | 매월 마지막 거래일에 종목 수 기준 시가총액 10분위. D1은 가장 작고 D10은 가장 크다. |
+| 가중 | 시가총액 가중(VW) 주 결과, 동일 비중(EW) 보조 결과. |
+| 수익률 | 다음 기간 수정종가 수익률. 현금배당 미반영 시 가격수익률로 표시. 저가주 필터에는 원종가 사용. |
+| 기본 필터 | 최소 시가총액·주가·거래대금 조건 없음. 유효한 극단 수익률 유지. |
+| 벤치마크 | 통합 VW 시장; 통합 EW, KOSPI·KOSDAQ 지수는 비교용. |
+
+상장폐지 종목은 상장 기간 동안 포함하고 시장·업종·증권 종류는 형성 시점의 이력을 사용한다. 거래정지 종목은 상장 상태인 경우 통계 분석에 포함하고 비중을 따로 보고한다. 공식 분류를 사용하며 종목명 패턴으로 우선주를 판단하지 않는다. 동률은 같은 분위에 둔다(10~90% 분위수 선형보간, 경계값은 아래 분위, 빈 분위는 임의로 채우지 않음). 실제 시작일과 데이터 가용성은 Exp 1에서 확정한다.
+
+2026년 상장폐지 기준 강화로 규모·저가주에 대한 퇴출 조건이 달라질 수 있으므로 2025년 말 종료 표본을 비교한다. 제도 발표에 대한 사전 반응까지 제거했다고 주장하지 않으며 인과 효과를 추정하지 않는다.
+
+## 3. Exp 1 — 데이터 검증 및 수익률 측정
+
+[데이터 요구사항](DATA.md)에 맞는 원천을 확인한 다음, 중복 키, 거래일 달력, 과거 상장·폐지 이력, 당시 주식 수·시가총액, 수정주가의 기업행사·배당 반영 범위, 거래정지 및 가격제한폭, 종목 식별자 변경과 시점 가용성을 검증한다. 전체 누락률뿐 아니라 분위·시장·시기별 종목 수와 형성 시점 비중의 집중도를 조사한다. 종목 단위 가격 오류와 극단값은 확인하되 이 단계에서 분위 평균·Size Spread·규모 회귀계수를 열람하지 않는다.
+
+### 기업행사 및 시가총액
+
+- Reported Market Cap은 원천의 당시 값을 보존한다. 원종가 × 당시 상장주식수와 정합성을 확인한다.
+- Research Market Cap은 무상증자·분할·병합 등 가격과 주식 수의 반영 시점이 어긋난 사례에서 검증된 보정만 적용한다. 보정이 검증되지 않으면 Reported 값과 동일하게 두고 표시한다.
+- 유상증자는 권리락·납입·발행·상장 날짜를 구분하며 신주인수권 가치를 기계적으로 합산하지 않는다. 보정 공식은 데이터 확인 후 결과 열람 전에 고정한다.
+
+### 상장폐지 및 결측
+
+개별 기업의 수익률을 다음 구간으로 구분한다.
+
+| 구간 | 측정 대상 |
+|---|---|
+| P1 | 형성 시점~정리매매 직전의 관측 가격 |
+| P2 | 정리매매 직전~정리매매 최종 가격 |
+| P3 | 정리매매 최종 가격~확인 가능한 회수 가치 |
+
+구간 전체 수익률은 `(1+P1)(1+P2)(1+P3)−1`이며 서로 다른 구간의 손실을 중복 반영하지 않는다. 실제 합병·교환·청산 대가를 우선한다. 미관측 P2는 동일 시장·폐지 유형의 직전 60개월 관측 평균, 동일 유형의 시장 통합 평균, 명시적 임시 추정값 순으로 검토한다. 초기 자료 부족 시 동일 유형의 전체 표본 평균을 임시 후보로 두되, 2025년 말 종료 표본에는 2026년 관측을 사용하지 않는다. 최소 표본 수(잠정 30건)와 추정 규칙은 G1에서 결정한다. 미국 NASDAQ의 −55%나 국내 정리매매 기사에서 얻은 −90%를 확정 기본값으로 사용하지 않는다.
+
+정리매매 손실 추정치는 해당 구간에서만 사용하고 사후 추정값을 과거 투자 의사결정에 사용하지 않는다. 거래정지·원인 불명 가격 누락은 마지막 관측가격에 의한 **잠정 평가액**을 유지하고 결측과 비중을 표시한다. 확인되지 않은 잔존 가치를 현금화했다고 가정하지 않는다. 실제 회수액을 해당 보유기간에 귀속시키며 이후 확정된 회수액을 이전 기간에 소급하지 않는다. 가정에 따른 조건부 결측 범위(기본안 −100%~+100%)도 보고한다.
+
+검증 기준은 잠정적이다. 예를 들어 중복 0건, KRX 거래일 일치, 폐지 종목 포함률 99% 이상 및 누락 목록화, 원천 시가총액 오차 0.1% 이내 99.9% 이상, 분위·월별 원인 불명 누락 종목 수 및 비중 1% 이하를 검토한다. 특정 분위에 누락이 집중되면 전체 기준 충족만으로 통과하지 않는다. 자세한 데이터 요구사항과 유보 조건은 [DATA.md](DATA.md)를 참고한다.
+
+## 4. Exp 2 — Decile Analysis (10분위 분석)
+
+| 검정·비교 | 정의 |
+|---|---|
+| C1 (확증) | 전체 KOSPI·KOSDAQ에서 10분위 경계 산출, 월별 VW D1−D10 |
+| C2 (확증) | KOSPI 거래소의 종목으로 경계 산출, 전체 유니버스를 배정, 월별 VW D1−D10 |
+| L1 (문헌 비교) | KOSPI 경계, 매년 6월 말 구성 후 다음 해 6월까지 종목군 유지. 매월 직전 월말 시가총액으로 가중하는 별도 Stark 구현. |
+
+월별로 형성 시점에 가용한 규모만 사용하고 다음 기간의 수익률을 측정한다. VW와 EW 분위 수익률, 평균·중앙값 시가총액, 표준편차·신뢰구간, 종목 수, 시장별 구성비, 거래정지·폐지·결측 비중을 보고한다.
+
+**Size Spread = D1 − D10**이다. 정식 Fama–French SMB 팩터가 아니며 단순 복리 누적을 투자성과로 해석하지 않는다. D2−D10와 D3−D10을 통해 D1 의존도를 확인한다. Patton–Timmermann 단조성 검정과 분위별 평균 수익률로 함수 형태를 살핀다. CAPM 알파·베타, 당월 및 직전 월 시장 초과수익을 사용한 sum-beta(CAPM)를 함께 계산한다. 규모 팩터가 포함된 3요인 알파는 이 연구의 주 결과가 아니다.
+
+L1의 구성 시기 및 대표 거래소 경계는 French Data Library에서 응용했으나 월별 가중 방식은 별도로 정한 구현이며 원문과 완전히 동일한 재현을 주장하지 않는다.
+
+## 5. Exp 3 — Holding Period Analysis (보유기간 및 재분류)
+
+서로 다른 질문을 혼동하지 않도록 세 가지 방법을 분리한다.
+
+| 분석 | 조건 | 목적 |
+|---|---|---|
+| 동일 형성 코호트 | 한 월말에 구성한 종목군의 5거래일, 1·3·6·12개월 누적 수익률; 첫 5거래일, 첫 달, 2~3·4~6·7~12개월 구간 수익률 | 규모 효과가 얼마 동안 지속되는가? |
+| 재분류 주기 | 주별 마지막 거래일, 월별, 분기말(3·6·9·12월), 연간 6월 말 | 재분류 빈도의 영향 |
+| 달력시간 포트폴리오 | 매월 새 코호트 구성 후 3·6·12개월 보유, 동시에 살아 있는 코호트의 월 수익률 동일가중 평균 | 장기 보유 전략의 월별 성과 |
+
+동일 코호트는 최초 가중 후 매수보유하며 구간을 나눌 때 재가중하지 않는다. 회수된 현금은 따로 유지한다. 재분류 주기별 일별 포트폴리오 가치를 달력월 수익률로 통일한다. 중첩 h개월 수익률의 HAC lag는 최소 h−1이고 비중첩 시작월도 바꾸어 보고한다. 중첩 수익률을 독립 관측으로 세거나 복리 누적해 CAGR을 계산하지 않는다. 달력시간은 모든 코호트가 채워진 후 평가한다.
+
+## 6. Exp 4 — Distribution Analysis (분포)
+
+분위별 평균·중앙값·표준편차·왜도·첨도·분위수, 양의 수익률 비율, 극단 상승·하락 비율을 보고한다. D1 평균과 중앙값의 차이, 수익률 상위 1%·5% 종목의 성과 기여, 월별 윈저라이징 전후, 폐지·유니버스 이탈·결측률 및 2015년 가격제한폭 전후를 확인한다. 미래 수익률이 높았던 종목을 제거하는 분석은 사후 집중도 진단일 뿐 매매 규칙이 아니다.
+
+## 7. Exp 5 — Robustness Analysis (강건성)
+
+C1을 기본으로 한 번에 한 가지 조건을 변경한다. 예외적으로 R07은 C2를 비교 기준으로 한다. VW가 주 결과다.
+
+| ID | 조건 |
+|---|---|
+| R01 | KOSPI·KOSDAQ 각각의 10분위 |
+| R02 | 금융주 제외 후 재분류 |
+| R03 | EW |
+| R04–R05 | 재분류 주기 및 보유기간(Exp 3) |
+| R06 | 종목 수 하위 1·3·5·10% 제외 후 재분류. 1·3·5% 기존 경계 고정 진단; 10%는 D2−D10 대체 진단(동일 지표는 아님). D1 및 D10 변화 분해. |
+| R07 | KOSPI 하위 20% 경계 이하 제외 후 KOSPI 경계 재산정 |
+| R08 | 원종가 1,000원·2,000원 미만 각각 제외 |
+| R09 | 20거래일 평균 거래대금 전체 하위 5·10·20% 각각 제외 후 재구성; 분위 내부 하위 20%는 기존 경계 유지 |
+| R10 | 월별 횡단면 1%·99% 수익률 윈저라이징(진단) |
+| N01 | P2 미관측 −75·−90·−100%, P3 잔존 가치 −55·−100%, 모든 부실 폐지 −100%의 별도 스트레스; 합병·자진상폐/거래정지 제외 진단 |
+| N02 | 분류 후 1거래일 뒤 종가부터 다음 월말까지 수익률 |
+| N03 | EW에 직전 월 총수익률(1+R) 가중(가격 잡음 진단; 직전 수익률 없으면 가중치 1) |
+| N04 | KOSPI 80% 분위값에서 VW 가중용 시가총액 제한; 별도로 D10 상위 2종목 제외 |
+| N05 | Reported Market Cap으로 기본 분석 재계산; 유상증자 표시 관측 제외 진단 |
+
+N01과 N02는 기본 결과의 필수 통과 요건이 아니다. 조건별 평균·신뢰구간, 기준 대비 스프레드 변화, 제외 종목 수·시가총액 비중을 함께 보고한다. 단순히 하나는 유의하고 다른 하나는 유의하지 않다는 이유로 효과 차이가 있다고 주장하지 않는다.
+
+## 8. Exp 6 — Temporal & Market Analysis (기간·시장)
+
+2011~2015년, 2016~2020년, 2021~2025년의 차이, 2026년 별도 기술통계, 가격제한폭 변경 전후(2015년 6월 제외), 1월 대 나머지 달, 월별 계절성·연도별·36개월 이동평균, KOSPI·KOSDAQ 및 통합 시장을 비교한다. 상승장·하락장은 같은 달의 시장 수익률 부호로 구분한 사후 분석이다. 이는 시장 타이밍 전략 또는 제도 변경의 인과 효과에 대한 증거가 아니다.
+
+## 9. Exp 7 — Fama–MacBeth Regression
+
+형성 시점의 특성으로 다음 1개월 원본 수익률을 월별 횡단면 회귀한 뒤 계수의 시계열 평균을 추론한다.
+
+| 모형 | 통제변수 |
+|---|---|
+| M1 = C3 (확증) | Size |
+| M2 | Size + Value |
+| M3 | Size + Value + Momentum + Liquidity |
+| M4 | Size + Value + Momentum + Liquidity + Reversal + Volatility |
+
+| 변수 | 정의 |
+|---|---|
+| Size | log(Research Market Cap), 원단위(표준화·윈저라이징 제외) |
+| Value | 1/PBR (PBR 양수, 공시 이후 BPS만 사용) |
+| Momentum | 달력 기준 12–1개월 수정가격 수익률 |
+| Liquidity | log(직전 20거래일 평균 거래대금) |
+| Reversal | 직전 1개월 수익률 |
+| Volatility | 최근 60거래일 일별 수익률 표준편차(최소 40일) |
+
+기본 OLS, 시가총액 가중 회귀를 강건성으로 평가한다. 통제변수만 월별 1%·99% 윈저라이징 및 표준화하며 원본 종속변수는 기본에서 유지한다. 전체 가용 표본과 모형 공통 표본 비교, 상관·VIF, 거래회전율 기반 유동성 민감도, 월별 계수·관측수·일반/NW t값 및 신뢰구간을 보고한다. Quality는 사용하지 않는다. 포트폴리오 스프레드와 개별 기업의 선형 관계는 서로 다른 측정 대상이다.
+
+## 10. Exp 8 — Strategy Backtest (실현 가능성)
+
+통합 D1 매수, VW 기본(EW 보조)으로 재분류일 종가 신호와 다음 거래일 시가 체결을 가정한다. VWAP은 민감도다. 거래정지·미체결·부분 체결·주문 이월·실제 세금과 수수료·유동성 제약을 반영한다. 주문 한도 20일 평균 거래대금의 10%, 매수 미체결 5거래일 이월은 잠정값이며 G3에서 확정한다. 당일 종가로 시가 체결 가능성을 판정하지 않고 주문 시점 가용 정보만 사용한다. 폐지 기업의 미확인 잔존 가치를 매수 가능 현금으로 취급하지 않는다.
+
+| 조건 | 예정 값 |
+|---|---|
+| 재분류 | 주·월·분기·연 |
+| 초기 운용금액 | 1억·10억·100억 원 |
+| 편도 슬리피지 | 0.1·0.3·0.5·1.0% |
+
+**48개 조합**을 모두 공개할 계획이다. 대표 결과는 월별 D1의 3개 운용금액별 **손익분기 편도 비용**(수수료+슬리피지, 실제 매도세 반영 후 통합 VW 벤치마크 대비 월평균 초과수익률이 0이 되는 비용)이다. 전체 포트폴리오 경로를 재계산하며 가장 유리한 조합을 대표로 선택하지 않는다. 기본 비교는 무비용 통합 VW 시장이며 동일 비용률과 거래세를 적용한 벤치마크를 보조로 보고한다. 비용 차감 전후 수익률, CAGR, 변동성, Sharpe, MDD, 회전율, 주문 실패, 실제와 목표 비중, 손익분기 비용을 제시한다. **일봉 자료만으로 실제 시가 체결 가능 수량 또는 시장충격을 확정할 수 없다.** D1−D10은 공매도·차입 비용을 검증하지 않는 한 실행 가능한 전략 수익률로 보지 않는다.
+
+## 11. 통계적 추론과 결과 판정
+
+사전 결정 확증 검정은 세 개다.
+
+| 확증 검정 | 예상 방향 |
+|---|---|
+| C1 통합 월별 VW 스프레드 평균 | 양(+) |
+| C2 KOSPI 경계 월별 VW 스프레드 평균 | 양(+) |
+| C3 M1 월별 규모 계수 평균 | 음(−) |
+
+양측 5% Holm 보정을 적용하고 예상 방향도 확인한다. 같은 데이터를 활용한 세 가지 검정이지 세 번의 독립적인 재현이 아니다. Newey–West lag는 `floor(4 × (T/100)^(2/9))` (T=190이면 4)이며 3·6·12를 민감도로 보고한다. 달력상 결측 월을 삭제하여 시간축을 압축하지 않는다. 개별 5%와 Holm의 가장 엄격한 단계에서 MDE(최소 탐지 효과)를 장기 표준편차 × 임계 배수 / √T로 보고한다(정규근사 검정력 80%, 배수 각각 2.80·3.24).
+
+R·N 중 지정된 21개 VW 스프레드(시장 2, 금융주 1, 재분류 3, 극소형주 4, KOSPI 경계 1, 저가주 2, 저유동성 4, N02 1, N04 2, N05 1)와 그 기준 대비 짝지은 차이 21개는 각각 Romano–Wolf step-down 보정 묶음으로 처리한다. 예정 공통 달력은 2011-07~2026-11(185개월)이며 실제 유효 월 수는 별도 보고한다. 공동 순환 stationary bootstrap, 평균 블록 6개월(3·12개월 민감도), 고정 시드, 10,000회, 중심화·NW 학생화의 기본안을 G1에서 확정한다. 다른 표본 기간은 신뢰구간을 나란히 비교한다.
+
+최종 보고는 아래 여섯 항목을 구분한다.
+
+1. 포트폴리오 수준의 효과(C1·C2)
+2. 개별 기업 수준의 규모 관계(C3)
+3. 단조성 및 비선형 형태
+4. 극소형주 집중도
+5. 데이터·분석 조건 민감도
+6. 경제적 실현 가능성
+
+유의하지 않으면 증거 불충분으로 기록하며 '효과가 없다'고 단정하지 않는다. 반대 방향으로 유의한 결과도 공개한다. 확증·강건성·탐색을 구분하고 예상 방향과 다른 결과를 숨기지 않는다.
+
+## 12. 진행 관문 및 문헌
+
+| 관문 | 상태 및 기준 |
+|---|---|
+| G0 | 연구 설계 확정(완료) |
+| G1 | 실제 데이터 구조·품질 및 보정/계산 규칙 확정. **대기**. 통과 전 스프레드·회귀계수 열람 금지. |
+| G2 | C1~C3 확증 결과 고정 후 나머지 강건성 분석 |
+| G3 | 세금·수수료·체결·손익분기 규칙 확정 후 백테스트 |
+
+실행 순서는 G0 → Exp 1 → G1 → C1~C3 → G2 → 나머지 Exp 2~7 → G3 → Exp 8 → 보고서다. 데이터 검증 후 신·구 데이터 비교도 수행하되 확증 규칙은 결과를 보기 전에 고정한다.
+
+**방법론 참고:** [Fama–French Data Library: portfolios formed on size](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_port_form_sz.html), [Hou, Xue & Zhang, Replicating Anomalies (working paper)](https://www.nber.org/papers/w23394), Hou et al. (2020), *Review of Financial Studies*의 Appendix B, [Patton & Timmermann (2010)](https://public.econ.duke.edu/~ap172/Patton_Timmermann_sorts_JFE_Dec2010.pdf), [엄철준·이우백·박종원(2014)](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001917232), [동 저자(2024)](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003130705). 국내 두 연구의 초록은 상반되는 결론을 보고하므로 전문 대조 전에는 원인을 단정하지 않는다. 한국 거래소 적용, 통합 월별 분류, 필터 비율, 비용 시나리오 및 데이터 통과 기준은 이 연구에서 정한 설정이다.
+
+[연구 개요](README.md) · [데이터 요구사항](DATA.md)
