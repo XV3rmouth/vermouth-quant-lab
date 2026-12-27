@@ -21,7 +21,7 @@ Vermouth Quant Lab은 실증 분석, 통계적 검증, 재현 가능한 계산 �
 
 | 분야 | 설명 |
 |---|---|
-| [학술 구현](Academic_Implementations/) | 교재 학습, 논문 방법론·재현 학습 및 독립 계산·통계 실습 |
+| [학술 구현](Academic_Implementations/) | 교재 학습, 논문 방법론·재현 학습 및 독립 응용 분석 |
 | [애플리케이션](Applications/) | 독립 개발 금융 소프트웨어 및 시뮬레이션 도구 |
 | [실증 금융](Empirical_Finance/) | 전통 퀀트 금융, 실증 자산가격결정 및 규칙 기반 투자 연구 |
 | [금융 데이터](Financial_Data/) | 금융 데이터 수집, 검증 및 데이터셋 구축 |

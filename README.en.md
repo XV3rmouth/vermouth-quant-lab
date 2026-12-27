@@ -18,7 +18,7 @@ Raw financial datasets are generally not redistributed due to licensing and data
 
 | Research Area | Description |
 |---|---|
-| [Academic Implementations](Academic_Implementations/README.en.md) | Textbook studies, published-paper methods and reproduction studies, and independent computational exercises. |
+| [Academic Implementations](Academic_Implementations/README.en.md) | Textbook studies, published-paper methods and reproduction studies, and independent applied studies. |
 | [Applications](Applications/README.en.md) | Independently developed financial software and simulation tools. |
 | [Empirical Finance](Empirical_Finance/README.en.md) | Traditional quantitative finance, empirical asset pricing and rule-based investment research. |
 | [Financial Data](Financial_Data/README.en.md) | Financial data collection, validation, and dataset construction. |
