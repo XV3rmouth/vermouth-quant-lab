@@ -6,9 +6,16 @@
 > **Research Reference Implementation — no automated-collection authorization established; not an operational collection source.**
 > Npay Securities states that processing its data for use in personal programs or websites beyond directly viewing its service is prohibited. Publication of source code does not grant permission to automate collection, store, process, or redistribute the data. Do not execute the network collectors before establishing separate applicable permission. Non-commercial personal research is not automatically exempt.
 
-Two existing local Python implementations are preserved as research records: a single-security historical series (Historical) and a latest-completed-trading-day provider-listed market screen (Daily Screen). They reuse the existing chart parser and the daily-price pagination and reconciliation approach from prior research. No trading, database, scheduler, personal configuration, credentials, or raw observations are included.
+Two existing Python scripts are preserved as research references.
 
-## Usage restrictions and official references (reviewed December 27, 2026)
+| Script | Scope | Market capitalization |
+|---|---|---|
+| [daily_screen.py](daily_screen.py) | Daily Screen — provider-listed individual equities for the latest trading date | Current KOSPI/KOSDAQ list; date reconciliation required |
+| [historical.py](historical.py) | Historical — individual-security daily bars over a specified range | Not implemented |
+
+Both scripts implement collection of provider-reported OHLCV, trading value and adjusted close. They reuse the existing chart parser and daily-price pagination and reconciliation approach. Full-market coverage, actual responses and adjustment accuracy remain under review. No trading system, database, scheduler, personal configuration, credentials or raw observations are included.
+
+## Usage Restrictions and Official References (reviewed December 27, 2026)
 
 - [Npay Securities help center — availability of securities-information APIs (Korean)](https://help.pay.naver.com/faq/content.help?faqId=17106): the service uses data under paid arrangements with content providers and prohibits redistribution to third parties and processing for use in personal programs or websites beyond direct viewing.
 - [Naver terms of service](https://policy.naver.com/policy/service.html) and [service access and usage disclaimer](https://policy.naver.com/policy/disclaimer.html): review restrictions on unauthorized automation contrary to the purpose of the service, excessive traffic, and circumvention of access controls.
@@ -16,7 +23,7 @@ Two existing local Python implementations are preserved as research records: a s
 
 **The code is retained for research and design review, synthetic-data tests, and offline processing of lawfully obtained snapshots within their applicable usage rights.** Live automated collection and use of the resulting data require separate applicable permission from Naver and relevant content providers, and verification of the permitted scope. No live execution instructions are provided for users without that permission. For an official API route, consider [FSC](../FSC/README.en.md) or [KIS](../KIS/README.en.md) subject to their respective terms.
 
-## Offline tests
+## Offline Tests
 
 Python 3.10+ (tested offline with 3.12). From this directory:
 
@@ -27,7 +34,7 @@ python -m unittest discover -s tests -v
 
 The network entry points use **unofficial web-service interfaces, not a documented public market-data API**. The existing `--authorized` execution gate is retained. This flag is only an acknowledgment by an operator who has separately established permission; it neither verifies nor grants rights. A disclaimer, low request frequency, or a successful HTTP response is not authorization. There is no login simulation, access-control bypass, proxy rotation, browser impersonation, parallel request burst, or retry on access denial or throttling. The implementation uses sequential requests at least one second apart.
 
-## 1. Historical — one security and date range
+## 1. Historical — individual security
 
 `historical.py` (research reference; live execution is not recommended).
 
@@ -35,7 +42,7 @@ Input dates are inclusive, and security codes retain their leading zeros. Output
 
 The collector follows date-descending pages with the reported count and checks for duplicate dates, unstable page order, and page-limit truncation. It joins the independent legacy chart by exact date and code, retains source-only dates and marks missing fields rather than inventing prices. A requested start before the available source history may return a shorter series; no exchange-calendar coverage guarantee is implied. Today's returned bar is rejected before 20:15 KST.
 
-## 2. Daily Screen — latest completed trading date
+## 2. Daily Screen — latest provider trading date
 
 `daily_screen.py` (research reference; live execution is not recommended). The code retains sample and full provider-listed individual-stock processing branches.
 
@@ -43,7 +50,7 @@ The script requires matching, closed KOSPI and KOSDAQ index dates; if the date i
 
 All enumerated securities remain in the output even if they have no same-date observation or capitalization. The individual-stock endpoint is used rather than the ETF/ETN list. Its complete exchange coverage, including KONEX, suspended securities, preferred shares and recently listed securities, has not been independently established. The market-cap lookup only covers KOSPI and KOSDAQ; other listed securities are retained with missing capitalization and a status. This is **not a claim of an exhaustive KRX universe**. A sample is labeled and never reported as a complete screen.
 
-### Fields and price definitions
+### CSV Fields and Price Definitions
 
 | Field | Basis |
 |---|---|
@@ -62,7 +69,7 @@ The earlier corporate-action comparison established that the legacy chart adjust
 
 The market list's reported date, when present, must match the selected date. Otherwise a close-price match is a weaker snapshot association, not independent proof of date or official regular-session capitalization. Market caps are retained as exact integer KRW values; rounded human-readable amounts are not treated as exact. Use an independently verified exchange data source when exact PIT capitalization, calendar coverage or historical market membership is required.
 
-### Exit codes and controls
+### Exit Codes and Controls
 
 | Code | Meaning |
 |---|---|
@@ -72,7 +79,7 @@ The market list's reported date, when present, must match the selected date. Oth
 
 Both entry points permit `--delay` (minimum 1 second), `--timeout`, `--max-requests`, and explicit `--chart legacy|finance` source selection. The legacy chart is the default inherited interface; the alternative is available as a separate candidate and is never silently substituted after a failure. The historical command also accepts `--max-pages`. Outputs are written atomically; a failed run does not replace an existing output. Inspect the status column and exit code before using any result.
 
-## Existing offline parsers
+## Existing Offline Parsers
 
 The original commands remain available without network calls for lawfully obtained snapshots whose applicable rights also permit offline processing. Synthetic data may also be used for research and testing:
 
@@ -83,7 +90,7 @@ python daily_update.py daily.html 005930 daily_prices.csv
 
 These legacy scripts retain their original OHLCV-only schema; their independent output series should not be mixed without adjustment/session reconciliation.
 
-## Validation status and limitations
+## Validation Status and Limitations
 
 - Offline synthetic tests cover both legacy parsers, exact integer fields, page overlap/count/limit, source-only dates, missing fields, capitalization/date/quote matching, market-anchor rollover, request authorization and denial, and atomic CSV output.
 - The daily-price paging schema, regular-vs-final close distinction and split-adjustment behavior draw on prior research. The individual-stock and capitalization listing adapters use publicly described web-response contracts; **live API responses and full-market execution have not been verified**. On December 27, 2026, direct viewing of the public service confirmed differences between regular-session and final closes and between KRX-only and combined KRX+NXT trading coverage; all 22 existing offline tests passed. Public-screen inspection is neither authorization nor live API validation. No live market collection or external data redistribution was performed for this documentation change.

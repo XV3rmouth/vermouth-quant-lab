@@ -2,90 +2,122 @@
 
 # South Korea — Equities
 
-Research on Korean equity prices, historical security universes, trading activity, and corporate actions.
+Collection code and source references for Korean daily equity prices, historical security universes, trading activity, and corporate actions.
 
-## Current Implementation Scope (2026-12-27)
+## Data Source Comparison
 
-For now, Korean equity price collection code is limited to **KIS, FSC, Naver Finance and Yahoo Finance (yfinance)**. KIS and FSC are official API routes subject to applicable terms; Naver and Yahoo remain research references with no established automated-collection authorization, not approved operational sources. Other brokerage APIs are outside the current implementation scope due to overlapping functionality, separate accounts and permissions, and independent validation needs.
+As of 2026-12-27, VQL limits Korean equity price collection to four sources: **KIS, the Financial Services Commission (FSC), Naver Finance, and Yahoo Finance (yfinance).**
 
-## Source Coverage and Research Suitability (2026-12-27)
+- **Daily Screen:** collect security-level observations for the latest available trading date.
+- **Historical:** collect a single security’s daily time series over a specified date range.
 
-Use these tables to compare data sources before selecting a collector. **Daily Screen** means a universe of securities for the latest available trading date; **Historical** means a single security's time series over a specified start/end date range. Date-range support alone does not establish coverage of every historical security or trading session.
+### Collection Capabilities
 
-| Source | Development/publication status | Daily Screen | Historical | Adjusted close | Survivorship-bias elimination |
-|---|---|---|---|---|---|
-| [KIS](KIS/README.en.md) | **Development in progress** (Arthur); public price example offline-tested | Price and capitalization collection paths exist; full universe and closing-session basis under review | Original/adjusted daily bars supported; full historical coverage under review | Supported (separate adjusted request); adjustment definition and accuracy under review | Under review — KIS-only historical universe and delisted coverage unverified |
-| [Financial Services Commission (FSC)](FSC/README.en.md) | Official API; offline-tested, live validation pending | API-returned date-specific universe (published after 13:00 next business day) | Supported (from 2020-01-02, security-specific range) | Not provided | Under review — candidate for dated universes, but full delisted, suspended and newly listed coverage unverified |
-| [Naver Finance](Naver_Finance/README.en.md) | Research reference; permission and live validation pending | Currently listed KOSPI/KOSDAQ securities; full official universe agreement under review | Supported (individual security, specified range); actual available history under review | Provider adjusted-close collection implemented; adjustment scope and accuracy under review | Cannot eliminate from current lists alone; historical access to delisted securities under review |
-| [Yahoo Finance (yfinance)](../Yahoo_Finance/README.en.md) | Research reference; permission and live validation pending | Current regional screener universe; full exchange universe agreement under review | Supported (individual security, specified range); actual available history under review | Adj Close collection implemented; adjustment accuracy under review | Cannot eliminate from current screener alone; historical access to delisted securities under review |
-
-| Source | Daily turnover | Historical turnover | Daily market capitalization | Historical market capitalization |
+| Feature | [KIS](KIS/README.en.md) | [FSC](FSC/README.en.md) | [Naver Finance](Naver_Finance/README.en.md) | [yfinance](../Yahoo_Finance/README.en.md) |
 |---|---|---|---|---|
-| KIS | Supported | Supported | Supported (current reported value/snapshot; closing-session basis under review) | **Direct dated values not established; development in progress** |
-| Financial Services Commission (FSC) | Supported | Supported | Supported (reported as-of date) | Supported (reported as-of-date values from 2020-01-02; live validation pending) |
-| Naver Finance | Collection implemented | Collection implemented | Collection implemented (current list's capitalization; as-of-date reconciliation under review) | Not implemented (excluded from Historical); provider availability under review |
-| Yahoo Finance (yfinance) | Not provided (price response in current implementation) | Not provided (price response in current implementation) | Screener retrieval-time snapshot (not the daily bar date's closing capitalization) | Not provided (price response in current implementation); alternative source under review |
+| Access route | Official API | Official API | Unofficial web interface | Unofficial library |
+| Implementation status | **Development in progress** | Offline tests completed | Research reference | Research reference |
+| Daily Screen | Supported¹ | Supported² | Implemented³ | Implemented³ |
+| Historical | Supported | Supported (from 2020-01-02) | Implemented | Implemented |
+| Adjusted close | Supported | Not provided | Implemented | Implemented (Adj Close) |
+| Survivorship-bias elimination | Under review | Under review | Not from current lists alone⁴ | Not from current lists alone⁴ |
+| Live data validation | Pending | Pending | Pending | Pending |
 
-- **Supported** denotes a documented official function or an established collection path; **collection implemented** denotes a capability present in the code. Neither means live responses, full coverage, accuracy or permissions have been verified. **Under review** or related pending labels mean insufficient evidence, including planned validation; **not provided/not implemented** refers to the API/code scope specified in the table.
-- Eliminating survivorship bias requires verification of the eligible universe on each trading date, historical observations for subsequently delisted securities, security lifecycles and any necessary delisting returns. Date filters or complete collection of today's universe do not establish this.
-- Adjusted-close availability, dividend-inclusive total returns, corporate-action adjustment accuracy and point-in-time information availability are distinct. A currently adjusted historical series is not necessarily the series available at the original observation date.
-- Naver and Yahoo are research references subject to the restrictions below. Technical support does not imply authorization to automate collection or use the data. This comparison is not operational approval for any provider or a guarantee of exact exchange regular-session prices.
+### Data Field Coverage
+
+| Field | KIS | FSC | Naver Finance | yfinance |
+|---|---|---|---|---|
+| Daily OHLCV | Supported | Supported | Implemented | Implemented |
+| Historical OHLCV | Supported | Supported | Implemented | Implemented |
+| Daily trading value | Supported | Supported | Implemented | Not provided⁵ |
+| Historical trading value | Supported | Supported | Implemented | Not provided⁵ |
+| Daily market cap | Supported (current value) | Supported (as-of date) | Implemented (current list) | Retrieval-time snapshot |
+| Historical market cap | **Development in progress** | Supported (as-of date)² | Not implemented; under review | Not provided⁵ |
+
+**Reading the tables**
+
+- **Supported:** a documented official feature or established collection path, not proof of actual response or accuracy.
+- **Implemented:** the public code includes the feature; this does not establish data-use rights or complete market coverage.
+- **Under review / pending:** insufficient evidence or outstanding validation.
+- **Not provided / not implemented:** a limitation of the specified API, response, or current public implementation.
+
+¹ Arthur’s full-market KIS daily collection is under development. VQL’s standalone public example is limited to individual-security prices and daily updates, with offline tests completed. The capitalization reference date and closing-session basis remain under review.
+
+² FSC updates after 13:00 KST on the next business day. Date-specific universes and historical capitalization/listed-share fields are documented, but actual responses from 2020-01-02 onward and coverage of delisted, suspended and newly listed securities remain under review.
+
+³ Naver and yfinance daily screens use the provider’s current listings. Agreement with the entire exchange universe and final regular-session prices remains under review. Naver's capitalization lookup covers KOSPI and KOSDAQ; reconciliation to the selected trading date is required.
+
+⁴ Current security lists alone cannot eliminate survivorship bias. Historical access to subsequently delisted securities remains under review. For KIS and FSC, the ability to eliminate survivorship bias is also unconfirmed until the complete historical universe is validated. Prior KIS research combined KIS data with separate KRX delisting records.
+
+⁵ The price response used by the current yfinance implementation does not supply actual trading value or dated capitalization. Screener capitalization is a retrieval-time snapshot, not closing capitalization for the daily bar date. Alternative sources for historical capitalization remain under review.
+
+### Research Considerations
+
+- Date-range support is distinct from actual earliest availability, missing sessions and coverage of delisted securities.
+- Adjusted-close availability does not establish corporate-action accuracy, inclusion of cash dividends, or point-in-time availability. Yahoo's unadjusted option also does not guarantee original exchange prices.
+- Eliminating survivorship bias requires reconciling the then-eligible universe, historical observations of subsequently delisted securities, security lifecycles and any necessary delisting returns.
+
+## Source Code and Documentation
+
+### Official APIs
+
+| Source | Main features |
+|---|---|
+| [KIS — Korea Investment & Securities](KIS/README.en.md) | Authenticated daily and intraday price API, with separate original and adjusted price requests. Includes the standalone price collector and Arthur Phase 1 specification. |
+| [FSC — Financial Services Commission](FSC/README.en.md) | Accesses KRX-supplied data through the Public Data Portal. Daily and historical collectors are implemented, and dated capitalization is documented. |
+
+### Research Reference Implementations
+
+> [!WARNING]
+> Naver Finance and Yahoo Finance are **research reference implementations** with no established automated-collection authorization. They are neither official public APIs nor operational sources. Do not automate collection or use the data before securing separate applicable permission.
+
+| Source | Main features |
+|---|---|
+| [Naver Finance](Naver_Finance/README.en.md) | Reference code for daily and historical collection and existing chart parsers. Historical capitalization is excluded. The [official help center](https://help.pay.naver.com/faq/content.help?faqId=17106) prohibits processing data for use in personal programs or websites beyond direct viewing; general crawler access is also restricted. |
+| [Yahoo Finance (yfinance)](../Yahoo_Finance/README.en.md) | Shared reference code for individual-security history and regional daily screening. Separate applicable prior permission under [Yahoo's Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html) is required. |
 
 ### Historical Market Capitalization: KIS vs. FSC
 
-- **KIS:** The [official current-quote response fields](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/domestic_stock/inquire_price/chk_inquire_price.py) include market capitalization (`hts_avls`) and listed shares (`lstn_stcn`), useful for daily capture. The [official historical chart example](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/domestic_stock/inquire_daily_itemchartprice/inquire_daily_itemchartprice.py) and [response fields](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/domestic_stock/inquire_daily_itemchartprice/chk_inquire_daily_itemchartprice.py) include dated OHLCV and turnover in `output2`, but capitalization and listed shares only in summary `output1`. The summary's as-of date also requires verification; it must not be treated as a dated capitalization series. The limit of 100 observations per request is a retrieval limit, not the total historical retention period.
-- Under the [Arthur Phase 1 specification](KIS/PHASE_1_STOCK_DATA_COVERAGE.md), exact-date replay of retained capitalization differs from collecting new historical data. Reconstruction using verified historical listed-share balances and original closing prices is a development candidate; do not substitute today's shares multiplied by old closes or adjusted closes. The standalone public KIS example currently focuses on prices (single-security daily updates and historical backfill), not a full-market or capitalization collector.
-- **FSC:** The [official Public Data Portal API](https://www.data.go.kr/data/15094808/openapi.do) supports date/range queries from 2020-01-02 and includes capitalization (`mrktTotAmt`) and listed shares (`lstgStCnt`), making it a candidate for historical capitalization. Actual observations and delisted coverage still require authorized live validation.
+KIS has a daily capitalization collection path, but historical capitalization remains under development. FSC is a complementary candidate because its API documents reported as-of-date capitalization.
 
-## Primary Data Sources
+- **KIS:** The [current-quote response fields](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/domestic_stock/inquire_price/chk_inquire_price.py), `hts_avls` (market cap) and `lstn_stcn` (listed shares), can support daily capture. The [historical chart example](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/domestic_stock/inquire_daily_itemchartprice/inquire_daily_itemchartprice.py) and [response fields](https://github.com/koreainvestment/open-trading-api/blob/main/examples_llm/domestic_stock/inquire_daily_itemchartprice/chk_inquire_daily_itemchartprice.py) contain dated OHLCV and trading value in `output2`, but capitalization and listed shares only in summary `output1`. Its as-of date requires verification; the summary is not used as a historical daily capitalization series. The 100-observation limit is per request, not the total historical retention period.
+- **Arthur:** The [Phase 1 specification](KIS/PHASE_1_STOCK_DATA_COVERAGE.md) distinguishes replay of previously retained as-of-date capitalization from collecting new historical data. Reconstruction using verified historical listed shares and original close is a development candidate. Do not multiply old closing prices by today's shares or use adjusted close.
+- **FSC:** The [official Public Data Portal API](https://www.data.go.kr/data/15094808/openapi.do) documents `mrktTotAmt` (market cap) and `lstgStCnt` (listed shares) as candidate fields for date/range queries from 2020-01-02. Actual responses and historical universe coverage require additional authorized live validation.
 
-### [Financial Services Commission (FSC)](FSC/README.en.md)
+## Supplementary and Excluded Sources
 
-Official Public Data Portal daily-screen and historical collectors for reported unadjusted prices, trading activity, capitalization and listed shares from 2020 onward, with offline tests. Adjusted prices are unavailable, publication is next business day, and live response and delisting coverage remain unverified. The underlying source is KRX, but the access route is FSC rather than direct KRX collection.
-
-### [KIS](KIS/README.en.md)
-
-Authenticated brokerage API for daily and intraday equity prices, including original and adjusted price options on supported endpoints. The local SQLite [historical backfill and daily update implementation](KIS/README.en.md) has offline tests; live validation is pending. Historical universe construction requires complementary listing and delisting records.
-
-## Research Reference Implementations (No Automated-Collection Authorization Established)
-
-### [Naver Finance](Naver_Finance/README.en.md)
-
-The existing Historical and Daily Screen code is preserved as a **Research Reference Implementation**. The [official help center](https://help.pay.naver.com/faq/content.help?faqId=17106) prohibits processing data for use in personal programs or websites beyond directly viewing the service; general crawler access is also restricted. Do not automate collection or use the data without separate applicable permission. This is neither an official public API nor an operational data source. Historical market capitalization is excluded; complete historical universe, live responses and session coverage remain unverified.
-
-### [Yahoo Finance (yfinance)](../Yahoo_Finance/README.en.md)
-Shared research reference for Korean individual-equity Historical and regional Daily Screen. Exact KOSPI/KOSDAQ universe agreement, exchange daily prices and delisted coverage remain unverified. Under [Yahoo's Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html), do not automate collection or use the results without applicable separate prior permission.
-
-## Supplementary Sources and Manual Downloads
-
-[KRX](KRX/README.en.md) is excluded from direct automated collection as of December 27, 2026. Its website prohibits automated collection and the legacy Open API is scheduled to close; free direct access is documented as manual viewing and official file downloads.
-
-[KIND](https://kind.krx.co.kr/) provides listing and delisting information, corporate-action disclosures and market notices. It is a complementary reference rather than a primary equity price source.
-
-[FnGuide/CompanyGuide](https://comp.fnguide.com/) is classified only as a manual-reading reference and excluded from new VQL collector implementation and publication. [FnGuide's December 8, 2026 terms revision notice](https://help-fnguide.fnguide.com/ko/articles/%EC%A0%95%EC%B1%85-%EC%9D%B4%EC%9A%A9%EC%95%BD%EA%B4%80-%EA%B0%9C%EC%A0%95-%EC%95%88%EB%82%B4-20261208-d8700b51) specifies restrictions on unauthorized extraction, database construction and AI training. The free CompanyGuide's specific applicable terms and technical blocking status remain unverified; do not automate collection without applicable permission. FnSpace is an official paid financials and consensus API but currently states that individual equity prices are unavailable. This decision does not delete existing Noah code.
-
-## Collection Libraries Excluded from Separate Implementation (2026-12-27)
-
-[FinanceDataReader](https://github.com/FinanceData/FinanceDataReader) and [pykrx](https://github.com/sharebook-kr/pykrx) are open-source tools for accessing existing providers, not independent Korean equity price sources. VQL will not add separate collectors or dependencies for them.
-
-| Library | Observed access method and reason for exclusion |
+| Source | Scope |
 |---|---|
-| FinanceDataReader | Its [source-selection code](https://github.com/FinanceData/FinanceDataReader/blob/master/src/FinanceDataReader/data.py) defaults to Naver for Korean individual-equity prices and also supports Yahoo. KRX listings, capitalization, and selected indices now use a [GitHub CSV cache](https://github.com/FinanceData/fdr_krx_data_cache). Individual KRX prices and delisted-security prices not present in the cache have limited support. Sources overlap with existing VQL implementations, and separate KRX data-use and redistribution authorization for the cache has not been established. |
-| pykrx | Its [individual-equity daily-bar implementation](https://github.com/sharebook-kr/pykrx/blob/master/pykrx/stock/stock_api.py) uses Naver for its default adjusted-price requests, and KRX for unadjusted prices and major market-level queries. Its [login and session-management changes](https://github.com/sharebook-kr/pykrx/releases) concern technical access, not automated-collection permission. Its underlying sources overlap with existing VQL implementations. |
+| [KRX](KRX/README.en.md) | Excluded from direct automated collection (2026-12-27). Website rules prohibit automated collection, and the legacy Open API is scheduled to close. Free direct access is documented as manual viewing and official CSV or other file downloads. |
+| [KIND](https://kind.krx.co.kr/) | Complementary reference for listings, delistings, corporate-action disclosures, and market notices. |
+| [FnGuide/CompanyGuide](https://comp.fnguide.com/) | Free manual-reading reference; excluded from new collector implementation and publication. |
 
-[KRX's December 25, 2026 usage notice](https://data.krx.co.kr/) permits viewing statistics without login but restricts automated collection and unauthorized copying or distribution. [Naver's official guidance](https://help.pay.naver.com/faq/content.help?faqId=17106) and [Yahoo's Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html) are not superseded by the use of a library. Open-source code licensing, technical data accessibility, and data-use or redistribution rights are distinct. This is a VQL scope decision, not a determination that every use of these libraries is unlawful. Based on public documentation, source code and repository metadata reviewed on December 27, 2026; no live collection or verification of cache-data permissions or actual availability was performed.
+[FnGuide's 2026-12-08 terms revision notice](https://help-fnguide.fnguide.com/ko/articles/%EC%A0%95%EC%B1%85-%EC%9D%B4%EC%9A%A9%EC%95%BD%EA%B4%80-%EA%B0%9C%EC%A0%95-%EC%95%88%EB%82%B4-20261208-d8700b51) specifies restrictions on unauthorized extraction, database construction, and AI training. The applicable free CompanyGuide terms and technical blocking status remain under review; do not automate collection without applicable permission. FnSpace is an official paid financials and consensus API but states that individual equity prices are unavailable. This decision does not delete existing Noah code.
 
-## Data Validation
+Other brokerage APIs are outside the current scope because of overlapping functionality, separate accounts and permissions, and independent validation requirements.
 
-| Research issue | Required check |
+### FinanceDataReader and pykrx
+
+These two libraries access existing providers rather than independent price sources. VQL does not add them as separate collectors or dependencies.
+
+| Library | Underlying sources | Reason for exclusion |
+|---|---|---|
+| [FinanceDataReader](https://github.com/FinanceData/FinanceDataReader) | [Source-selection code](https://github.com/FinanceData/FinanceDataReader/blob/master/src/FinanceDataReader/data.py): Naver by default for Korean individual equities, also Yahoo. Listings, cap and selected indices use a [KRX CSV cache](https://github.com/FinanceData/fdr_krx_data_cache). | Overlapping sources. Limited access to individual KRX and delisted prices absent from the cache; cache-data use and redistribution permission unconfirmed. |
+| [pykrx](https://github.com/sharebook-kr/pykrx) | [Daily-bar implementation](https://github.com/sharebook-kr/pykrx/blob/master/pykrx/stock/stock_api.py): Naver for default adjusted prices, KRX for unadjusted prices and major market-level queries. | Overlapping sources. [Login and session-management changes](https://github.com/sharebook-kr/pykrx/releases) concern technical access, not automated-collection permission. |
+
+Restrictions in the [KRX 2026-12-25 usage notice](https://data.krx.co.kr/), [Naver's official guidance](https://help.pay.naver.com/faq/content.help?faqId=17106), and [Yahoo's Terms of Service](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html) are not superseded by libraries. Open-source licensing, technical access, and data-use or redistribution rights are distinct. This is a VQL scope decision, not a finding that every use of either library is unlawful. Based on documentation, source code and repository metadata reviewed on 2026-12-27; no live collection or verification of cache-data rights or actual availability was performed.
+
+## Data Validation Criteria
+
+| Check | Required verification |
 |---|---|
-| Survivorship bias | Reconstruct date-specific universes and reconcile delisted securities |
+| Survivorship bias | Reconstruct date-specific universes and reconcile delistings |
 | Price adjustments | Compare original and adjusted prices around corporate actions |
-| Trading sessions | Distinguish regular-session and after-hours prices, volume and turnover |
-| Historical coverage | Measure first and last valid observations, missing sessions and security-level gaps |
+| Trading sessions | Distinguish regular and after-hours prices, volume, and trading value |
+| Historical coverage | Measure first/last valid observations, missing days and security-level gaps |
 | Corporate actions | Reconcile event dates and adjustment definitions with disclosures |
-| Data rights | Check access terms and redistribution permissions for each source |
+| Data rights | Confirm access terms and redistribution permissions |
 
-These notes summarize prior source research reviewed on December 15, 2026. They distinguish documented features from research experience and unresolved questions. No new live collection, complete coverage audit or independent cross-source validation was performed for this publication. No raw datasets are distributed here.
+These notes reflect the 2026-12-15 source research and the 2026-12-27 review of public documentation and code. No new live collection, full coverage audit, or independent cross-source validation was performed. This comparison is not operational approval or a guarantee of accuracy. No raw datasets are distributed.
 
 [Back to Equities](../README.en.md)

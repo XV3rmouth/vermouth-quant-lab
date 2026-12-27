@@ -2,9 +2,16 @@
 
 # FSC — Korean Equity Prices
 
-Two standalone Python workflows export Korea Exchange daily stock data to CSV through the Financial Services Commission (FSC) official Public Data Portal API. KRX supplies the underlying observations; FSC is the access route, separate from [direct KRX access](../KRX/README.en.md). They do not use KRX web scraping or pykrx. No production database, scheduler, account information or raw data is included.
+Two standalone Python workflows export KRX daily equity data to CSV through the Financial Services Commission (FSC) official Public Data Portal API. **Offline tests are complete; actual API responses and delisted-security coverage remain under review.**
 
-## Source and coverage
+| Script | Scope |
+|---|---|
+| [daily_screen.py](daily_screen.py) | Daily Screen — API-returned universe for the latest available or specified date |
+| [historical.py](historical.py) | Historical — single-security daily observations over a specified date range |
+
+KRX supplies the underlying observations; FSC is the access route, separate from [direct KRX access](../KRX/README.en.md). The workflows do not use KRX web scraping or pykrx. No production database, scheduler, account information or raw data is included.
+
+## Data Coverage
 
 As reviewed on December 27, 2026, KRX statistical screens became accessible without login on December 25, but automated collection and unauthorized copying/distribution are prohibited. The legacy KRX Open API is being consolidated into the Public Data Portal and is scheduled to close in Q1 2027 (check current notices for the precise date). Its advertised 2010-onward coverage is distinct from the FSC API below.
 
@@ -22,7 +29,7 @@ As reviewed on December 27, 2026, KRX statistical screens became accessible with
 
 Historical capitalization is not reconstructed using current shares. Prices and activity have different session definitions. Unadjusted prices are not adjusted or total-return values. Earlier research used date-specific security snapshots and delisting records; this API alone has not been established as sufficient for a survivorship-bias-free historical universe.
 
-## Setup and usage
+## Setup and Usage
 
 Python 3.10+ (offline-tested on 3.12), standard library only. Apply for access to this API product and set your authorized personal key in the local `DATA_GO_KR_API_KEY` environment variable. For example, in PowerShell:
 
@@ -32,7 +39,7 @@ $env:DATA_GO_KR_API_KEY = "YOUR_KEY"
 
 Replace the placeholder privately; never commit or share your key. The scripts do not load .env files automatically. The `--authorized` switch is an acknowledgment of permission, not a grant. Check the applicable product license, request allowances and third-party rights; do not redistribute raw observations without permission. Keep local CSV outputs outside the repository.
 
-### 1. Daily Screen — all provider-reported stock rows for the latest available date
+### 1. Daily Screen — API-returned universe
 
 First try a small, authorized sample:
 
@@ -54,7 +61,7 @@ python daily_screen.py daily_screen.csv --date 2026-12-24 --authorized
 
 By default, the script checks up to ten calendar days backwards, excluding today in KST, and selects the first successful nonempty day. It requests all stock-price pages for that one date without using a present-day security master. An explicit date never silently falls back. The selected date is the **latest discovered available API date**, not an independent certification of the last exchange session or full KRX universe. Verify holidays, delays and missing securities against independent calendars and security records. `--sample-size` requests only a first-page sample and labels it accordingly.
 
-### 2. Historical — one security and date range
+### 2. Historical — individual security
 
 ```bash
 python historical.py 005930 2020-01-02 2025-12-31 samsung_history.csv --authorized
@@ -62,7 +69,7 @@ python historical.py 005930 2020-01-02 2025-12-31 samsung_history.csv --authoriz
 
 Both bounds are inclusive. The request filters on date and security code. Historical identity and code reuse require lifecycle checks; a code mapping to multiple ISINs fails. If known, supply a specific ISIN using `--isin`. Only received observation dates are retained; missing sessions or delisting returns are not fabricated.
 
-## Output and validation
+## CSV Output and Data Validation
 
 | Field | Definition |
 |---|---|
@@ -84,7 +91,7 @@ Common options: `--page-size` (default 100), `--max-pages`, `--max-requests`, `-
 | 1 | Data/request error or empty results; existing CSV not replaced |
 | 2 | Flagged rows or an explicit sample saved; review required |
 
-## Offline validation
+## Offline Validation
 
 ```bash
 python -m unittest discover -s tests -v
