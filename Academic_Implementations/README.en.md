@@ -2,18 +2,18 @@
 
 # Academic Implementations
 
-Selected computational methods, textbook-code modernization and educational implementations of algorithms studied in finance, statistics and machine learning. The focus is reusable work developed during study, not an exhaustive archive of courses or programming syntax.
+Runnable educational implementations of computational methods and algorithms used in finance, statistics, and machine learning. The collection includes updated textbook examples and independent implementations of methods from research papers, illustrating both the underlying concepts and their practical computation.
 
 | Area | Scope |
 | --- | --- |
-| [Textbook Studies](Textbook_Studies/README.en.md) | Independent implementations and modernization of examples with confirmed redistribution terms |
-| [Paper Studies](Paper_Studies/README.en.md) | Educational implementations of algorithms and methods described in papers |
-| [Independent Exercises](Independent_Exercises/README.en.md) | Computational and statistical exercises distinct from coursework and team projects |
+| [Textbook Studies](Textbook_Studies/README.en.md) | Notebooks and numerical exercises based on mathematical concepts and methods from textbooks |
+| [Paper Studies](Paper_Studies/README.en.md) | Implementations of the core formulas and computational steps of algorithms proposed in research papers |
+| [Independent Exercises](Independent_Exercises/README.en.md) | Independent exercises in computational methods and statistical models |
 
-## Publication criteria
+## Publication and verification criteria
 
-- Original assignments, lecture materials, and team-project code and results are excluded.
-- Independent implementations are preferred. For adapted external examples, identify the source, applicable license and modifications. Exclude textbook code with unconfirmed redistribution rights.
-- Document the execution environment and the scope of validation. Synthetic results are not empirical evidence about financial markets.
+Independent implementations are preferred. When external code is adapted, its source, applicable license, and modifications are identified. Materials with unconfirmed redistribution rights, original assignments and lecture materials, and team-project code and results are excluded.
+
+Execution instructions and validation scope are documented for each implementation. Exercises using synthetic data are distinguished from empirical analysis of financial markets.
 
 [Back to Vermouth Quant Lab](../README.en.md)

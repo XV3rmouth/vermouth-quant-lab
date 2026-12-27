@@ -2,21 +2,30 @@
 
 # Proximal Policy Optimization (PPO)
 
-> [!NOTE]
-> **English version available.** [Read this page in English.](README.en.md)
-
 **논문:** John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov (2017), [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347).
 
-PPO-Clip은 수집한 경험에서 정책을 개선할 때 이전 정책의 우도를 고정 기준으로 사용합니다. 확률비 r은 동일 상태·행동에 대한 새 정책과 이전 정책의 우도를 비교합니다. 클리핑된 대리 목적함수는 r과 advantage의 곱 및 클리핑된 비율과 advantage의 곱 중 작은 값을 취합니다.
+강화학습 정책을 개선할 때 PPO의 클리핑된 대리 목적함수가 확률비의 변화에 어떻게 반응하는지 살펴봅니다.
 
-양의 advantage에서는 비율이 1 + epsilon을 넘더라도 대리 목적함수의 추가 이득이 없고, 음의 advantage에서는 1 − epsilon 아래로 내려가도 추가 이득이 없습니다. 실제 우도비나 KL 발산에 대한 **엄격한 상한·하한은 아닙니다.**
+## 구현 내용
 
-## 독립 목적함수 실습
+확률비 `r`은 주어진 상태에서 같은 행동을 선택할 새로운 정책의 조건부 확률(연속 행동에서는 확률밀도)을 이전 정책의 값으로 나눈 것입니다. 어드밴티지(advantage)는 정책의 기준 가치에 대비한 행동의 상대적 가치를 나타냅니다.
+
+PPO-Clip의 대리 목적함수는 확률비와 어드밴티지의 곱, 그리고 클리핑된 확률비와 어드밴티지의 곱 중 작은 값을 사용합니다.
+
+- 양의 어드밴티지에서는 확률비가 `1 + epsilon`을 초과해도 대리 목적함수의 추가 이득이 발생하지 않습니다.
+- 음의 어드밴티지에서는 확률비가 `1 − epsilon`보다 작아져도 대리 목적함수의 추가 이득이 발생하지 않습니다.
+
+클리핑은 목적함수의 이득을 제한하는 방식이며, 실제 확률비나 정책 사이의 KL 발산을 엄격히 제한하는 제약조건은 아닙니다.
+
+## 실행 방법
+
+[목적함수 구현](clip_objective.py)과 [단위 테스트](test_clip_objective.py)는 Python 표준 라이브러리만 사용합니다.
+
 ```sh
 python clip_objective.py
 python -m unittest -v test_clip_objective
 ```
 
-합성 입력을 사용하여 스칼라 클리핑 목적함수와 양·음의 advantage를 확인합니다. 에이전트 학습, 실증 금융 논문 결과 재현, UROP 발표 자료 재현은 수행하지 않습니다.
+합성 입력을 사용하여 개별 상태·행동에 대한 클리핑된 대리 목적함수 항을 계산하고, 어드밴티지가 양수인 경우와 음수인 경우를 비교합니다. 전체 에이전트 학습 또는 실증 논문 재현은 수행하지 않습니다.
 
 [논문 학습으로 돌아가기](../README.md)

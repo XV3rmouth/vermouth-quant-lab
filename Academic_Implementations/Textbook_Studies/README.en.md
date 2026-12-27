@@ -2,19 +2,19 @@
 
 # Textbook Studies
 
-Implementations written independently from mathematical methods in textbooks, or adaptations of examples whose redistribution terms have been checked. The collection publishes implemented topics and changes rather than attempting to cover every chapter.
+Implementations of mathematical concepts and methods from textbooks in finance, statistics, and machine learning. The collection includes independent exercises and examples updated for current software environments under licenses that permit redistribution.
 
-| Book | Published scope |
-| --- | --- |
-| [Machine Learning for Asset Managers](Machine_Learning_for_Asset_Managers/README.en.md) | Covariance, information-based distance, clustering, labels, feature importance, portfolio construction and multiple testing (seven notebooks) |
-| [Hands-On Machine Learning, second edition](Hands_On_Machine_Learning_2nd_Edition/README.en.md) | Offline regression and classification workflows (two notebooks) |
-| [Numerical Methods and Optimization in Finance](Numerical_Methods_and_Optimization_in_Finance/README.en.md) | Independent differential-equation and finite-difference exercises |
+| Book | Learning topics | Format |
+| --- | --- | --- |
+| [Machine Learning for Asset Managers](Machine_Learning_for_Asset_Managers/README.en.md) | Correlation and covariance structure, information-based distance, clustering, financial labels, feature importance, portfolio allocation, and multiple testing | Seven notebooks |
+| [Hands-On Machine Learning, second edition](Hands_On_Machine_Learning_2nd_Edition/README.en.md) | Data preparation, model fitting, and evaluation for regression and classification | Two notebooks |
+| [Numerical Methods and Optimization in Finance](Numerical_Methods_and_Optimization_in_Finance/README.en.md) | Numerical methods for differential equations and finite differences | Python script |
 
-Original book code and explanatory text with unclear redistribution rights or provenance are not redistributed.
+## Running the examples
 
-## Running the notebooks
+**Jupyter notebooks (first two books)**
 
-Install the dependencies in this directory in a Python 3.12 environment.
+Install the shared dependencies from this directory in a Python 3.12 environment.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -23,6 +23,16 @@ python verify_numerical_core.py
 python verify_notebooks.py
 ```
 
-These two notebook collections use generated data or bundled scikit-learn examples without downloads. All nine notebooks passed full sequential execution and actual Jupyter kernel execution in a clean Python environment. See the [verification scope](VERIFICATION.md) for the environment and execution evidence. Saved outputs have been cleared.
+The final command executes the code cells of all nine notebooks in separate Python processes, in order. To work through the notebooks interactively, open them using Jupyter or a compatible editor with a fresh kernel in the same Python environment and run the cells from top to bottom. After installing the dependencies, no external dataset downloads are needed.
+
+**Python script (third book)**
+
+Follow the instructions on the book's page to install its dependencies and run the implementation and its tests from that directory.
+
+## Verification scope
+
+All nine notebooks passed full sequential execution and actual Jupyter kernel execution using the specified dependencies on Ubuntu. Windows compatibility has not been verified separately. See the [verification record](VERIFICATION.md) for the environment, tests, and execution evidence.
+
+Saved notebook outputs have been cleared. The examples are not intended to reproduce the textbooks' numerical results or establish empirical findings about financial markets.
 
 [Back to Academic Implementations](../README.en.md)

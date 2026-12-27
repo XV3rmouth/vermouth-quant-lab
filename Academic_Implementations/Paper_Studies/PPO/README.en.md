@@ -2,19 +2,30 @@
 
 # Proximal Policy Optimization (PPO)
 
-**Paper:** John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford and Oleg Klimov (2017), [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347).
+**Paper:** John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov (2017), [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347).
 
-PPO-Clip uses the old policy likelihood as a fixed reference while improving the policy on collected experiences. The probability ratio r compares new with old likelihood for the same state and action. The clipped surrogate takes the smaller of r times the advantage and the clipped ratio times that advantage.
+This exercise illustrates how PPO's clipped surrogate objective responds to changes in the probability ratio during policy improvement.
 
-For positive advantages, increases in the ratio beyond 1 + epsilon bring no additional surrogate benefit. For negative advantages, decreases below 1 − epsilon bring no additional benefit. This is **not** a hard bound on the actual likelihood ratio or KL divergence.
+## Implementation
 
-## Independent objective demonstration
+The probability ratio `r` divides the new policy's conditional probability of an action given a state by the old policy's probability of the same action in that state (probability density for continuous actions). The advantage represents the relative value of an action compared with the policy's baseline value.
+
+The PPO-Clip surrogate objective takes the smaller of the probability ratio multiplied by the advantage and the clipped ratio multiplied by that advantage.
+
+- For a positive advantage, an increase in the ratio beyond `1 + epsilon` produces no additional surrogate benefit.
+- For a negative advantage, a decrease in the ratio below `1 − epsilon` produces no additional surrogate benefit.
+
+Clipping limits the benefit in the objective; it is not a hard constraint on the actual probability ratio or the KL divergence between policies.
+
+## Running the exercise
+
+The [objective implementation](clip_objective.py) and [unit tests](test_clip_objective.py) use only the Python standard library.
 
 ```sh
 python clip_objective.py
 python -m unittest -v test_clip_objective
 ```
 
-The example computes the scalar clipped objective and checks both advantage signs with synthetic inputs. It does not train an agent, reproduce financial paper results, or reproduce the UROP presentation material.
+Synthetic inputs are used to calculate a single state-action term of the clipped surrogate objective and compare cases with positive and negative advantages. The exercise does not train an agent or reproduce empirical paper results.
 
 [Back to Paper Studies](../README.en.md)
