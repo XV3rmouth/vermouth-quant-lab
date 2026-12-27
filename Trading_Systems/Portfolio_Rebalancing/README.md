@@ -1,15 +1,16 @@
-# Portfolio Rebalancing
+**한국어** | [English](README.en.md)
 
-Translate explicitly user-defined allocation weights into reviewable order quantities.
+# 포트폴리오 리밸런싱
 
-## Implementation — offline-tested
+명시적 사용자 정의 배분 비중을 검토 가능한 주문 수량으로 변환합니다.
 
-[planner.py](planner.py) calculates whole-share target quantities from a fresh KRW account snapshot and fresh quotes. It requires explicit weights for every held security (including zero-weight exits), rejects allocations over 100%, and checks sellable shares, cash, buying-power limits and a configurable cost buffer.
+## 구현 — 오프라인 검증
+[planner.py](planner.py)는 최신 KRW 계좌 스냅샷과 시세에서 정수 주식 목표 수량을 계산합니다. 0% 청산을 포함해 보유 종목 전체에 명시적 비중이 필요하고 배분 합계 100% 초과를 거부하며 매도 가능 수량, 현금, 구매력 및 비용 버퍼를 확인합니다.
 
-Expected sale proceeds are not counted as available buy funding; the caller needs a new snapshot after any real sale. Buy limits must be explicitly supplied or the plan is blocked. A successful calculation returns `READY_FOR_REVIEW`, not an order authorization. Even a ready plan always sets `submission_allowed` to false.
+예상 매도대금은 가용 매수자금에 포함하지 않으며 실제 매도 이후 최신 스냅샷이 필요합니다. 매수 지정가는 명시적으로 제공하지 않으면 계획이 차단됩니다. 계산 성공 시에도 주문 승인이 아닌 `READY_FOR_REVIEW`이며 `submission_allowed`는 항상 false입니다.
 
-The implementation covers a single KRW account and whole-share plan only. It does not decide the investment universe, optimize weights, submit orders, handle settlement, or explicitly model all exchange fees and slippage.
+단일 KRW 계좌 및 정수 주식 계획만 구현합니다. 투자 종목군 결정, 비중 최적화, 주문 제출, 정산 및 거래소 비용·슬리피지의 완전한 모델링은 하지 않습니다.
 
-See [the offline example](../demo.py).
+[오프라인 예제](../demo.py)
 
-[Back to Trading Systems](../README.md)
+[트레이딩 시스템으로 돌아가기](../README.md)

@@ -1,3 +1,5 @@
-# Results
+**한국어** | [English](README.en.md)
 
-Pending the KIS-based rerun and validation. Expected outputs: decile, diagnosis, robustness, basic Fama–MacBeth and controlled Fama–MacBeth workbooks. Publish only reviewed results with documented data coverage and limitations.
+# 결과
+
+KIS 기반 재실행 및 검증 대기 중입니다. 예상 산출물은 10분위, 진단, 강건성, 기본 및 통제 Fama–MacBeth 워크북입니다. 데이터 커버리지와 한계를 문서화하고 검토된 결과만 공개합니다.

@@ -1,20 +1,20 @@
-# Trading Systems
+**한국어** | [English](README.en.md)
 
-A lightweight reference workflow designed around Korea Investment & Securities (KIS) Open API conventions. The current release uses read-only data-client injection, explicit user-defined targets and simulated orders. It is not a deployable live trading system.
+# 트레이딩 시스템
 
-## Modules
+한국투자증권(KIS) Open API 규약에 맞춘 경량 참조 워크플로입니다. 현재 공개판은 읽기 전용 데이터 클라이언트 주입, 명시적인 사용자 정의 목표 및 모의 주문을 사용합니다. 실전 배포가 가능한 거래 시스템이 아닙니다.
 
-| Module | Responsibility | Supports |
+## 모듈
+| 모듈 | 역할 | 지원 대상 |
 |---|---|---|
-| [Data Collection](Data_Collection/) | Collect and validate daily financial data; update a SQL database for a specified trading date. | Market Analytics |
-| [Market Analytics](Market_Analytics/) | Calculate market indicators and screen securities using available data. | Portfolio Rebalancing |
-| [Order Execution](Order_Execution/) | Validate and journal simulated orders; classify broker status, cancel and reconcile. | Portfolio Rebalancing, Portfolio Monitoring |
-| [Portfolio Rebalancing](Portfolio_Rebalancing/) | Compare current holdings with user-defined target allocations and prepare order quantities. | Order Execution |
-| [Portfolio Monitoring](Portfolio_Monitoring/) | Validate supplied holdings, cash and quotes; calculate marked portfolio value. | Portfolio Rebalancing, System Monitoring |
-| [System Monitoring](System_Monitoring/) | Detect missing dates and stage failures; recommend bounded recovery. | All modules |
+| [데이터 수집](Data_Collection/) | 지정 거래일 금융 데이터 수집·검증 및 SQL DB 갱신 | 시장 분석 |
+| [시장 분석](Market_Analytics/) | 가용 데이터로 시장 지표 계산 및 종목 스크리닝 | 리밸런싱 |
+| [주문 실행](Order_Execution/) | 모의 주문 검증·기록, 증권사 상태 분류, 취소·대사 | 리밸런싱, 포트폴리오 모니터링 |
+| [포트폴리오 리밸런싱](Portfolio_Rebalancing/) | 현재 보유분과 사용자 지정 목표 배분 비교, 주문 수량 준비 | 주문 실행 |
+| [포트폴리오 모니터링](Portfolio_Monitoring/) | 보유분, 현금, 시세 검증 및 시가 평가 | 리밸런싱, 시스템 모니터링 |
+| [시스템 모니터링](System_Monitoring/) | 일자 누락 및 단계 실패 감지, 제한된 복구 권고 | 전체 모듈 |
 
-## How the Modules Work Together
-
+## 모듈 연계
 ```mermaid
 flowchart TD
     D[Data Collection] -->|Validated daily data| M[Market Analytics]
@@ -29,56 +29,52 @@ flowchart TD
     S -.-> A
 ```
 
-Portfolio targets are defined by the user. Analytics does not automatically authorize a trade. Rebalancing prepares orders, while Order Execution applies execution checks. Portfolio Monitoring is intended to reconcile holdings and fills; the current implementation only validates supplied snapshots and prices.
+포트폴리오 목표는 사용자가 정합니다. 시장 분석은 자동 거래 승인을 하지 않습니다. 리밸런싱은 주문을 준비하고 주문 실행은 실행 조건을 검토합니다. 포트폴리오 모니터링은 보유 및 체결 대사를 목표로 하지만 현 구현은 공급된 스냅샷·시세 검증에 한정합니다.
 
-Data Collection handles one trading date per invocation, with validation and duplicate prevention. Historical bulk collection belongs to [Financial Data](../Financial_Data/). System Monitoring owns missing-date detection and recovery orchestration; it can request a date-specific rerun. Orders with uncertain submission status must be reconciled before any retry.
+데이터 수집은 실행당 한 거래일에 대해 검증 및 중복 방지를 수행합니다. 과거 대량 수집은 [금융 데이터](../Financial_Data/) 영역입니다. 시스템 모니터링은 날짜 누락 및 복구 조율을 담당하고 지정일 재실행을 요청할 수 있습니다. 제출 상태가 불확실한 주문은 재시도 전에 대사해야 합니다.
 
-## Suggested Schedule (KST, UTC+9)
+<a id="suggested-schedule-kst-utc9"></a>
 
-The following is an illustrative schedule for Korean regular-session equities, not an installed scheduler or a verified KIS data-availability guarantee.
+## 권장 일정 (KST, UTC+9)
+한국 주식 정규장 기준 예시 일정으로 설치된 스케줄러나 KIS 가용 시각 검증 결과가 아닙니다.
 
-| Module | Suggested time (KST) | Condition |
+| 모듈 | 권장 시각(KST) | 조건 |
 |---|---|---|
-| Data Collection | 18:00 | Trading days; only after required daily data is finalized and available. |
-| Market Analytics | 18:30 | After successful data validation; otherwise defer. |
-| Order Execution | 09:10 onward | Next trading session; only for approved plans and valid market conditions. |
-| Portfolio Rebalancing | 08:40 | Rebalancing dates only; use the latest validated analytics and refreshed holdings; prepare orders before execution. |
-| Portfolio Monitoring | 08:30, after fills, 18:45 | Refresh before planning, reconcile after execution, and record end-of-day state. |
-| System Monitoring | Every 5 minutes while scheduled workflows are active | Check job status, dependencies and bounded recovery; alert on persistent failures. |
+| 데이터 수집 | 18:00 | 거래일, 필요 일별 데이터 확정 및 가용 이후 |
+| 시장 분석 | 18:30 | 데이터 검증 성공 이후, 실패 시 보류 |
+| 주문 실행 | 09:10 이후 | 다음 거래일, 승인 계획 및 유효 시장 조건만 |
+| 리밸런싱 | 08:40 | 리밸런싱일, 최신 검증 분석과 갱신 보유분으로 실행 전 주문 준비 |
+| 포트폴리오 모니터링 | 08:30, 체결 후, 18:45 | 계획 전 갱신, 실행 후 대사, 일말 상태 기록 |
+| 시스템 모니터링 | 일정 활성 기간 5분마다 | 작업 상태, 의존성, 제한된 복구, 지속 실패 알림 |
 
-The operational sequence is evening data collection and analytics, followed by next-session holdings refresh, rebalancing and order execution. Completion checks take precedence over clock times. Overseas markets require separate exchange calendars, session-close times and daylight-saving handling, expressed in KST. Holidays, delayed data and API limits must be respected.
+저녁 수집 및 분석 후 다음 거래일 보유분 갱신, 리밸런싱 및 주문 실행 순서입니다. 완료 검사가 시각보다 우선입니다. 해외시장은 별도 거래소 달력·폐장 시각·서머타임을 KST로 반영해야 하며 휴장, 데이터 지연 및 API 제한을 준수합니다.
 
-## API and Storage Configuration
+## API 및 저장 설정
+데이터 수집 인터페이스는 호출자가 제공하는 인증된 읽기 전용 KIS 클라이언트를 지원합니다. 선택적 [금융 데이터 차트 어댑터](../Financial_Data/Equities/Korea/KIS/)는 차트 엔드포인트 전용입니다. 사용자는 승인된 절차로 App Key, App Secret, 접근 토큰을 확보하고 환경별 요청 제한 및 오류를 준수합니다. 인증정보, 토큰 캐시, 자동 인증 서비스는 포함하지 않습니다. 키, 토큰, 계좌 식별자를 커밋하지 마세요. 실전과 모의 환경을 분리합니다. 주문 모듈은 내장 오프라인 시뮬레이터만 허용하여 KIS 주문을 제출할 수 없습니다.
 
-The data-collection interface accepts a caller-supplied authenticated read-only KIS client. The optional [Financial Data chart adapter](../Financial_Data/Equities/Korea/KIS/) provides this interface for the chart endpoint only. Users acquire their own App Key, App Secret and access token using authorized KIS procedures, and must respect request limits and API errors in the chosen environment. No credentials, token cache, or automatic authentication service are bundled. Never commit credentials, tokens or account identifiers. Live and paper environments must remain separate. The order module deliberately accepts only its built-in offline simulator; it cannot submit KIS orders.
+일별 저장은 Python SQLite를 사용하며 별도 로컬 DB 경로를 선택합니다. 과거 대량 적재는 이 모듈 범위 밖이며 MariaDB/PostgreSQL은 구현 및 테스트하지 않았습니다.
 
-Daily storage uses Python's SQLite interface. Choose a separate local database path. Historical bulk ingestion is outside the scope of this module; MariaDB and PostgreSQL support have not been implemented or tested.
+## 공개 상태
+6개 모듈의 오프라인 참조 구현을 제공합니다. 데이터·분석은 일별 가격 처리 및 지표 계산, 리밸런싱은 읽기 전용 수량 계획, 주문 처리는 보수적 상태 분류와 영속 저널 원칙을 적용했습니다. 포트폴리오 보고 및 복구 확인은 작은 독립 참조 구현입니다.
 
-## Publication Status
-
-An offline reference implementation is provided for all six modules. The data and analytics modules adapt daily-price handling and indicator calculations; the rebalance module adapts a read-only quantity-plan approach; order handling adapts conservative status and durable journal principles. Portfolio reporting and recovery checks are intentionally small independent reference implementations.
-
-| Available now | Pending validation or implementation |
+| 현재 제공 | 검증·구현 대기 |
 |---|---|
-| One-date domestic OHLCV validation, immutable-price conflict checks and SQLite persistence | KIS authentication, live response and data availability checks, corporate-action reconciliation |
-| Session-validated price indicators | Broader market/fundamentals analytics and screening workflows |
-| User-defined target-weight quantity plan and freshness/funding checks | Account readback, exchange-specific tick rules, multi-currency execution |
-| Offline ticket submission, partial simulated fill, cancellation and status classification | KIS paper/live broker adapter, amendments, settlement and real execution gates |
-| Snapshot marked valuation and advisory monitoring | Broker-account data retrieval, performance accounting, scheduler installation, restart orchestration |
+| 지정일 국내 OHLCV 검증, 가격 충돌 확인, SQLite 저장 | KIS 인증, 라이브 응답·가용성, 기업행사 대사 |
+| 거래일 검증 가격 지표 | 광범위 시장·재무 분석 및 스크리닝 |
+| 사용자 목표비중 수량 계획, 최신성·자금 검사 | 계좌 조회, 거래소 호가단위, 복수 통화 실행 |
+| 오프라인 주문표 제출, 일부 모의 체결, 취소, 상태 분류 | KIS 모의·실전 어댑터, 정정, 정산, 실제 실행 조건 |
+| 스냅샷 평가 및 권고형 모니터링 | 증권사 계좌 데이터, 성과 회계, 스케줄러, 재시작 조율 |
 
-Production code, credentials, private portfolio strategies, account data and operational settings are not published. No real KIS data or account API was called during validation. SQLite was tested; other databases, external client behavior and operating-system scheduling remain unverified.
+운영 코드, 인증정보, 비공개 전략, 계좌 데이터, 운영 설정은 공개하지 않습니다. 검증 시 실제 KIS 데이터 또는 계좌 API를 호출하지 않았습니다. SQLite만 테스트했으며 기타 DB, 외부 클라이언트 동작, OS 작업 예약은 미검증입니다.
 
-## Run the offline example
-
-From the repository root, using Python 3.11 or newer (with IANA timezone data available):
-
+## 오프라인 예제 실행
+저장소 루트에서 Python 3.11 이상(IANA 시간대 데이터 필요):
 ```bash
 python -m Trading_Systems.demo
 python -m unittest discover -s Trading_Systems/tests -v
 ```
+가상의 가격과 임시 SQLite 파일로 읽기 전용 배분 검토, 주문 응답 유실 모의, 불확실 주문 차단 및 모의 체결 대사를 실습합니다. 테스트된 오프라인 워크플로는 제3자 패키지, 증권사 인증정보, 네트워크 접근이 필요 없습니다. 운영 거래소 달력이 아닌 합성 달력을 사용합니다.
 
-The example uses fictional prices and a temporary SQLite file, exercises a read-only allocation review, simulates a lost order receipt, blocks on the uncertain ticket, then reconciles a simulated fill. No third-party packages, broker credentials or network access are required for the tested offline workflow. The example uses a synthetic session calendar, not a production exchange calendar.
+[공식 KIS Open API 예제](https://github.com/koreainvestment/open-trading-api)
 
-[Official KIS Open API examples](https://github.com/koreainvestment/open-trading-api)
-
-[Back to Vermouth Quant Lab](../README.md)
+[메인으로 돌아가기](../README.md)

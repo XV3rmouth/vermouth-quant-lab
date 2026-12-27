@@ -1,15 +1,13 @@
-# Market Research
+**한국어** | [English](README.en.md)
 
-Empirical research on market structure and dynamics.
+# 시장 연구
 
-## [Market Concentration and Corporate Influence in the Korean Equity Market](Korean_Market_Concentration/)
+시장 구조와 동학에 관한 실증 연구입니다.
 
-**Description**
+## [한국 주식시장의 집중도와 기업 영향력](Korean_Market_Concentration/)
 
-Examines the growing influence of Samsung Electronics and SK Hynix, counterfactual index weight caps, corporate-group comovement and lead–lag relationships.
+삼성전자·SK하이닉스 영향력 증가, 가상 지수 비중 상한, 기업집단 동조화 및 선후행 관계를 분석합니다.
 
-**Conclusion**
+두 기업의 합산 평균 시총 비중은 2015년 17.55%에서 2026년 9월까지 44.53%로 상승했습니다. 개별 비중 5% 상한은 일별 변동성과 꼬리손실을 줄였지만 누적 가격 수익률을 낮추고 전체 표본 최대낙폭을 키웠습니다. 기업·기업집단에서 시장으로의 안정적인 예측 개선은 확인되지 않았습니다.
 
-The two firms' combined average capitalization weight rose from 17.55% in 2015 to 44.53% through September 2026. A 5% individual weight cap reduced daily volatility and tail losses but lowered cumulative price returns and increased full-sample maximum drawdown. Stable firm- or group-to-market predictive improvement was not established.
-
-[Back to Empirical Finance](../README.md)
+[실증 금융으로 돌아가기](../README.md)

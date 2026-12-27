@@ -1,36 +1,32 @@
-# OHLCV-Based Stock Selection
+**한국어** | [English](README.en.md)
 
-**Status: Pending Revalidation — exploratory feature code available; original performance invalid.**
+# OHLCV 기반 종목 선정
 
-## Description
+**상태: 재검증 대기 — 탐색적 특성 코드 공개, 기존 성과 무효.**
 
-Can price and volume features rank Korean equities by next-month returns better than simple baselines? The original exploratory study implemented ten causal technical features and compared Random Forest, LightGBM and XGBoost with rolling 36-month model fitting. It also designed Rank IC, permutation importance, ablations and MA63 decile diagnostics.
+## 설명
+가격 및 거래량 특성이 단순 기준보다 다음 달 수익률 순위를 잘 예측하는지 조사합니다. 원래 탐색 연구는 미래정보를 사용하지 않는 10개 기술 특성을 구현하고, 36개월 롤링 학습으로 Random Forest, LightGBM, XGBoost를 비교했습니다. Rank IC, 순열 중요도, 특성 제거 실험, MA63 10분위 진단도 설계했습니다.
 
-## Conclusion
+## 결론
+기존 원주가 백테스트의 비현실적 수익률 경로는 유효하지 않습니다. 기업행사, 과거 종목군 소속 및 상장폐지·누락 라벨 선택 문제를 해결하지 못했습니다. 해당 실행에서 모형 순위나 투자 성과를 추론할 수 없습니다. 검증된 특성은 새 모형 비교의 전제이지 예측력 증거가 아닙니다.
 
-The initial raw-price backtest produced implausible return paths and is invalid. Corporate actions, historical universe membership and delisting/missing-label selection were not resolved. No ranking of models or investable performance can be inferred from those runs. Validated features are a prerequisite for a new model comparison, not evidence of predictive value.
+## 공개 구현
+[`features.py`](features.py)는 21/63/126 거래일 모멘텀, 5일 반전, 21일 변동성, 21/63일 이동평균 대비 거리, 21일 평균 장중 범위, 21일 평균 가격×거래량의 로그, 63일 낙폭 등 원래 10개 특성식을 유지합니다. 이식형 추출은 과거 특성과 미래 수익률을 분리합니다. 필요한 127개 관측 이력에 누락 거래일이 있다면 무효화하며, 제공된 거래일 달력 기준 월말을 사용하고 이전 종가로 대체하지 않습니다. 달력에 다음 달이 없다면 마지막 달의 출력을 보류합니다.
 
-## Public implementation
+사용 권한이 있는 로컬 데이터:
+- `prices.csv`: `date,symbol,open,high,low,close,volume`, 고유 날짜·종목 키, OHLC의 일관된 기업행사 처리. 가격×거래량 해석 전 거래량·가격 조정 규칙을 일치시켜야 합니다.
+- `calendar.csv`: `date`, 정렬된 고유 거래일. 전체 소급 기간과 완전한 신호 월 확인에 필요한 다음 달 이상을 포함합니다.
 
-[`features.py`](features.py) retains the original ten feature equations: 21/63/126-session momentum, 5-session reversal, 21-session volatility, 21/63-session distance from moving averages, 21-session mean intraday range, log 21-session average price times volume, and 63-session drawdown. The portable extraction separates past features from future returns. Missing sessions invalidate the required 127-observation history; month-end output uses the supplied market calendar and does not silently substitute earlier closes. The final month is withheld unless a later month is present in the calendar.
-
-Supply local, authorized files:
-
-- `prices.csv`: `date,symbol,open,high,low,close,volume` with unique date/security keys and consistent corporate-action treatment across OHLC. Volume and price adjustment conventions must be reconciled before interpreting the price-times-volume feature.
-- `calendar.csv`: `date` on sorted unique exchange trading sessions, including the full lookback, and at least the following month to identify a complete signal month.
-
-The script checks finite prices, OHLC consistency, duplicate keys, nonnegative volume and extreme close-to-close discontinuities (greater than 80% in absolute value). The extreme-return guard is only an audit trigger; it cannot resolve splits or real price jumps. It may reject valid but extreme events and miss smaller errors.
+유한 가격, OHLC 일관성, 중복 키, 음이 아닌 거래량, 종가 간 절대 80% 초과 불연속을 검사합니다. 극단 수익률 가드는 감사 신호일 뿐 분할·실제 가격 급변을 해결하지 못하며, 실제 극단 이벤트를 거부하거나 작은 오류를 놓칠 수 있습니다.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python features.py --prices /path/to/prices.csv --calendar /path/to/calendar.csv --out /path/to/new-output
 ```
+`monthly_features.csv`는 월말 특성과 완전성 플래그이며 예측이나 미래 실현 수익률이 아닙니다.
 
-The output `monthly_features.csv` contains month-end features and a completeness flag, not predictions or realized future returns.
+## 남은 분석
+공정한 재실행 전 각 신호의 과거 적격 종목을 확인하고 정확한 거래일·최종 정산을 반영한 시가-시가 수익률을 정의해야 합니다. 미래 수익률 가용성에 따라 테스트 종목을 제외하지 않고 라벨 가용성 엠바고를 적용하며 비용·실행 가능한 회전율을 모델링하고 표본 외 Rank IC 및 불확실성으로 모멘텀·동일가중 기준과 비교합니다. 기존 가격 전용 프로토타입에서는 충족되지 않았으며 성과·백테스트 코드는 검증 시스템으로 배포하지 않습니다.
 
-## Pending analysis
-
-Before implementing a fair rerun, verify historical eligibility at each signal, define open-to-open returns using exact trading sessions and terminal proceeds, avoid dropping test candidates based on the availability of future returns, enforce the label-availability embargo, model fees and executable turnover, and compare against momentum/equal-weight benchmarks with out-of-sample Rank IC and uncertainty. Earlier price-only prototypes did not establish these conditions; the performance/backtest code is not distributed as a validated system.
-
-[Back to Alpha Research](../README.md)
+[알파 연구로 돌아가기](../README.md)

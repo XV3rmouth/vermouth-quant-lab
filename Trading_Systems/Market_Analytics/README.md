@@ -1,15 +1,16 @@
-# Market Analytics
+**한국어** | [English](README.en.md)
 
-Calculate daily price indicators to assist analysis. Analytics does not select an investment strategy or authorize trades.
+# 시장 분석
 
-## Implementation — offline-tested
+분석을 위해 일별 가격 지표를 계산합니다. 자동으로 전략을 선택하거나 거래를 승인하지 않습니다.
 
-[features.py](features.py) calculates price returns using 21, 63, 126 and 252 session lags, moving averages over 5, 20 and 60 sessions, 252-return annualized population volatility and the positive fraction of twelve monthly-spaced cumulative lookbacks. These are price-based indicators, not dividend-inclusive total returns.
+## 구현 — 오프라인 검증
+[features.py](features.py)는 21·63·126·252거래일 가격 수익률, 5·20·60거래일 이동평균, 252개 수익률의 연율화 모표준편차 및 12개의 월 간격 누적 소급수익률 중 양의 비율을 계산합니다. 배당 포함 총수익률이 아닌 가격 지표입니다.
 
-The caller provides a verified session calendar, an as-of date, and a chronological single-security series using one price definition. The module rejects gaps, duplicate dates, future inputs and mixed price definitions rather than silently dropping rows. It omits indicators with insufficient lookback history. The caller chooses ordinary or adjusted data intentionally; ordinary prices preserve the original price-indicator convention but can be distorted by corporate actions. Adjusted prices require separate definition and revision checks.
+호출자는 검증 거래일 달력, 기준일, 한 가격 정의를 따른 시간순 개별 종목 시계열을 제공합니다. 누락, 날짜 중복, 미래 입력 및 가격 정의 혼합은 조용히 제거하지 않고 거부합니다. 이력이 부족한 지표는 생략합니다. 호출자는 원주가·수정주가를 의도적으로 선택해야 합니다. 원주가는 기존 가격 지표 규칙을 보존하지만 기업행사에 의해 왜곡될 수 있고 수정주가는 별도 정의·정정 검증이 필요합니다.
 
-A fundamentals pipeline, automatic stock screening and market-wide snapshots are pending implementation. No proprietary selection rule is included.
+재무 파이프라인, 자동 종목 스크리닝 및 시장 전체 스냅샷은 구현 대기 중이며 비공개 선정 규칙은 제공하지 않습니다.
 
-Run [the offline example](../demo.py) from the repository root with `python -m Trading_Systems.demo`.
+저장소 루트에서 `python -m Trading_Systems.demo`로 [오프라인 예제](../demo.py)를 실행합니다.
 
-[Back to Trading Systems](../README.md)
+[트레이딩 시스템으로 돌아가기](../README.md)

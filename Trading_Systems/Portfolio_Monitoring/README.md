@@ -1,13 +1,14 @@
-# Portfolio Monitoring
+**한국어** | [English](README.en.md)
 
-Validate account snapshot inputs and provide transparent marked portfolio valuation to the rebalancing module.
+# 포트폴리오 모니터링
 
-## Implementation — offline-tested reference
+계좌 스냅샷 입력을 검증하고 리밸런싱에 투명한 시가 평가를 제공합니다.
 
-[account.py](account.py) validates timestamp freshness, finite nonnegative cash and share quantities, duplicate positions and sellable-quantity constraints. It calculates the value of supplied positions using positive, fresh KRW quotes and adds reported cash. Missing or stale quotes prevent valuation.
+## 구현 — 오프라인 검증 참조
+[account.py](account.py)는 시각 최신성, 유한·음이 아닌 현금 및 보유 수량, 중복 포지션, 매도 가능 수량 제한을 검증합니다. 공급된 포지션을 양의 최신 KRW 시세로 평가하고 보고된 현금을 더합니다. 시세 누락·오래된 시세는 평가를 차단합니다.
 
-All inputs are caller-provided. No real KIS balance or fills are requested. The marked value is not audited NAV, does not reconcile unsettled cash or operational account books, and is not evidence of realized return. Time-series performance tracking and broker-account reconciliation remain pending implementation.
+모든 입력은 호출자가 제공합니다. 실제 KIS 잔고·체결을 요청하지 않습니다. 평가액은 감사된 NAV가 아니며 미결제 현금 또는 운영 장부와 대사하지 않고 실현 수익률 근거도 아닙니다. 시계열 성과 추적 및 증권사 계좌 대사는 구현 대기 중입니다.
 
-See [the offline example](../demo.py).
+[오프라인 예제](../demo.py)
 
-[Back to Trading Systems](../README.md)
+[트레이딩 시스템으로 돌아가기](../README.md)

@@ -1,23 +1,24 @@
-# Financial Data
+**한국어** | [English](README.en.md)
 
-Research on financial data sources, collection methods, coverage, and data quality, organized by data type and market.
+# 금융 데이터
 
-## Arthur collection scope
+금융 데이터 원천, 수집 방법, 커버리지 및 품질에 관한 연구를 데이터 유형과 시장별로 정리합니다.
 
-See the [agreed Arthur collection scope](ARTHUR_COLLECTION_SCOPE.md) for ETF exclusions, sovereign-only individual bonds, and the on-demand Phase 4 intraday boundary. The broader categories below describe source research, not automatic ingestion authorization.
+## Arthur 수집 범위
+ETF 제외 대상, 개별 채권의 국채 한정, Phase 4 장중 데이터의 요청 기반 범위는 [합의된 Arthur 수집 범위](ARTHUR_COLLECTION_SCOPE.md)를 참고하세요. 아래의 넓은 데이터 분류는 원천 연구 대상이며 자동 적재 승인이 아닙니다.
 
-| Data Category | Markets / Coverage | Data Types |
+| 분류 | 시장/범위 | 데이터 유형 |
 |---|---|---|
-| [Equities](Equities/) | [South Korea](Equities/Korea/), [United States](Equities/US/), [Japan](Equities/Japan/) | Daily OHLCV, adjusted prices, trading value, market capitalization, shares outstanding, listing and delisting records, corporate actions |
-| [Fundamentals](Fundamentals/) | [South Korea](Fundamentals/Korea/), [United States](Fundamentals/US/), [Japan](Fundamentals/Japan/) | Balance sheets, income statements, cash flow statements, filing dates, amended filings, point-in-time availability |
-| [Market Indices](Market_Indices/) | [South Korea](Market_Indices/Korea/), [United States](Market_Indices/US/), [Japan](Market_Indices/Japan/) | Index levels, returns, constituent information, index methodology |
-| [Exchange Rates](Exchange_Rates/) | Major currencies, including KRW, USD and JPY | Historical exchange rates, currency pairs, observation dates |
-| [Interest Rates](Interest_Rates/) | Domestic and international rate markets | Policy rates, government bond yields, yield curves |
-| [Bonds](Bonds/) | Government and corporate bonds | Bond prices, yields, coupons, maturities, reference information |
-| [ETFs](ETFs/) | Domestic and international ETF markets | OHLCV, net asset value (NAV), distributions, fund reference information |
+| [주식](Equities/) | [한국](Equities/Korea/), [미국](Equities/US/), [일본](Equities/Japan/) | 일별 OHLCV, 수정주가, 거래대금, 시가총액, 주식수, 상장·상장폐지, 기업행사 |
+| [재무](Fundamentals/) | [한국](Fundamentals/Korea/), [미국](Fundamentals/US/), [일본](Fundamentals/Japan/) | 재무상태표, 손익계산서, 현금흐름표, 공시일·정정, PIT 가용성 |
+| [시장지수](Market_Indices/) | [한국](Market_Indices/Korea/), [미국](Market_Indices/US/), [일본](Market_Indices/Japan/) | 지수 수준, 수익률, 구성종목, 산출 방법 |
+| [환율](Exchange_Rates/) | KRW, USD, JPY 등 주요 통화 | 과거 환율, 통화쌍, 관측일 |
+| [금리](Interest_Rates/) | 국내외 금리 | 기준금리, 국채 수익률, 수익률곡선 |
+| [채권](Bonds/) | 국채 및 회사채 | 가격, 수익률, 쿠폰, 만기, 기본정보 |
+| [ETF](ETFs/) | 국내외 ETF | OHLCV, 순자산가치(NAV), 분배금, 기본정보 |
 
-Each category documents relevant data providers, historical coverage, collection methods, validation findings, and limitations as evidence becomes available. Offline-tested local workflows include [KIS domestic equity backfill and daily update](Equities/Korea/KIS/), [OpenDART receipt history](Fundamentals/Korea/OpenDART/), and [Naver historical and daily-screen collectors](Equities/Korea/Naver_Finance/). For reproducing datasets without publishing raw observations, see [Data quality and point-in-time guidelines](DATA_QUALITY.md).
+검증 근거가 확보되는 대로 제공처, 과거 커버리지, 수집 방식, 검증 결과 및 한계를 기록합니다. 오프라인 검증한 로컬 워크플로는 [KIS 국내 주식 과거 적재 및 일별 갱신](Equities/Korea/KIS/), [OpenDART 접수 이력](Fundamentals/Korea/OpenDART/), [네이버 과거 및 일별 스크리닝](Equities/Korea/Naver_Finance/)이 있습니다. 원천 데이터 미공개 재현 방식은 [데이터 품질 및 PIT 지침](DATA_QUALITY.md)을 참고하세요.
 
-**Status:** Under development. The table describes the intended scope, not confirmed availability or completed live validation. The KIS price collector, OpenDART receipt-metadata collector and Naver collectors are designed for local use; live Naver collection requires applicable permission and verification, and no raw datasets are published.
+**상태:** 개발 중. 표는 목표 범위이며 실제 데이터 가용성과 라이브 검증 완료를 의미하지 않습니다. KIS 가격, OpenDART 접수 메타데이터 및 네이버 수집기는 로컬용입니다. 네이버 실제 수집은 적절한 권한과 검증을 필요로 하며 원천 데이터는 공개하지 않습니다.
 
-[Back to Vermouth Quant Lab](../README.md)
+[메인으로 돌아가기](../README.md)

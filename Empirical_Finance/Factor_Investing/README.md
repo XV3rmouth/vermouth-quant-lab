@@ -1,25 +1,13 @@
-# Factor Investing
+**한국어** | [English](README.en.md)
 
-Empirical research on equity factors and their implications for investment decisions.
+# 팩터 투자
 
-## [Small-Cap Effect in the Korean Equity Market](Small_Cap_Effect/)
+주식 팩터 및 투자 의사결정에 대한 실증 연구입니다.
 
-**Description**
+## [한국 주식시장의 소형주 효과](Small_Cap_Effect/)
+기업 규모가 작을수록 이후 수익률이 높아지는지, 강건성 검증 및 특성 통제 후에도 관계가 유지되는지 조사합니다. 초기 소형주 효과는 연구자가 보고했으나 수치 결과 및 KIS 기반 재검증은 대기 중입니다. 기준 분석 코드를 제공합니다.
 
-Examines whether smaller firms earn higher subsequent returns in the Korean equity market and whether the relationship survives robustness checks and characteristic controls.
+## [순유동자산가치(NCAV)](NCAV/)
+시점별 가용 재무제표와 과거 종목 적격성을 사용해 시가총액 대비 순유동자산 가치 팩터를 검증합니다. 과거 신호 계산 코드를 제공하며 실증 재검증과 검증된 전략 성과는 대기 중입니다.
 
-**Conclusion**
-
-The author reported an initial small-cap effect in Korea. Numerical results and KIS-based revalidation remain pending; baseline code is available.
-
-## [Net Current Asset Value (NCAV)](NCAV/)
-
-**Description**
-
-Tests a valuation factor based on net current assets relative to market capitalization, using point-in-time filings and historical eligibility.
-
-**Conclusion**
-
-Historical signal calculation code is available; empirical revalidation and verified strategy results remain pending.
-
-[Back to Empirical Finance](../README.md)
+[실증 금융으로 돌아가기](../README.md)

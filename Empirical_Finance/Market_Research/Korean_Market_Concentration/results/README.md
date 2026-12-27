@@ -1,10 +1,12 @@
-# Selected Aggregate Results
+**한국어** | [English](README.en.md)
 
-These small summary tables are transcribed from the original integrated research report. They are not raw market data or newly generated results.
+# 주요 집계 결과
 
-- [Concentration](concentration.csv)
-- [Index counterfactuals](index_counterfactuals.csv)
-- [Group comovement](group_comovement.csv)
-- [Sequential forecasts](sequential_forecasts.csv)
+기존 통합 연구 보고서에서 옮긴 요약 표이며 원천 시장 데이터나 새로 산출한 결과가 아닙니다.
 
-See [Research Report](../RESEARCH_REPORT.md) for definitions and limitations.
+- [집중도](concentration.csv)
+- [가상 지수](index_counterfactuals.csv)
+- [기업집단 동조화](group_comovement.csv)
+- [순차적 예측](sequential_forecasts.csv)
+
+정의와 한계는 [연구 보고서](../RESEARCH_REPORT.md)를 참고하세요.

@@ -1,49 +1,35 @@
-# South Korea — Market Indices
+**한국어** | [English](README.en.md)
 
-## Index Coverage
+# 한국 — 시장지수
 
-| Index | Index Provider | Base Date | Base Value | Launch Date | Earliest Available Data | Weighting Method |
+## 지수 범위
+| 지수 | 제공처 | 기준일 | 기준값 | 발표 시작일 | 최초 가용 데이터 | 가중 방식 |
 |---|---|---|---:|---|---|---|
-| KOSPI | Korea Exchange (KRX) | 1980-01-04 | 100 | 1983-01-04 | Not yet verified | Market-capitalization weighted |
-| KOSDAQ | Korea Exchange (KRX) | 1996-07-01 | 1,000 | January 1997 | Not yet verified | Market-capitalization weighted |
-| KRX 300 | Korea Exchange (KRX) | 2010-01-04 | 1,000 | 2018-02-05 | Not yet verified | Pending methodology verification |
+| KOSPI | 한국거래소(KRX) | 1980-01-04 | 100 | 1983-01-04 | 미검증 | 시가총액 가중 |
+| KOSDAQ | 한국거래소(KRX) | 1996-07-01 | 1,000 | 1997-01 | 미검증 | 시가총액 가중 |
+| KRX 300 | 한국거래소(KRX) | 2010-01-04 | 1,000 | 2018-02-05 | 미검증 | 방법론 검증 대기 |
 
-KOSPI represents the main equity market, while KOSDAQ represents the KOSDAQ market. KRX 300 is a cross-market benchmark covering selected securities from both markets.
+KOSPI는 유가증권시장, KOSDAQ은 코스닥시장, KRX 300은 양 시장의 선별 종목을 포괄하는 벤치마크입니다. KOSDAQ 기준값은 원래 100이었으나 2004-01-26에 1,000으로 변경되었고 과거 수준도 조정됐습니다. 시장 개장일과 지수 공표일은 구분합니다. 기준일과 최초 다운로드 가능일은 같지 않을 수 있으며 발표 이전 소급값을 당시 공표 관측으로 취급하면 안 됩니다.
 
-The KOSDAQ base value was originally 100 and was rescaled to 1,000 on January 26, 2004. Historical levels were adjusted accordingly. The KOSDAQ market opening date is distinct from the index publication date.
-
-Base dates are not necessarily the earliest downloadable observations. Pre-launch historical values must not be treated as contemporaneously published index observations.
-
-## Data Sources
-
-| Source | Coverage / fields | Verification status |
+## 원천
+| 원천 | 범위 및 필드 | 검증 상태 |
 |---|---|---|
-| [KRX Data Marketplace](https://data.krx.co.kr/contents/MDC/STAT/standard/MDCSTAT001.jsp) | Index OHLC, changes, trading volume, trading value and market capitalization are listed in the official interface. | Interface reviewed; historical coverage not yet tested. |
-| [KRX OPEN API](https://openapi.krx.co.kr/contents/OPP/INFO/service/OPPINFO004.cmd) | KRX, KOSPI and KOSDAQ index series daily data; catalog coverage starts 2010-01-04. | Published service coverage; individual index history and live access not tested. |
+| [KRX 정보데이터시스템](https://data.krx.co.kr/contents/MDC/STAT/standard/MDCSTAT001.jsp) | 지수 OHLC, 등락, 거래량, 거래대금, 시가총액 | 인터페이스 검토, 과거 커버리지 미테스트 |
+| [KRX OPEN API](https://openapi.krx.co.kr/contents/OPP/INFO/service/OPPINFO004.cmd) | KRX·KOSPI·KOSDAQ 지수 일별 계열, 카탈로그 2010-01-04부터 | 공개 서비스 범위, 개별 지수 이력 및 라이브 미테스트 |
 
-## External Datasets
+## 외부 데이터셋
+[FinanceData KRX Data Cache](https://github.com/FinanceData/fdr_krx_data_cache)는 KOSPI·KOSDAQ 후보이며 보고된 원천은 KRX입니다. 독립 검증하지 않았습니다. 실제 지수 파일, 최초 관측, 연속성, 출처와 라이선스 검토가 필요하며 검증된 외부 KRX 300 데이터셋은 확인되지 않았습니다. 제3자 데이터 미배포.
 
-Third-party historical index dataset candidates.
+## 검증
+과거 커버리지, 거래일 누락, 원천 간 일치, 가격지수·총수익지수 정의 미검증. 이 페이지에서 과거 시계열을 다운로드하거나 배포하지 않았습니다.
 
-| Dataset | Index | Reported Historical Coverage | Reported Sources |
-|---|---|---|---|
-| [FinanceData KRX Data Cache](https://github.com/FinanceData/fdr_krx_data_cache) | KOSPI, KOSDAQ (candidate coverage) | Not independently verified | KRX (reported) |
+## 참고
+- [KRX OPEN API 서비스 카탈로그](https://openapi.krx.co.kr/contents/OPP/INFO/service/OPPINFO004.cmd) — 카탈로그 시작일은 개별 지수 최초 관측 또는 웹 커버리지와 다를 수 있음.
+- [KRX KOSPI 시장](https://global.krx.co.kr/contents/GLB/02/0201/0201010100/GLB0201010100.jsp)
+- [KRX 연혁](https://global.krx.co.kr/contents/GLB/01/0107/0107010000/20170630_eng_brochure.pdf#page=15)
+- [KRX 투자자 교육 가이드](https://main.krxverse.co.kr/_contents/ACA/02/02010200/file/220104_beginner.pdf#page=68)
+- [KDI KOSPI 및 KOSDAQ 시장](https://eiec.kdi.re.kr/material/clickView.do?cidx=2029&click_yymm=201512)
+- 한국은행, *알기쉬운 경제지표해설*, 증권시장 통계 p. 181 — KOSDAQ 공표 및 기준값 변경 이력.
+- [KRX 300 발표 자료](https://www.krx.co.kr/contents/OPN/01/01040211/KRX300Future.pdf#page=1)
 
-The repository is listed as a candidate, not a validated dataset. Actual index files, earliest observations, continuity, provenance and licensing require review. No verified external KRX 300 dataset has been identified. No third-party data has been redistributed here.
-
-## Data Validation
-
-Historical coverage, missing trading sessions, cross-source agreement and price versus total-return definitions remain to be verified. No historical series has been downloaded or published for this page.
-
-## References
-
-- [KRX OPEN API — Service catalog](https://openapi.krx.co.kr/contents/OPP/INFO/service/OPPINFO004.cmd) — published daily index series coverage. The catalog start date is not necessarily the first observation for every index or the coverage of the separate KRX web interface.
-
-- [KRX — KOSPI Market](https://global.krx.co.kr/contents/GLB/02/0201/0201010100/GLB0201010100.jsp)
-- [KRX — Corporate brochure, historical timeline](https://global.krx.co.kr/contents/GLB/01/0107/0107010000/20170630_eng_brochure.pdf#page=15)
-- [KRX — Investor education guide](https://main.krxverse.co.kr/_contents/ACA/02/02010200/file/220104_beginner.pdf#page=68)
-- [KDI — KOSPI and KOSDAQ markets](https://eiec.kdi.re.kr/material/clickView.do?cidx=2029&click_yymm=201512)
-- Bank of Korea, *Guide to Economic Indicators* (알기쉬운 경제지표해설), securities market statistics, p. 181 — KOSDAQ publication and rebasing history.
-- [KRX — KRX 300 launch information](https://www.krx.co.kr/contents/OPN/01/01040211/KRX300Future.pdf#page=1)
-
-[Back to Market Indices](../README.md)
+[시장지수로 돌아가기](../README.md)

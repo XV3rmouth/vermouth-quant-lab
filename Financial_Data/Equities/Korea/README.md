@@ -1,36 +1,32 @@
-# South Korea — Equities
+**한국어** | [English](README.en.md)
 
-Research on Korean equity prices, historical security universes, trading activity, and corporate actions.
+# 한국 — 주식
 
-## Primary Data Sources
+한국 주가, 과거 종목군, 거래활동 및 기업행사 연구입니다.
 
+## 주요 데이터 원천
 ### [KRX](KRX/)
-
-Official exchange statistics for historical market prices, trading activity, market capitalization, shares outstanding and security universe reconstruction. Historical adjusted-price availability requires further review.
+과거 시장가격, 거래활동, 시가총액, 주식수, 종목군 재구성을 위한 거래소 공식 통계. 과거 수정주가 가용성 추가 검토 필요.
 
 ### [KIS](KIS/)
+지원 엔드포인트에서 원주가·수정주가 선택이 가능한 인증 기반 일봉 및 장중 주가 API. 로컬 SQLite [과거 적재 및 일별 갱신 구현](KIS/)은 오프라인 테스트를 실시했으며 라이브 검증은 대기 중입니다. 과거 종목군 구성에는 보완 상장·상장폐지 기록이 필요합니다.
 
-Authenticated brokerage API for daily and intraday equity prices, including original and adjusted price options on supported endpoints. The local SQLite [historical backfill and daily update implementation](KIS/) has offline tests; live validation is pending. Historical universe construction requires complementary listing and delisting records.
+### [네이버 금융](Naver_Finance/)
+과거 가격 차트와 상장 기업 분석. [과거 및 일별 스크리닝 수집기](Naver_Finance/)는 개별 종목 기간 조회와 제공처에 등재된 최신 시장 스냅샷을 제공하며 오프라인 테스트 및 원천·권한 제한을 명시합니다. 과거 시가총액은 제외합니다. 완전한 과거 시장 종목군은 확인되지 않았으며 라이브 접근 및 원천 간 거래 세션 커버리지 검증이 필요합니다.
 
-### [Naver Finance](Naver_Finance/)
+## 보완 원천
+[KIND](https://kind.krx.co.kr/)는 상장·상장폐지, 기업행사 공시 및 시장 공지를 제공합니다. 주가의 주요 원천보다는 보완 참고 자료입니다.
 
-Historical price charts and individual listed-company analysis. The [historical and daily-screen collectors](Naver_Finance/) provide a single-security range and latest provider-listed market snapshot, with offline tests and explicit source/authorization limitations. Historical market capitalization is excluded. Not established as a complete historical market universe; live access and cross-source session coverage require validation.
-
-## Supplementary Data Sources
-
-[KIND](https://kind.krx.co.kr/) provides listing and delisting information, corporate-action disclosures and market notices. It is a complementary reference rather than a primary equity price source.
-
-## Data Validation
-
-| Research issue | Required check |
+## 데이터 검증
+| 연구 쟁점 | 필요한 검증 |
 |---|---|
-| Survivorship bias | Reconstruct date-specific universes and reconcile delisted securities |
-| Price adjustments | Compare original and adjusted prices around corporate actions |
-| Trading sessions | Distinguish regular-session and after-hours prices, volume and turnover |
-| Historical coverage | Measure first and last valid observations, missing sessions and security-level gaps |
-| Corporate actions | Reconcile event dates and adjustment definitions with disclosures |
-| Data rights | Check access terms and redistribution permissions for each source |
+| 생존편향 | 날짜별 종목군 재구성 및 상장폐지 대사 |
+| 가격 수정 | 기업행사 전후 원주가·수정주가 비교 |
+| 거래 세션 | 정규장과 시간외 가격·거래량·거래대금 구분 |
+| 과거 커버리지 | 최초·최종 유효 관측, 누락 거래일, 종목별 공백 |
+| 기업행사 | 이벤트 일자 및 수정 정의를 공시와 대사 |
+| 데이터 권리 | 원천별 접근 조건 및 재배포 허락 |
 
-These notes summarize prior source research reviewed on December 15, 2026. They distinguish documented features from research experience and unresolved questions. No new live collection, complete coverage audit or independent cross-source validation was performed for this publication. No raw datasets are distributed here.
+2026년 12월 15일 검토한 기존 원천 연구 요약입니다. 문서화된 기능과 연구 경험, 미해결 질문을 구분합니다. 이번 공개에서 새로운 라이브 수집, 전체 커버리지 감사 또는 독립적인 원천 간 검증은 수행하지 않았습니다. 원천 데이터는 배포하지 않습니다.
 
-[Back to Equities](../README.md)
+[주식 목록으로 돌아가기](../README.md)

@@ -1,7 +1,7 @@
-# Japan — Fundamentals
+**한국어** | [English](README.en.md)
 
-This page is reserved for research on fundamentals data in Japan.
+# 일본 — 재무
 
-Data sources, coverage, collection methods, validation results, and limitations will be documented after review.
+일본 재무 데이터 연구를 위한 페이지입니다. 원천, 커버리지, 수집 방법, 검증 결과 및 한계는 검토 후 문서화합니다.
 
-[Back to Fundamentals](../README.md)
+[재무 목록으로 돌아가기](../README.md)

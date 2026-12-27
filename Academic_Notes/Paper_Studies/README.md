@@ -1,7 +1,9 @@
-# Paper Studies
+**한국어** | [English](README.en.md)
 
-Educational algorithm notes and independent demonstrations. These are separated from empirical financial paper replications.
+# 논문 학습
 
-- [Proximal Policy Optimization](PPO/) — objective clipping and probability ratios, based on Schulman et al. (2017).
+교육용 알고리즘 노트와 독립 실습입니다. 실증 금융 논문 재현과 구분합니다.
 
-[Back to Academic Notes](../README.md)
+- [Proximal Policy Optimization](PPO/) — Schulman 외 (2017)의 목적함수 클리핑 및 확률비.
+
+[학습 자료로 돌아가기](../README.md)

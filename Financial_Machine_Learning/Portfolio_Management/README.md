@@ -1,15 +1,10 @@
-# Portfolio Management
+**한국어** | [English](README.en.md)
 
-Machine learning-based portfolio allocation, investment decisions and risk management.
+# 포트폴리오 관리
 
-## [Reward Weights in Reinforcement Learning for Portfolio Allocation](Reward_Weights_in_DRL/)
+머신러닝 기반 포트폴리오 배분, 투자 의사결정 및 위험관리.
 
-**Description**
+## [강화학습 포트폴리오 배분의 보상 가중치](Reward_Weights_in_DRL/)
+PPO 보상함수의 하방위험 가중치 변화에 따라 학습된 포트폴리오, 실현 하방위험 및 투자 성과가 어떻게 변하는지 조사합니다. 실증 실험은 진행했으며 최종 해석 및 수정 통계 검증은 대기 중입니다.
 
-Examines how varying the weight on downside risk in a PPO reward function changes learned portfolio allocations, realized downside risk and investment performance.
-
-**Conclusion**
-
-Empirical experiments have been conducted; the final interpretation and revised statistical validation are pending.
-
-[Back to Financial Machine Learning](../README.md)
+[금융 머신러닝으로 돌아가기](../README.md)

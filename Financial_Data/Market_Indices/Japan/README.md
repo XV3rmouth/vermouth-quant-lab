@@ -1,20 +1,12 @@
-# Japan — Market Indices
+**한국어** | [English](README.en.md)
 
-## Index Coverage
+# 일본 — 시장지수
 
-| Index | Index Provider | Base Date | Base Value | Launch Date | Earliest Available Data | Weighting Method |
+| 지수 | 제공처 | 기준일 | 기준값 | 발표 시작일 | 최초 가용 데이터 | 가중 방식 |
 |---|---|---|---|---|---|---|
-| Nikkei 225 | Pending | Pending | Pending | Pending | Pending | Pending |
-| TOPIX | Pending | Pending | Pending | Pending | Pending | Pending |
+| Nikkei 225 | 대기 | 대기 | 대기 | 대기 | 대기 | 대기 |
+| TOPIX | 대기 | 대기 | 대기 | 대기 | 대기 | 대기 |
 
-Dates, index definitions, and providers will be verified against official index documentation. Historical data availability will be assessed separately by data source.
+공식 지수 문서로 일자, 정의 및 제공처를 검증하고 원천별 과거 데이터 가용성을 별도 평가할 예정입니다. 원천 검토 대기 중이며 검증 결과는 공개되지 않았습니다.
 
-## Data Sources
-
-Pending source review.
-
-## Data Validation
-
-No validation results have been published yet.
-
-[Back to Market Indices](../README.md)
+[시장지수로 돌아가기](../README.md)
