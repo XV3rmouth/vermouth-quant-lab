@@ -6,7 +6,7 @@
     http-equiv="Content-Security-Policy"
     content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'none'"
   />
-  <title>Trading Simulator • Market replay</title>
+  <title>Dune • Market replay</title>
   <link rel="stylesheet" href="style.css" />
   <body>
     <header>
@@ -16,12 +16,13 @@
             fill="#60dfc1"
             d="M0 23 14 1h5L5 23zm10 0L21 6l11 17h-6l-5-8-5 8z"
           /></svg
-        >TRADING SIMULATOR</strong
+        >DUNE</strong
       >
       <button id="start">New session</button
       ><button id="sessions">Sessions</button><button id="review">Review</button
+      ><button id="explore">Chart Explorer</button
       ><span class="grow"></span><button id="dataset">Import</button
-      ><input hidden type="file" id="file" accept=".json" /><button
+      ><input hidden type="file" id="file" accept=".dune,.json" /><button
         id="options"
       >
         Settings
@@ -37,7 +38,7 @@
       <button id="reset">Reset</button><button id="sync">Sync</button
       ><button id="studies">Indicators</button><button id="focus">Expand</button
       ><button id="capture">Capture</button> <span class="grow"></span
-      ><input type="date" id="jump" /><b id="today"></b
+      ><input type="number" id="bars" title="Candles shown" min="8" max="1500" step="1" /><input type="date" id="jump" /><b id="today"></b
       ><span id="playback"
         ><button id="play">▶︎</button
         ><select id="speed">
@@ -50,11 +51,11 @@
     </div>
     <main>
       <section id="welcome">
-        <small>TRADING SIMULATOR　 /　 OFFLINE　 /　 PUBLIC PREVIEW</small>
+        <small>PROJECT DUNE　 /　 OFFLINE　 /　 0.2.0-rc.7</small>
         <h1>Market replay</h1>
         <p>Explore historical charts and practice trading at your own pace.</p>
         <button class="primary" id="choose">Import dataset</button>
-        <span> &nbsp; .json</span>
+        <span> &nbsp; .dune</span>
         <p id="status">Market data stays on this device.</p>
       </section>
       <aside hidden id="tools">
@@ -79,6 +80,10 @@
     </main>
     <footer hidden id="bottom">
       <button id="fold">▾</button><span id="summary" class="grow"></span
+      ><span id="replay" hidden
+        ><button id="prevTrade">◀ Trade</button><b id="tradeInfo"></b
+        ><button id="nextTrade">Trade ▶</button
+        ><button id="exitReplay" class="primary">Back to session</button></span
       ><button id="orders">Orders</button
       ><button id="buy" class="primary">Buy</button
       ><button id="sell">Sell</button><button id="end">End session</button>

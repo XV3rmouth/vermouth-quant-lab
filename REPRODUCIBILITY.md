@@ -11,7 +11,7 @@ The repository contains completed research summaries, ongoing studies, selected 
 - The OHLCV feature code does not establish profitability or a validated model. The NCAV signals and mean–variance calculations are not portfolio recommendations.
 - Collaborative research source code, original coursework, private strategy configurations and raw market data are not included. A public repository is not by itself a grant of a software license; consult applicable third-party notices and the author before reuse requiring permission.
 
-## Offline validation of this integration
+## Historical offline integration validation
 
 The integration was tested in Python 3.12 with the installed NumPy, pandas and SciPy packages and Node.js 24. Individual projects document dependencies and commands.
 
@@ -27,6 +27,10 @@ The integration was tested in Python 3.12 with the installed NumPy, pandas and S
 All 77 Python tests passed. JavaScript syntax checks and the replay-engine script also passed. The browser regression did not run because the local Chromium executable was unavailable; the browser test is provided for independent execution. No fresh dependency installation was performed; installed versions were used. The legacy live SQL workflow, browser-based application acceptance, financial-provider access, true market data, GPU training, Windows/desktop scheduling, real accounts, order submission and other SQL database engines remain outside this validation scope.
 
 Run tests from each project's documented working directory; the research folders intentionally have independent module namespaces.
+
+## Trading Simulator 0.2.0-rc.11 (2026-12-27)
+
+The application update retains the internal Project Dune name and storage format. The public source and Windows ZIP contain no market prices, credentials or account data. The optional user-triggered yfinance builder and company/ticker confirmation were tested against actual provider responses for six KR/US/JP instruments; replay validation passed 129 shared steps and a separate three-instrument 60-step check. The public source was rechecked against these local snapshots without new requests. 28 Python tests passed (one optional browser test skipped), all 15 JavaScript regression suites and 13 independent indicator comparisons passed, and the portable ZIP checksum and member integrity passed. Windows GUI, launcher and browser acceptance are pending. Provider data access and reuse remain subject to applicable terms. These checks are application verification, not empirical price validation or investment performance evidence. See [verification](Applications/Trading_Simulator/VERIFICATION.md).
 
 ## Review scope
 
