@@ -6,9 +6,9 @@ Research on Korean equity prices, historical security universes, trading activit
 
 ## Primary Data Sources
 
-### [KRX](KRX/README.en.md)
+### [Financial Services Commission (FSC)](FSC/README.en.md)
 
-Official exchange statistics for historical market prices, trading activity, market capitalization, listed shares and security universe reconstruction. [Official FSC API daily-screen and historical collectors](KRX/README.en.md) implement collection of reported unadjusted prices, activity, capitalization and listed shares from 2020 onward, with offline tests. Adjusted prices are unavailable, publication is next business day, and live response and delisting-coverage validation are pending. No KRX web scraping is used.
+Official Public Data Portal daily-screen and historical collectors for reported unadjusted prices, trading activity, capitalization and listed shares from 2020 onward, with offline tests. Adjusted prices are unavailable, publication is next business day, and live response and delisting coverage remain unverified. The underlying source is KRX, but the access route is FSC rather than direct KRX collection.
 
 ### [KIS](KIS/README.en.md)
 
@@ -18,7 +18,9 @@ Authenticated brokerage API for daily and intraday equity prices, including orig
 
 Historical price charts and individual listed-company analysis. The [historical and daily-screen collectors](Naver_Finance/README.en.md) provide a single-security range and latest provider-listed market snapshot, with offline tests and explicit source/authorization limitations. Historical market capitalization is excluded. Not established as a complete historical market universe; live access and cross-source session coverage require validation.
 
-## Supplementary Data Sources
+## Supplementary Sources and Manual Downloads
+
+[KRX](KRX/README.en.md) is excluded from direct automated collection as of December 27, 2026. Its website prohibits automated collection and the legacy Open API is scheduled to close; free direct access is documented as manual viewing and official file downloads.
 
 [KIND](https://kind.krx.co.kr/) provides listing and delisting information, corporate-action disclosures and market notices. It is a complementary reference rather than a primary equity price source.
 
