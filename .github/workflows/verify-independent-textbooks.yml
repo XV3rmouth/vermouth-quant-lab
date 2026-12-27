@@ -1,0 +1,63 @@
+name: One-off independent textbook exercise validation
+on:
+  push:
+    branches:
+      - verify/independent-financial-ml-textbooks-20261227
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    defaults:
+      run:
+        working-directory: Academic_Implementations/Textbook_Studies
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Install and verify dependencies
+        run: |
+          python --version
+          python -m pip install -r requirements.txt nbformat==5.11.1 nbclient==0.11.0 ipykernel==7.4.0
+          python -m pip check
+      - name: Compile and verify cleared outputs
+        run: python verify_notebooks.py --syntax-only
+      - name: Existing numerical core checks
+        run: python verify_numerical_core.py
+      - name: Full independent process execution
+        run: python verify_notebooks.py
+      - name: Numerical methods script and unit tests
+        run: |
+          cd Numerical_Methods_and_Optimization_in_Finance
+          python finite_difference.py
+          python -m unittest -v test_finite_difference
+      - name: Independent Jupyter kernels and schema validation
+        run: |
+          python - <<'PY'
+          import nbformat
+          from nbclient import NotebookClient
+          from pathlib import Path
+          from verify_notebooks import BOOKS
+          paths = [p for book in BOOKS for p in sorted(Path(book).glob("Chapter_*/*.ipynb"))]
+          assert len(paths) == 24, len(paths)
+          cells = 0
+          for i, path in enumerate(paths, 1):
+              nb = nbformat.read(path, as_version=4)
+              nbformat.validate(nb)
+              assert not any(cell.get("attachments") for cell in nb.cells)
+              NotebookClient(nb, timeout=300, kernel_name="python3", resources={"metadata":{"path":str(path.parent.resolve())}}).execute()
+              code = [cell for cell in nb.cells if cell.cell_type == "code"]
+              assert all(cell.execution_count is not None for cell in code)
+              assert not any(output.output_type == "error" for cell in code for output in cell.outputs)
+              cells += len(code)
+              print(f"[{i}/24] {path}: {len(code)} code cells; PASS", flush=True)
+          assert cells == 74, cells
+          print(f"JUPYTER_NOTEBOOKS={len(paths)} CODE_CELLS={cells}", flush=True)
+          PY
