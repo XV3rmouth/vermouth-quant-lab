@@ -8,7 +8,7 @@ Empirical research on equity factors and their implications for investment decis
 
 **Description**
 
-Examines the size–return relation in Korean equities, its robustness and economic value after costs. The [v3.1 research design](Small_Cap_Effect/METHODOLOGY.en.md) specifies eight experiments.
+Examines the size–return relation in Korean equities, its robustness and economic value after costs. The [research design](Small_Cap_Effect/METHODOLOGY.en.md) specifies eight experiments.
 
 **Conclusion**
 
