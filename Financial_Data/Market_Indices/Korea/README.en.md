@@ -18,10 +18,12 @@ Base dates are not necessarily the earliest downloadable observations. Pre-launc
 
 ## Data Sources
 
+The [direct KRX automated-collection exclusion](../../Equities/Korea/KRX/README.en.md) applies here. The web statistics and legacy Open API below are research references; the long-term free direct route is manual viewing and official file downloads.
+
 | Source | Coverage / fields | Verification status |
 |---|---|---|
-| [KRX Data Marketplace](https://data.krx.co.kr/contents/MDC/STAT/standard/MDCSTAT001.jsp) | Index OHLC, changes, trading volume, trading value and market capitalization are listed in the official interface. | Interface reviewed; historical coverage not yet tested. |
-| [KRX OPEN API](https://openapi.krx.co.kr/contents/OPP/INFO/service/OPPINFO004.cmd) | KRX, KOSPI and KOSDAQ index series daily data; catalog coverage starts 2010-01-04. | Published service coverage; individual index history and live access not tested. |
+| [KRX Data Marketplace](https://data.krx.co.kr/contents/MDC/STAT/standard/MDCSTAT001.jsp) | Index OHLC, changes, trading volume, trading value and market capitalization are listed in the official interface. | Manual download reference; historical coverage not yet tested. |
+| [KRX OPEN API](https://openapi.krx.co.kr/contents/OPP/INFO/service/OPPINFO004.cmd) | KRX, KOSPI and KOSDAQ index series daily data; catalog coverage starts 2010-01-04. | Scheduled to close (Q1 2027); individual index history and live access not tested. |
 
 ## External Datasets
 
