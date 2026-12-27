@@ -1,9 +1,8 @@
 """User-triggered provider search and exact ticker identity preview."""
 from collections.abc import Mapping
 
-from yahoo_builder import parse_tickers, confirmed_identity
+from yahoo_builder import parse_tickers, confirmed_identity, market_key
 
-US_EXCHANGES = frozenset(("NMS", "NGM", "NCM", "NYQ", "ASE", "PCX", "BATS", "BTS", "PNK", "OQB", "OQX", "OTC"))
 SEARCH_LIMIT = 20
 
 
@@ -44,17 +43,18 @@ def search_tickers(query, *, authorized=False, fetch=provider_search):
             continue
         if len(parsed) != 1 or parsed[0][0] != raw.upper():
             continue
-        ticker, market = parsed[0]
+        ticker, _ = parsed[0]
         exchange = str(q.get("exchange") or "").strip().upper()
         name = str(q.get("longname") or q.get("shortname") or "").strip()
         short = str(q.get("shortname") or "").strip()
         if not name or ticker in seen:
             continue
-        if market == "US" and exchange not in US_EXCHANGES:
+        try:
+            market = market_key(exchange)
+        except ValueError:
             continue
-        if market == "KR" and exchange != ("KSC" if ticker.endswith(".KS") else "KOE"):
-            continue
-        if market == "JP" and exchange != "JPX":
+        expected = "KSC" if ticker.endswith(".KS") else "KOE" if ticker.endswith(".KQ") else "JPX" if ticker.endswith(".T") else None
+        if expected and exchange != expected:
             continue
         seen.add(ticker)
         result.append({"ticker": ticker, "market": market, "name": name, "short_name": short,
@@ -73,7 +73,7 @@ def preview_tickers(text, *, authorized=False, fetch=provider_metadata, progress
     for i, (ticker, market) in enumerate(tickers, 1):
         progress(f"Confirming [{i}/{len(tickers)}] {ticker}")
         try:
-            identities[ticker] = confirmed_identity(fetch(ticker), ticker, market)
+            identities[ticker] = confirmed_identity(fetch(ticker), ticker)
         except Exception as exc:
             # Do not expose request URLs, cookies, or provider exception contents.
             raise ValueError(f"Could not confirm {ticker} ({type(exc).__name__}). Check ticker and connection.") from None

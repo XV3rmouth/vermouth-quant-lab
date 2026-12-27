@@ -8,6 +8,7 @@ import os
 import re
 from pathlib import Path
 from collections.abc import Mapping
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from export import write_snapshot
 
@@ -17,6 +18,23 @@ MARKETS = {
     "US": ("USD", "America/New_York", "XNYS"),
     "JP": ("JPY", "Asia/Tokyo", "XTKS"),
 }
+# Yahoo exchange identifiers -> reference exchange calendars. Unmapped exchanges
+# use provider-observed dates, explicitly marked as not calendar-verified.
+US_EXCHANGES = frozenset(("NMS", "NGM", "NCM", "NYQ", "ASE", "PCX", "BATS", "BTS", "PNK", "OQB", "OQX", "OTC"))
+EXCHANGE_CALENDARS = {
+    "LSE": "XLON", "PAR": "XPAR", "AMS": "XAMS", "BRU": "XBRU",
+    "GER": "XETR", "FRA": "XFRA", "MIL": "XMIL", "MCE": "XMAD",
+    "EBS": "XSWX", "VIE": "XWBO", "STO": "XSTO", "CPH": "XCSE",
+    "HEL": "XHEL", "OSL": "XOSL", "HKG": "XHKG", "SHH": "XSHG",
+    "ASX": "XASX", "NZE": "XNZE", "TOR": "XTSE", "VAN": "XTSX",
+    "SAO": "BVMF", "MEX": "XMEX", "JNB": "XJSE", "SES": "XSES",
+    "TAI": "XTAI", "BKK": "XBKK", "JKT": "XIDX", "KLS": "XKLS",
+    "IST": "XIST", "TLV": "XTAE", "SAU": "XSAU", "WSE": "XWAR",
+    "BSE": "XBOM",
+}
+CURRENCY_RE = re.compile(r"[A-Za-z]{3}")
+TICKER_RE = re.compile(r"[A-Z0-9]+(?:[.-][A-Z0-9]+)*")
+EXCHANGE_RE = re.compile(r"[A-Z0-9]{1,12}")
 MAX_TICKERS = 50
 MIN_BARS = 62
 REQUIRED = ("Open", "High", "Low", "Close", "Adj Close", "Volume", "Dividends", "Stock Splits")
@@ -32,14 +50,12 @@ def parse_tickers(text):
     result = []
     for token in tokens:
         ticker = token.upper()
-        if re.fullmatch(r"[0-9]{6}\.(KS|KQ)", ticker):
-            market = "KR"
-        elif re.fullmatch(r"[0-9A-Z]{4}\.T", ticker):
-            market = "JP"
-        elif re.fullmatch(r"[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)?", ticker) and len(ticker) <= 20:
-            market = "US"
-        else:
-            raise ValueError(f"Unsupported ticker {ticker!r}. Use KR .KS/.KQ, JP .T or US symbols.")
+        if len(ticker) > 48 or not TICKER_RE.fullmatch(ticker):
+            raise ValueError(f"Invalid ticker {ticker!r}. Enter an exact Yahoo stock or ETF symbol.")
+        # The hint is only for pre-fetch checks; the provider identity decides the market.
+        market = ("KR" if ticker.endswith((".KS", ".KQ")) else
+                  "JP" if ticker.endswith(".T") else
+                  "US" if "." not in ticker and ticker[0].isalpha() else None)
         if any(t == ticker for t, _ in result):
             raise ValueError(f"Duplicate ticker: {ticker}")
         result.append((ticker, market))
@@ -69,9 +85,30 @@ def selection_request(text, start, end, today=None):
     return ", ".join(t for t, _ in tickers), first.isoformat(), last.isoformat()
 
 
+def market_key(exchange):
+    if not isinstance(exchange, str) or not EXCHANGE_RE.fullmatch(exchange):
+        raise ValueError("Invalid or missing Yahoo exchange identifier.")
+    if exchange in ("KSC", "KOE"):
+        return "KR"
+    if exchange == "JPX":
+        return "JP"
+    if exchange in US_EXCHANGES:
+        return "US"
+    return "X-" + exchange
+
+
+def calendar_name(market):
+    if market in MARKETS:
+        return MARKETS[market][2]
+    return EXCHANGE_CALENDARS.get(market.removeprefix("X-"))
+
+
 def expected_days(market, first, last):
+    name = calendar_name(market)
+    if name is None:
+        return None
     import exchange_calendars as xc
-    cal = xc.get_calendar(MARKETS[market][2], start=first.isoformat(), end=last.isoformat())
+    cal = xc.get_calendar(name, start=first.isoformat(), end=last.isoformat())
     return [stamp.date().isoformat() for stamp in cal.sessions
             if first <= stamp.date() <= last]
 
@@ -88,28 +125,40 @@ def fetch_history(ticker, first, last):
     return frame, obj.get_history_metadata()
 
 
-def verify_identity(meta, ticker, market):
-    currency, zone, _ = MARKETS[market]
+def verify_identity(meta, ticker, market=None):
     if not isinstance(meta, Mapping) or (
-        meta.get("currency") != currency
-        or meta.get("exchangeTimezoneName") != zone
-        or meta.get("instrumentType") not in ("EQUITY", "ETF")
+        meta.get("instrumentType") not in ("EQUITY", "ETF")
         or str(meta.get("symbol", "")).upper() != ticker
     ):
-        raise ValueError("Ticker identity, instrument type, currency or exchange timezone not verified.")
+        raise ValueError("Ticker identity or stock/ETF instrument type not verified.")
+    exchange = str(meta.get("exchangeName") or "").strip().upper()
+    resolved = market_key(exchange)
+    currency = meta.get("currency")
+    zone = meta.get("exchangeTimezoneName")
+    if not isinstance(currency, str) or not CURRENCY_RE.fullmatch(currency):
+        raise ValueError("Missing or invalid trading currency.")
+    try:
+        ZoneInfo(zone)
+    except (TypeError, ValueError, ZoneInfoNotFoundError):
+        raise ValueError("Missing or invalid exchange timezone.") from None
+    if market is not None and resolved != market:
+        raise ValueError("Exchange identity mismatch.")
+    if resolved in MARKETS and (currency, zone) != MARKETS[resolved][:2]:
+        raise ValueError("Trading currency or exchange timezone mismatch.")
+    expected = "KSC" if ticker.endswith(".KS") else "KOE" if ticker.endswith(".KQ") else "JPX" if ticker.endswith(".T") else None
+    if expected and exchange != expected:
+        raise ValueError(f"Exchange mismatch for {ticker}: {exchange}.")
+    return resolved
 
 
-def confirmed_identity(meta, ticker, market):
-    verify_identity(meta, ticker, market)
+def confirmed_identity(meta, ticker, market=None):
+    market = verify_identity(meta, ticker, market)
     name = str(meta.get("longName") or meta.get("shortName") or "").strip()
     short = str(meta.get("shortName") or "").strip()
     exchange = str(meta.get("exchangeName") or "").strip().upper()
     label = str(meta.get("fullExchangeName") or exchange).strip()
-    if not name or not exchange or not label:
+    if not name or not label:
         raise ValueError(f"Company name or exchange could not be confirmed for {ticker}.")
-    expected = "KSC" if ticker.endswith(".KS") else "KOE" if ticker.endswith(".KQ") else "JPX" if ticker.endswith(".T") else None
-    if expected and exchange != expected:
-        raise ValueError(f"Exchange mismatch for {ticker}: {exchange}.")
     return {"ticker": ticker, "market": market, "name": name, "short_name": short,
             "exchange": exchange, "exchange_name": label,
             "currency": meta["currency"], "timezone": meta["exchangeTimezoneName"],
@@ -117,8 +166,8 @@ def confirmed_identity(meta, ticker, market):
 
 
 def normalize(frame, meta, ticker, market, first, last, days):
-    currency, zone, _ = MARKETS[market]
     verify_identity(meta, ticker, market)
+    currency, zone = meta["currency"], meta["exchangeTimezoneName"]
     if frame.empty:
         raise ValueError("No daily history returned.")
     if not frame.columns.is_unique or any(c not in frame.columns for c in REQUIRED):
@@ -131,6 +180,11 @@ def normalize(frame, meta, ticker, market, first, last, days):
     labels = [stamp.date().isoformat() for stamp in index]
     if len(set(labels)) != len(labels) or labels != sorted(labels):
         raise ValueError("Duplicate or non-monotone trading dates.")
+    reference_calendar = days is not None
+    if not reference_calendar:
+        # Without an independent calendar, absent rows cannot be classified as holidays.
+        # Keep only observed rows, split invalid rows and extended gaps, and record the limitation.
+        days = labels
     if not days or days != sorted(set(days)):
         raise ValueError("Invalid or empty reference calendar.")
     day_set = set(days)
@@ -194,7 +248,14 @@ def normalize(frame, meta, ticker, market, first, last, days):
 
     calendar_missing = [d for d in days if labels[0] <= d <= labels[-1] and d not in rows]
     runs, current = [], []
+    unverified_long_gaps = []
     for d in days:
+        if not reference_calendar and current and (
+            dt.date.fromisoformat(d) - dt.date.fromisoformat(current[-1]["d"])
+        ).days > 7:
+            unverified_long_gaps.append(d)
+            runs.append(current)
+            current = []
         if d not in rows or d in flags:
             if current:
                 runs.append(current)
@@ -217,7 +278,10 @@ def normalize(frame, meta, ticker, market, first, last, days):
         "ignored_zero_volume_non_sessions": ignored_non_sessions,
         "missing_or_invalid_internal_sessions": calendar_missing,
         "flagged_boundaries": flags, "reported_actions": action_days,
-        "reference_calendar": MARKETS[market][2], "usable_runs": len(runs),
+        "reference_calendar": calendar_name(market) if reference_calendar else None,
+        "calendar_quality": "reference" if reference_calendar else "provider-observed",
+        "unverified_long_gap_boundaries": unverified_long_gaps,
+        "usable_runs": len(runs),
         "run_ranges": [{"first": r[0]["d"], "last": r[-1]["d"], "rows": len(r)} for r in runs],
         "selected_rows": len(bars), "selected_first": bars[0]["d"] if bars else None,
         "selected_last": bars[-1]["d"] if bars else None,
@@ -232,6 +296,8 @@ def normalize(frame, meta, ticker, market, first, last, days):
     return {
         "market": market, "code": ticker, "name": ticker,
         "price_model": PRICE_MODEL, "currency": currency, "bars": bars,
+        "exchange": str(meta["exchangeName"]).strip().upper(), "timezone": zone,
+        "calendar_quality": quality["calendar_quality"],
     }, quality
 
 
@@ -251,7 +317,7 @@ def build_dataset(text, start, end, root, *, authorized=False,
             raise ValueError("The confirmed ticker list changed. Confirm the selection again.")
         for t, market in tickers:
             c = confirmed[t]
-            if not isinstance(c, Mapping) or c.get("ticker") != t or c.get("market") != market:
+            if not isinstance(c, Mapping) or c.get("ticker") != t or not c.get("market"):
                 raise ValueError("The confirmed ticker list is invalid. Confirm the selection again.")
     root = Path(root)
     run = root / dt.datetime.now(dt.UTC).strftime("%Y%m%d-%H%M%S-%f")
@@ -259,7 +325,7 @@ def build_dataset(text, start, end, root, *, authorized=False,
     report_path = run / "coverage.report.json"
     report = {"origin": "Yahoo Finance via yfinance", "status": "INCOMPLETE",
               "price_model": PRICE_MODEL, "requested": [t for t, _ in tickers],
-              "calendar": "reference only", "assets": {},
+              "calendar": "reference where available; otherwise provider-observed (missing sessions unverified)", "assets": {},
               "limitations": "Adjusted OHLC; provider volume; no separate cash dividends/splits, FX, exchange restrictions or executed-price claims."}
 
     def save_report():
@@ -267,20 +333,26 @@ def build_dataset(text, start, end, root, *, authorized=False,
 
     assets, calendars = [], {}
     save_report()
-    for i, (ticker, market) in enumerate(tickers, 1):
+    for i, (ticker, hint) in enumerate(tickers, 1):
         progress(f"[{i}/{len(tickers)}] {ticker}")
-        try:
-            if market not in calendars:
-                calendars[market] = calendar(market, first, last)
-        except Exception as exc:
-            report["assets"][ticker] = {"status": "CALENDAR_ERROR", "error_type": type(exc).__name__}
-            save_report()
-            continue
-        if len(calendars[market]) < MIN_BARS:
-            report["assets"][ticker] = {"status": "INSUFFICIENT_REFERENCE_SESSIONS",
-                                         "reference_sessions": len(calendars[market])}
-            save_report()
-            continue
+        # A confirmed exchange allows the calendar check before history retrieval.
+        # For bare symbols without preview the exchange must come from metadata.
+        premarket = confirmed[ticker]["market"] if confirmed is not None else (
+            hint if hint in ("KR", "JP") else None)
+        if premarket:
+            try:
+                if premarket not in calendars:
+                    calendars[premarket] = calendar(premarket, first, last)
+                expected = calendars[premarket]
+                if expected is not None and len(expected) < MIN_BARS:
+                    report["assets"][ticker] = {"status": "INSUFFICIENT_REFERENCE_SESSIONS",
+                                                "reference_sessions": len(expected)}
+                    save_report()
+                    continue
+            except Exception as exc:
+                report["assets"][ticker] = {"status": "CALENDAR_ERROR", "error_type": type(exc).__name__}
+                save_report()
+                continue
         try:
             frame, meta = fetch(ticker, first, last)
         except Exception as exc:
@@ -288,9 +360,28 @@ def build_dataset(text, start, end, root, *, authorized=False,
             save_report()
             continue
         try:
-            if confirmed is not None and confirmed_identity(meta, ticker, market) != confirmed[ticker]:
+            market = verify_identity(meta, ticker)
+            if confirmed is not None and confirmed_identity(meta, ticker) != confirmed[ticker]:
                 raise ValueError("Company or exchange identity changed after confirmation. Confirm again.")
-            asset, quality = normalize(frame, meta, ticker, market, first, last, calendars[market])
+        except ValueError as exc:
+            report["assets"][ticker] = {"status": "VALIDATION_ERROR", "reason": str(exc)}
+            save_report()
+            continue
+        try:
+            if market not in calendars:
+                calendars[market] = calendar(market, first, last)
+            expected = calendars[market]
+        except Exception as exc:
+            report["assets"][ticker] = {"status": "CALENDAR_ERROR", "error_type": type(exc).__name__}
+            save_report()
+            continue
+        if expected is not None and len(expected) < MIN_BARS:
+            report["assets"][ticker] = {"status": "INSUFFICIENT_REFERENCE_SESSIONS",
+                                        "reference_sessions": len(expected)}
+            save_report()
+            continue
+        try:
+            asset, quality = normalize(frame, meta, ticker, market, first, last, expected)
         except ValueError as exc:
             report["assets"][ticker] = {"status": "VALIDATION_ERROR", "reason": str(exc)}
             save_report()
@@ -317,7 +408,7 @@ def build_dataset(text, start, end, root, *, authorized=False,
     (run / "source.txt").write_text(
         "Yahoo Finance via yfinance; user-selected daily symbols; adjusted OHLC (Adj Close / Close), "
         "provider volume; corporate-action columns audited, no separate events in price-only replay. "
-        "Reference calendar and heuristic discontinuity checks; not verified actual execution prices. "
+        "Reference calendar where available, otherwise provider-observed dates with unknown missing sessions; heuristic discontinuity checks; not verified actual execution prices. "
         "See coverage.report.json. Local use only subject to applicable permission.", encoding="utf8")
     snapshot = write_snapshot(run, assets, basis="price-only")
     report.update(status="STRUCTURE_CHECKED", version=snapshot.stem,
@@ -329,7 +420,7 @@ def build_dataset(text, start, end, root, *, authorized=False,
 
 def main():
     parser = argparse.ArgumentParser(description="Build a Dune dataset from authorized Yahoo data.")
-    parser.add_argument("--tickers", help="Comma or space-separated symbols; KR, US, JP.")
+    parser.add_argument("--tickers", help="Comma or space-separated Yahoo stock and ETF tickers.")
     parser.add_argument("--start", default="2010-01-01")
     parser.add_argument("--end", default=(dt.datetime.now(dt.UTC).date() - dt.timedelta(days=1)).isoformat())
     parser.add_argument("--output", type=Path, default=default_root())

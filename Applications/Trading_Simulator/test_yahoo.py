@@ -28,6 +28,7 @@ def dataset(ticker="AAPL", market="US", dates=DAYS):
         "Adj Close": 100.0, "Volume": 10000, "Dividends": 0.0, "Stock Splits": 0.0,
     }, index=pd.DatetimeIndex(dates, tz=zone))
     meta = {"symbol": ticker, "currency": currency, "exchangeTimezoneName": zone,
+            "exchangeName": {"US":"NMS", "KR":"KOE" if ticker.endswith(".KQ") else "KSC", "JP":"JPX"}[market],
             "instrumentType": "EQUITY"}
     return frame, meta
 
@@ -36,9 +37,10 @@ class YahooBuilderTest(unittest.TestCase):
     def test_input(self):
         self.assertEqual(parse_tickers("aapl, 005930.ks\n7203.t;BRK-B"), [
             ("AAPL", "US"), ("005930.KS", "KR"), ("7203.T", "JP"), ("BRK-B", "US")])
-        for bad in ("", "AAPL,aapl", "BTC-USD.TO", "000660", "7203", "^GSPC", "EURUSD=X", "VOD.L"):
+        for bad in ("", "AAPL,aapl", "^GSPC", "EURUSD=X", "AAPL/US", ".L", "A..B"):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 parse_tickers(bad)
+        self.assertEqual(parse_tickers("VOD.L,0700.HK,BHP.AX"), [("VOD.L",None),("0700.HK",None),("BHP.AX",None)])
         for a, b in (("2009-12-31", "2024-01-02"), ("2024-07-01", "2024-07-01"),
                      ("2024-02-02", "2024-01-01"), ("20240101", "2024-01-10")):
             with self.assertRaises(ValueError):
@@ -203,8 +205,39 @@ assert.ok(Number.isFinite(buyHold(s,a).curve.at(-1)[1]));`);
                                authorized=True, fetch=get, calendar=lambda *args: DAYS,
                                today=TODAY, progress=lambda s: None)
             self.assertNotEqual(p.parent, p2.parent)
-            self.assertEqual(p.read_bytes(), old)
+            self.assertEqual(json.loads(p2.read_bytes())["assets"], json.loads(old)["assets"])
             self.assertEqual(p.stem, p2.stem)
+
+    def test_global_reference_and_observed_session_validation(self):
+        from yahoo_builder import confirmed_identity, expected_days
+        for ticker, exchange, currency, zone, market in (
+            ("VOD.L", "LSE", "GBp", "Europe/London", "X-LSE"),
+            ("RELIANCE.NS", "NSI", "INR", "Asia/Kolkata", "X-NSI"),
+            ("0700.HK", "HKG", "HKD", "Asia/Hong_Kong", "X-HKG"),
+        ):
+            frame, meta = dataset()
+            frame.index = pd.DatetimeIndex(DAYS, tz=zone)
+            meta.update(symbol=ticker, exchangeName=exchange, currency=currency,
+                        exchangeTimezoneName=zone, longName="Synthetic")
+            identity = confirmed_identity(meta, ticker)
+            self.assertEqual(identity["market"], market)
+            reference = None if exchange == "NSI" else DAYS
+            asset, quality = normalize(frame, meta, ticker, market, FIRST, LAST, reference)
+            self.assertEqual(asset["currency"], currency)
+            self.assertEqual(asset["exchange"], exchange)
+            self.assertEqual(quality["calendar_quality"], "provider-observed" if reference is None else "reference")
+            if reference is None:
+                self.assertIsNone(expected_days(market, FIRST, LAST))
+                self.assertIsNone(quality["reference_calendar"])
+                gap = frame.drop(frame.index[12:22])
+                a, q = normalize(gap, meta, ticker, market, FIRST, LAST, None)
+                self.assertEqual(q["unverified_long_gap_boundaries"], [DAYS[22]])
+                self.assertEqual(len(a["bars"]), 78)
+            for change in ({"instrumentType":"CRYPTOCURRENCY"}, {"instrumentType":"FUTURE"},
+                           {"currency":"<b>"}, {"exchangeTimezoneName":"Invalid/Timezone"},
+                           {"exchangeName":""}, {"symbol":"WRONG"}):
+                with self.assertRaises(ValueError):
+                    confirmed_identity({**meta, **change}, ticker)
 
     def test_no_partial_dataset_or_secret_error(self):
         def get(ticker, *_):

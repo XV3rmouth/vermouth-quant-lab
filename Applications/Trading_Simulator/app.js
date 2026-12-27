@@ -249,6 +249,7 @@ const check = (id, name, on) =>
 const num = (id) => Number($(id).value);
 const currency = () => (s.virtual ? "P" : s.localCurrency || "KRW");
 const markets = { KR: "KRW", US: "USD", JP: "JPY" };
+const assetCurrency = (a) => a.price_model === "yahoo-total-return-adjusted" ? a.currency : markets[a.market];
 function buildSession(d, setup) {
   let {
     ids,
@@ -263,7 +264,7 @@ function buildSession(d, setup) {
   let chosen = ids.map((id) => d.assets.find((a) => a.id == id));
   let next = session(chosen, start, capital, d.version);
   if (d.basis === "price-only")
-    next.localCurrency = virtual ? "P" : markets[chosen[0].market];
+    next.localCurrency = virtual ? "P" : assetCurrency(chosen[0]);
   if (virtual) {
     next.virtual = virtualScale(chosen, start);
     for (let m in next.costs) next.costs[m][3] = 0;
@@ -306,6 +307,7 @@ async function start() {
           ? " Yahoo-adjusted prices approximate total-return movements. No separate payouts, splits, FX or verified trading status. Execution prices are simulated."
           : " Corporate actions and trading restrictions are unverified, so splits may distort returns.")
         : "") +
+      (d.assets.some(a => a.calendar_quality === "provider-observed") ? " Some instruments lack an independent trading calendar; missing sessions are unverified." : "") +
       ' Check cost assumptions in Settings before trading.</p><button id="go" class="primary">Start</button>',
   );
   let pool = [];
@@ -417,7 +419,7 @@ async function explore() {
       let last = chosen.map((a) => a.bars.at(-1).d).sort().at(-1);
       next = session(chosen, last, 1, d.version);
       if (d.basis === "price-only")
-        next.localCurrency = markets[chosen[0].market];
+        next.localCurrency = assetCurrency(chosen[0]);
       Object.assign(next, { id, mode: "Chart Explorer" });
     }
     loadSession(next, d);
@@ -557,7 +559,7 @@ function draw() {
       "</b>" +
       fmt(b.c) +
       " " +
-      (s.virtual ? "P" : markets[a.market]) +
+      (s.virtual ? "P" : assetCurrency(a)) +
       ' <button title="Expand or restore">⛶</button></div><canvas></canvas>' +
       (trading()
         ? '<div><span class="grow">' +
