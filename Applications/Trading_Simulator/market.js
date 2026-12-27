@@ -164,6 +164,8 @@ function history(asset, day, tf) {
   }
   return out;
 }
+const yahooAdjusted = (assets) => assets.length > 0 &&
+  assets.every((a) => a.price_model === "yahoo-total-return-adjusted");
 function validate(data) {
   const limited = data.basis === "price-only";
 
@@ -172,10 +174,9 @@ function validate(data) {
     (!limited && data.basis !== "raw") ||
     !Array.isArray(data.assets) ||
     !data.assets.length ||
-    typeof data.version !== "string" ||
     !/^[a-f0-9]{64}$/.test(data.version)
   )
-    throw Error("Expected a raw market replay v1 snapshot");
+    throw Error("Expected a raw Dune v1 snapshot");
   let ids = new Set(),
     markets = {},
     warnings = [];
@@ -183,7 +184,6 @@ function validate(data) {
     let id = a.market + "-" + a.code;
     if (
       !["KR", "US", "JP"].includes(a.market) ||
-      typeof a.code !== "string" ||
       !/^[A-Za-z0-9.-]+$/.test(a.code) ||
       ids.has(id) ||
       !Array.isArray(a.bars) ||
@@ -191,6 +191,9 @@ function validate(data) {
       typeof a.name != "string"
     )
       throw Error("Invalid or duplicate asset " + id);
+    if (a.price_model === "yahoo-total-return-adjusted" && (
+      !limited || a.currency !== ({ KR: "KRW", US: "USD", JP: "JPY" })[a.market]
+    )) throw Error("Invalid adjusted-price metadata " + id);
     ids.add(id);
     a.id = id;
     let prev = "";
@@ -263,7 +266,9 @@ function validate(data) {
   }
   if (limited)
     return [
-      "Price-only · Local currency. No FX, dividends, splits or trading status. Returns may be distorted. Check the coverage report for excluded dates.",
+      yahooAdjusted(data.assets)
+        ? "Yahoo adjusted OHLC · Virtual-price practice. No separate dividend/split cash flows, FX or verified trading status. Not actual historical execution prices. Check the coverage report."
+        : "Price-only · Local currency. No FX, dividends, splits or trading status. Returns may be distorted. Check the coverage report for excluded dates.",
     ];
   for (const a of data.assets) {
     const seen = new Set(a.bars.map((b) => b.d));

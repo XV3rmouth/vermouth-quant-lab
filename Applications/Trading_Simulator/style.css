@@ -241,3 +241,34 @@ th {
   background: #192739;
   min-width: 125px;
 }
+
+#bars {
+  width: 5em;
+}
+#replay {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#curve {
+  display: block;
+  height: 170px;
+}
+label:has(> #hold) {
+  flex-direction: row;
+  align-items: center;
+}
+.legend {
+  color: #a6b7cc;
+  margin: 6px 0;
+}
+
+label[hidden],
+#countBox[hidden],
+#single[hidden],
+#multi[hidden] {
+  display: none;
+}
+select[multiple] {
+  min-width: 260px;
+}

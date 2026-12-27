@@ -1,0 +1,7 @@
+*.dune
+*.csv
+*.zip
+*.report.json
+Input/
+Runs/
+source.txt

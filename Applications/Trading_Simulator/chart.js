@@ -39,6 +39,7 @@ function drawingTool(t) {
 function selectChart(a) {
   active = a;
   for (let c of charts) c.el.classList.toggle("selected", c.a === a);
+  showCandles();
   summary();
 }
 function makeChart(a, el) {
@@ -192,19 +193,41 @@ function makeChart(a, el) {
       ctx.restore();
       if (k) label(name, 5, top + 12, "#cddae7");
     });
-    if (cfg.markers)
+    if (cfg.markers || s.replay)
       for (let f of s.log.filter(
         (f) => f.id == a.id && f.status == "Filled" && f.date <= s.day,
       )) {
         let i = idx(f.date);
-        if (i >= start && i < end)
-          label(
-            f.side[0],
-            X(i) - 4,
-            Y(f.price),
-            f.side == "Buy" ? cfg.up : cfg.down,
-          );
+        if (i >= start && i < end) {
+          let buy = f.side == "Buy",
+            x = X(i),
+            y = Y(f.price),
+            tag = Math.max(
+              9,
+              Math.min(height - 9, Y(buy ? bars[i].l : bars[i].h) + (buy ? 14 : -14)),
+            );
+          line(x, y, x, tag, "#ffffff");
+          ctx.fillStyle = buy ? cfg.up : cfg.down;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(x, tag, 8, 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(x, y, 2.5, 0, 2 * Math.PI);
+          ctx.stroke();
+          label(f.side[0], x - 3.5, tag + 4, "#07111b");
+        }
       }
+    if (s.replay && s.replay.id == a.id) {
+      let i = idx(s.replay.date);
+      if (i >= start && i < end) {
+        ctx.setLineDash([4, 4]);
+        line(X(i), 0, X(i), base, "#f5b942");
+        ctx.setLineDash([]);
+      }
+    }
     paths = [];
     ctx.save();
     ctx.beginPath();
@@ -272,6 +295,7 @@ function makeChart(a, el) {
   }
   function linked(fn) {
     for (let c of charts) if (cfg.sync || c.a === a) fn(c.view, c);
+    showCandles();
     repaint();
   }
   canvas.onwheel = (e) => {
@@ -392,5 +416,18 @@ function makeChart(a, el) {
     pointer = null;
     repaint();
   };
-  return { a, el, paint, view, size: bars.length };
+  function center(date) {
+    let k = period(date, cfg.tf),
+      i = bars.findIndex((b) => period(b.d, cfg.tf) >= k);
+    if (i < 0) i = bars.length - 1;
+    view.offset = Math.max(
+      0,
+      Math.min(
+        bars.length - view.count,
+        bars.length - i - Math.ceil(view.count / 2),
+      ),
+    );
+    paint();
+  }
+  return { a, el, paint, center, view, size: bars.length };
 }
