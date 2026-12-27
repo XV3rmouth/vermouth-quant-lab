@@ -14,9 +14,11 @@ Official Public Data Portal daily-screen and historical collectors for reported 
 
 Authenticated brokerage API for daily and intraday equity prices, including original and adjusted price options on supported endpoints. The local SQLite [historical backfill and daily update implementation](KIS/README.en.md) has offline tests; live validation is pending. Historical universe construction requires complementary listing and delisting records.
 
+## Research Reference Implementations (No Automated-Collection Authorization Established)
+
 ### [Naver Finance](Naver_Finance/README.en.md)
 
-Historical price charts and individual listed-company analysis. The [historical and daily-screen collectors](Naver_Finance/README.en.md) provide a single-security range and latest provider-listed market snapshot, with offline tests and explicit source/authorization limitations. Historical market capitalization is excluded. Not established as a complete historical market universe; live access and cross-source session coverage require validation.
+The existing Historical and Daily Screen code is preserved as a **Research Reference Implementation**. The [official help center](https://help.pay.naver.com/faq/content.help?faqId=17106) prohibits processing data for use in personal programs or websites beyond directly viewing the service; general crawler access is also restricted. Do not automate collection or use the data without separate applicable permission. This is neither an official public API nor an operational data source. Historical market capitalization is excluded; complete historical universe, live responses and session coverage remain unverified.
 
 ## Supplementary Sources and Manual Downloads
 
