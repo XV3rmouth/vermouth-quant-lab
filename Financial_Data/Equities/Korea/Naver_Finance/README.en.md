@@ -2,9 +2,21 @@
 
 # Naver Finance — Korean Equities
 
-Two local Python collection workflows are provided: a single-security historical series and a latest-completed-trading-day market screen. They reuse the existing chart parser and the daily-price pagination and reconciliation approach from prior research. No trading, database, scheduler, personal configuration, credentials, or raw observations are included.
+> [!WARNING]
+> **Research Reference Implementation — no automated-collection authorization established; not an operational collection source.**
+> Npay Securities states that processing its data for use in personal programs or websites beyond directly viewing its service is prohibited. Publication of source code does not grant permission to automate collection, store, process, or redistribute the data. Do not execute the network collectors before establishing separate applicable permission. Non-commercial personal research is not automatically exempt.
 
-## Installation
+Two existing local Python implementations are preserved as research records: a single-security historical series (Historical) and a latest-completed-trading-day provider-listed market screen (Daily Screen). They reuse the existing chart parser and the daily-price pagination and reconciliation approach from prior research. No trading, database, scheduler, personal configuration, credentials, or raw observations are included.
+
+## Usage restrictions and official references (reviewed December 27, 2026)
+
+- [Npay Securities help center — availability of securities-information APIs (Korean)](https://help.pay.naver.com/faq/content.help?faqId=17106): the service uses data under paid arrangements with content providers and prohibits redistribution to third parties and processing for use in personal programs or websites beyond direct viewing.
+- [Naver terms of service](https://policy.naver.com/policy/service.html) and [service access and usage disclaimer](https://policy.naver.com/policy/disclaimer.html): review restrictions on unauthorized automation contrary to the purpose of the service, excessive traffic, and circumvention of access controls.
+- Direct retrieval of the general crawler rules on the review date found `User-agent: *`, `Disallow: /` on all five relevant hosts: [legacy finance](https://finance.naver.com/robots.txt), [Npay Securities](https://stock.naver.com/robots.txt), [mobile securities](https://m.stock.naver.com/robots.txt), [legacy chart](https://fchart.stock.naver.com/robots.txt), and [finance web interface](https://api.finance.naver.com/robots.txt). These rules indicate access policy; they are not in themselves a legal determination or proof that all requests are technically blocked.
+
+**The code is retained for research and design review, synthetic-data tests, and offline processing of lawfully obtained snapshots within their applicable usage rights.** Live automated collection and use of the resulting data require separate applicable permission from Naver and relevant content providers, and verification of the permitted scope. No live execution instructions are provided for users without that permission. For an official API route, consider [FSC](../FSC/README.en.md) or [KIS](../KIS/README.en.md) subject to their respective terms.
+
+## Offline tests
 
 Python 3.10+ (tested offline with 3.12). From this directory:
 
@@ -13,13 +25,11 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-The network entry points use Naver web-service interfaces, **not a documented public market-data API**. Access, automation and data-use authorization have not been established by this project. The examples require `--authorized` as an explicit acknowledgement that the operator has permission for the intended requests and use. It does not grant permission. Check the [Naver terms](https://policy.naver.com/policy/service.html), applicable data-provider rights and [service disclaimer](https://policy.naver.com/policy/disclaimer.html). Do not redistribute raw data without permission. There is no login simulation, access-control bypass, proxy rotation, browser impersonation, parallel request burst, or retry on access denial or throttling. Requests are sequential, at least one second apart.
+The network entry points use **unofficial web-service interfaces, not a documented public market-data API**. The existing `--authorized` execution gate is retained. This flag is only an acknowledgment by an operator who has separately established permission; it neither verifies nor grants rights. A disclaimer, low request frequency, or a successful HTTP response is not authorization. There is no login simulation, access-control bypass, proxy rotation, browser impersonation, parallel request burst, or retry on access denial or throttling. The implementation uses sequential requests at least one second apart.
 
 ## 1. Historical — one security and date range
 
-```bash
-python historical.py 005930 2020-01-01 2025-12-31 samsung_history.csv --authorized
-```
+`historical.py` (research reference; live execution is not recommended).
 
 Input dates are inclusive, and security codes retain their leading zeros. Output is sorted by date. Columns include raw reported OHLCV, transaction value in KRW, regular-session close, the separate Naver final close, and the legacy adjusted close. Historical market capitalization is **intentionally excluded**: Naver's current market capitalization cannot be projected backward using today's share count.
 
@@ -27,17 +37,7 @@ The collector follows date-descending pages with the reported count and checks f
 
 ## 2. Daily Screen — latest completed trading date
 
-First check a small subset in an environment with permitted access:
-
-```bash
-python daily_screen.py sample.csv --sample-size 3 --authorized
-```
-
-For the provider's complete domestic individual-stock listing:
-
-```bash
-python daily_screen.py daily_screen.csv --authorized
-```
+`daily_screen.py` (research reference; live execution is not recommended). The code retains sample and full provider-listed individual-stock processing branches.
 
 The script requires matching, closed KOSPI and KOSDAQ index dates; if the date is today it must be at least 20:15 KST. It enumerates Naver's individual-stock listing, checks the reported total and rejects duplicate pages. It joins Naver's current KOSPI/KOSDAQ market-cap listing and fetches the requested date for each security, including the independent adjusted chart. Before writing, it rechecks the market anchor to avoid mixing trading dates. This is a market snapshot, not a historical universe. A full run can take hours at the conservative interval; progress and ETA are printed. Do not run a full scan unless you have permission for that volume of requests.
 
@@ -74,7 +74,7 @@ Both entry points permit `--delay` (minimum 1 second), `--timeout`, `--max-reque
 
 ## Existing offline parsers
 
-The original commands remain available for lawfully obtained snapshots, without network calls:
+The original commands remain available without network calls for lawfully obtained snapshots whose applicable rights also permit offline processing. Synthetic data may also be used for research and testing:
 
 ```bash
 python backfill.py chart.txt 005930 2020-01-01 2025-12-31 chart_prices.csv
@@ -86,7 +86,7 @@ These legacy scripts retain their original OHLCV-only schema; their independent 
 ## Validation status and limitations
 
 - Offline synthetic tests cover both legacy parsers, exact integer fields, page overlap/count/limit, source-only dates, missing fields, capitalization/date/quote matching, market-anchor rollover, request authorization and denial, and atomic CSV output.
-- The daily-price paging schema, regular-vs-final close distinction and split-adjustment behavior draw on prior research. The individual-stock and capitalization listing adapters use publicly described web-response contracts; **live responses and full-market execution have not been verified in this development environment**. Run a permitted small sample first and inspect current schemas before relying on the collectors. No live market collection or external data redistribution was performed for this change.
+- The daily-price paging schema, regular-vs-final close distinction and split-adjustment behavior draw on prior research. The individual-stock and capitalization listing adapters use publicly described web-response contracts; **live API responses and full-market execution have not been verified**. On December 27, 2026, direct viewing of the public service confirmed differences between regular-session and final closes and between KRX-only and combined KRX+NXT trading coverage; all 22 existing offline tests passed. Public-screen inspection is neither authorization nor live API validation. No live market collection or external data redistribution was performed for this documentation change.
 - Survivorship bias remains a major limitation: historical use of currently listed companies cannot reconstruct a historical market universe or recover unavailable delisted securities.
 - Web response contracts can change without notice. Do not retry a denied or rate-limited request via another endpoint or identity.
 
