@@ -2,20 +2,30 @@
 
 # Numerical Methods and Optimization in Finance
 
-Manfred Gilli, Dietmar Maringer, and Enrico Schumann, *Numerical Methods and Optimization in Finance*, Academic Press, 2011. Chapter 4: Finite difference methods.
+Manfred Gilli, Dietmar Maringer, and Enrico Schumann, *Numerical Methods and Optimization in Finance*, first edition (Academic Press, 2011). Chapter 4: Finite difference methods.
 
-These independent Python exercises implement mathematical methods discussed in the book. They compare numerical approximations of differential equations and option prices with analytical solutions to illustrate approximation error.
+These study materials revisit selected calculations from the book's MATLAB examples and mathematical methods in Python. Numerical approximations of a differential equation and a European put option are compared with their analytical solutions.
 
-## Exercises
+## Original files and VQL Python exercises
 
-- **Explicit Euler method:** Solve the differential equation y′ = −y/x numerically and compare the approximation with the exact solution y(x) = x₀y₀/x.
-- **Backward-Euler finite difference method:** Approximate the price of a European put option and compare it with the Black–Scholes formula.
+[Book (Elsevier)](https://www.sciencedirect.com/science/book/9780123756626) · [Authors' book website](https://enricoschumann.net/NMOF.htm) · [Official first-edition example repository](https://gitlab.com/NMOF/NMOF1-Code) · [Original chapter 4 MATLAB files](https://gitlab.com/NMOF/NMOF1-Code/-/tree/master/C-FiniteDifferences/M)
 
-The option exercise uses a uniform grid of underlying asset prices. It works backward from the payoff at maturity to the present, using the discounted strike at an underlying price of zero and an approximate value of zero at the upper grid boundary. Each step solves a sparse linear system. Accuracy depends on the grid size, time step, upper grid boundary, and model assumptions.
+| Learning topic | Related original files by the authors | VQL Python exercise |
+| --- | --- | --- |
+| Explicit Euler method | [ODE1a.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/ODE1a.m) | [finite_difference.py](finite_difference.py) |
+| Finite differences for a European put and comparison with an analytical price | [FDM1DEuPut.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/FDM1DEuPut.m), [GridU1D.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/GridU1D.m), [BSput.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/BSput.m) | [finite_difference.py](finite_difference.py) |
+
+## Scope of revisions
+
+- **Euler method:** The explicit Euler approximation of the differential equation y′ = −y/x is implemented with NumPy and compared with the exact solution y(x) = x₀y₀/x.
+- **Put option:** The Python exercise focuses on the backward-Euler case of the original, more general finite difference example. It uses a uniform underlying-price grid, the payoff at maturity, the discounted strike at an underlying price of zero, and an approximate value of zero at the upper boundary. It works backward from maturity to the present with SciPy's sparse linear-system solver and compares the result with the analytical Black–Scholes price.
+- [Unit tests](test_finite_difference.py) allow readers to check aspects of numerical accuracy.
+
+This is not a line-by-line translation of the original MATLAB files and does not implement all of the original numerical-method choices. Accuracy depends on the grid, time step, upper boundary, and model assumptions.
 
 ## Running the exercises
 
-The directory contains the [exercise script](finite_difference.py) and [unit tests](test_finite_difference.py). Run these commands from this directory.
+Run these commands from the book's directory.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -23,6 +33,8 @@ python finite_difference.py
 python -m unittest -v test_finite_difference
 ```
 
-The original textbook code is not redistributed, and all numerical parameters are illustrative. The exercises do not assess the fair value of actual options or investment performance.
+## Attribution and scope
+
+The mathematical methods and original MATLAB examples are credited to Gilli, Maringer, and Schumann's book and the official repository linked above. The VQL material is a Python study reimplementation of those methods. Original files are linked rather than redistributed. All numerical parameters are illustrative; the exercises do not assess the fair value of actual options or investment performance.
 
 [Back to Textbook Studies](../README.en.md)

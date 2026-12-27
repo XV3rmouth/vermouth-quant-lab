@@ -2,11 +2,11 @@
 
 # Academic Implementations
 
-Runnable educational implementations of computational methods and algorithms used in finance, statistics, and machine learning. The collection includes updated textbook examples and independent implementations of methods from research papers, illustrating both the underlying concepts and their practical computation.
+Educational materials for studying computational methods and algorithms in finance, statistics, and machine learning. The collection includes textbook examples adapted for verified software environments, study implementations of methods from research papers, and independent exercises. Original methods are credited to their authors, with the scope of revisions or implementations in this repository identified separately.
 
 | Area | Scope |
 | --- | --- |
-| [Textbook Studies](Textbook_Studies/README.en.md) | Notebooks and numerical exercises based on mathematical concepts and methods from textbooks |
+| [Textbook Studies](Textbook_Studies/README.en.md) | Revised and rewritten textbook exercises, links to original sources, and execution instructions |
 | [Paper Studies](Paper_Studies/README.en.md) | Implementations of the core formulas and computational steps of algorithms proposed in research papers |
 | [Independent Exercises](Independent_Exercises/README.en.md) | Independent exercises in computational methods and statistical models |
 

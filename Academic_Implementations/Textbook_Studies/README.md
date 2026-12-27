@@ -1,38 +1,51 @@
 **한국어** | [English](README.en.md)
 
-# 교재 학습
+# 교재 학습 (Textbook Studies)
 
-금융·통계·머신러닝 교재의 수학적 개념과 방법론을 직접 계산할 수 있도록 구현합니다. 독립적으로 작성한 실습과 재배포 가능한 라이선스에 따라 최신 실행 환경에 맞게 개선한 예제를 제공합니다.
+금융·통계·머신러닝 교재를 공부하면서 정리한 예제를 검증된 Python 실행 환경에 맞게 수정하거나 다시 작성한 자료입니다. 교재에서 제시한 방법론은 원저자에게 출처를 밝히며, VQL에서는 예제의 실행 호환성 개선, 재작성 및 검증 범위를 기록합니다.
 
-| 교재 | 학습 내용 | 자료 형식 |
-| --- | --- | --- |
-| [Machine Learning for Asset Managers](Machine_Learning_for_Asset_Managers/) | 상관·공분산 구조, 정보 거리, 군집화, 금융 레이블, 특성 중요도, 포트폴리오 배분, 다중검정 | 노트북 7개 |
-| [Hands-On Machine Learning, 2판](Hands_On_Machine_Learning_2nd_Edition/) | 회귀와 분류의 데이터 준비, 모형 학습 및 평가 과정 | 노트북 2개 |
-| [Numerical Methods and Optimization in Finance](Numerical_Methods_and_Optimization_in_Finance/) | 미분방정식과 유한차분법을 이용한 수치해석 | Python 스크립트 |
+각 교재 페이지에서 원서와 공식 예제(확인 가능한 경우), VQL의 학습용 수정본 및 수정 범위를 비교할 수 있습니다.
+
+## 교재 및 실습 목록
+
+| 교재 | 학습 내용 | VQL 자료 | 원본 자료 |
+| --- | --- | --- | --- |
+| [Machine Learning for Asset Managers](Machine_Learning_for_Asset_Managers/) | 금융 머신러닝: 상관구조, 군집화, 레이블, 특성 중요도, 포트폴리오 배분, 다중검정 | Python 노트북 7개 (2–8장) | [원서](https://www.cambridge.org/core/elements/abs/machine-learning-for-asset-managers/6D9211305EA2E425D33A9F38D0AE3545) |
+| [Hands-On Machine Learning, 2판](Hands_On_Machine_Learning_2nd_Edition/) | 회귀와 분류: 데이터 준비, 모형 학습, 평가 | Python 노트북 2개 (2–3장) | [저자 공식 노트북](https://github.com/ageron/handson-ml2) |
+| [Numerical Methods and Optimization in Finance, 초판](Numerical_Methods_and_Optimization_in_Finance/) | 미분방정식과 옵션 가격의 수치 근사 | Python 스크립트 (4장) | [저자 공식 MATLAB 예제](https://gitlab.com/NMOF/NMOF1-Code/-/tree/master/C-FiniteDifferences/M) |
+
+VQL 자료는 원본과 동일한 파일이나 교재 전체의 복제본이 아닙니다. 공식 소스 코드를 수정한 경우 해당 라이선스를 따르며, 원본 파일을 재배포하지 않는 경우에는 원서 또는 저자가 공개한 자료를 링크로 안내합니다.
 
 ## 실행 방법
 
-**Jupyter 노트북 (첫 번째와 두 번째 교재)**
+### Jupyter 노트북
 
-Python 3.12 환경에서 이 디렉터리의 공통 의존성을 설치합니다.
+첫 번째와 두 번째 교재의 노트북은 공통 Python 3.12 환경을 사용합니다. 이 디렉터리(`Academic_Implementations/Textbook_Studies`)에서 다음 명령으로 의존성을 설치하세요.
 
 ```sh
 python -m pip install -r requirements.txt
+```
+
+Jupyter 또는 호환 편집기에서 같은 Python 환경의 새 커널을 선택하고, 원하는 노트북을 연 다음 위에서부터 셀을 실행합니다. 의존성 설치 후 실습용 데이터를 외부에서 다운로드할 필요는 없습니다.
+
+전체 노트북의 일괄 실행 및 수치 검사를 수행하려면 다음 명령을 사용하세요.
+
+```sh
 python verify_notebooks.py --syntax-only
 python verify_numerical_core.py
 python verify_notebooks.py
 ```
 
-마지막 명령은 9개 노트북의 코드 셀을 각각 독립적인 Python 프로세스에서 순서대로 실행합니다. 노트북을 직접 열어 학습하려면 같은 Python 환경의 Jupyter 또는 호환 편집기에서 새 커널을 선택해 위에서부터 셀을 실행하면 됩니다. 의존성 설치 후 실습에 필요한 외부 데이터를 다운로드할 필요는 없습니다.
+마지막 명령은 9개 노트북을 각각 독립된 Python 프로세스에서 순서대로 실행합니다.
 
-**Python 스크립트 (세 번째 교재)**
+### 수치해석 Python 스크립트
 
-해당 교재 페이지에 안내된 디렉터리에서 필요한 패키지를 설치하고 실습 코드와 테스트를 실행합니다.
+세 번째 교재는 노트북이 아닌 Python 스크립트와 단위 테스트를 제공합니다. [교재별 실행 방법](Numerical_Methods_and_Optimization_in_Finance/)을 참고하세요.
 
 ## 검증 범위
 
-9개 노트북 모두 지정된 의존성을 사용한 Ubuntu 환경의 전체 순차 실행 및 실제 Jupyter 커널 실행을 통과했습니다. Windows 환경은 별도로 검증하지 않았습니다. [검증 기록](VERIFICATION.md)에서 실행 환경, 테스트 및 실행 증거를 확인할 수 있습니다.
+9개 노트북은 지정된 의존성을 사용한 Ubuntu 환경에서 전체 순차 실행과 실제 Jupyter 커널 실행을 모두 통과했습니다. Windows 환경은 별도로 검증하지 않았습니다. 정확한 버전과 실행 증거는 [검증 기록](VERIFICATION.md)을 참고하세요.
 
-노트북에는 이전 실행 출력이 저장되어 있지 않으며, 실습 결과는 원서의 수치나 실제 금융시장의 실증 결과를 재현하기 위한 것이 아닙니다.
+노트북에는 이전 실행 출력이 저장되어 있지 않습니다. 검증은 제공된 예제의 실행 가능성과 일부 수치 조건을 확인하기 위한 것이며, 원서의 수치 결과나 실제 시장에서의 투자 성과를 재현했다는 의미는 아닙니다.
 
 [학술 구현으로 돌아가기](../README.md)
