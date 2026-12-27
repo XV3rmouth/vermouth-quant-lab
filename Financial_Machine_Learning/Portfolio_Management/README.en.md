@@ -2,16 +2,11 @@
 
 # Portfolio Management
 
-Machine learning-based portfolio allocation, investment decisions and risk management.
+Research on machine learning-based portfolio allocation, risk and learning objectives.
 
-## [Reward Weights in Reinforcement Learning for Portfolio Allocation](Reward_Weights_in_DRL/README.en.md)
+- [Reward Weights in Reinforcement Learning for Portfolio Allocation](Reward_Weights_in_DRL/README.en.md) — Earlier undergraduate collaboration on the relative weighting of returns and downside risk. Existing public summary retained; final interpretation and revised statistical validation pending.
+- [UROP Reward-Controlled Experiment](UROP_Reward_Controlled_Experiment/README.en.md) — Examines the relationship between reinforcement learning reward choices, optimization and action representation, allocation and trading behavior. Only the research question is public; earlier experiment code, results and reports are withheld.
 
-**Description**
-
-Examines how varying the weight on downside risk in a PPO reward function changes learned portfolio allocations, realized downside risk and investment performance.
-
-**Conclusion**
-
-Empirical experiments have been conducted; the final interpretation and revised statistical validation are pending.
+The two studies' questions and designs are distinguished. No collaborative research code, results or raw materials are added without collaborators' permission. For studies of published research methods see [Paper Studies](../../Academic_Implementations/Paper_Studies/README.en.md).
 
 [Back to Financial Machine Learning](../README.en.md)

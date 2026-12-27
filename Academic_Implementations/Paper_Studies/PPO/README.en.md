@@ -17,6 +17,10 @@ The PPO-Clip surrogate objective takes the smaller of the probability ratio mult
 
 Clipping limits the benefit in the objective; it is not a hard constraint on the actual probability ratio or the KL divergence between policies.
 
+## Copyright and licensing
+
+The article's [arXiv non-exclusive distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/) grants distribution rights to arXiv. No article text, figures or official implementation files are included; this exercise links the source and illustrates the mathematical objective.
+
 ## Running the exercise
 
 The [objective implementation](clip_objective.py) and [unit tests](test_clip_objective.py) use only the Python standard library.

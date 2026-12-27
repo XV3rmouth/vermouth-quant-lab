@@ -1,0 +1,64 @@
+name: Validate paper study examples
+on:
+  push:
+    branches:
+      - verify/paper-studies-independent-exercises-20261227
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile and run seven examples and their unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python --version
+          cd Academic_Implementations/Paper_Studies
+          python -m compileall -q .
+          for dir in Jiang_2017_PGPortfolio Liang_2018_Portfolio Yang_2020_FinRL FinRL_Meta_2022 Choudhary_2025_MultiReward Jung_Oh_2025_Reward; do
+            echo "PAPER_START=$dir"
+            (cd "$dir" && python exercise.py && python -m unittest -v test_exercise)
+            echo "PAPER_PASS=$dir"
+          done
+          (cd PPO && python clip_objective.py && python -m unittest -v test_clip_objective)
+          echo "PAPER_PASS=PPO"
+          echo "PAPER_EXERCISES=7"
+      - name: Verify publication layout and changed documentation links
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          from urllib.parse import unquote
+          root = Path.cwd()
+          assert not (root / "Financial_Machine_Learning/Paper_Replication").exists()
+          paper = root / "Academic_Implementations/Paper_Studies"
+          names = ["Jiang_2017_PGPortfolio", "Liang_2018_Portfolio", "Yang_2020_FinRL", "FinRL_Meta_2022", "Choudhary_2025_MultiReward", "Jung_Oh_2025_Reward", "PPO"]
+          for name in names:
+              for filename in ["README.md", "README.en.md"]:
+                  assert (paper / name / filename).is_file()
+          for index in range(1, 6):
+              for filename in ["README.md", "README.en.md"]:
+                  assert (root / f"Financial_Machine_Learning/Alpha_Research/Decode_{index}" / filename).is_file()
+          for filename in ["README.md", "README.en.md"]:
+              assert (root / "Financial_Machine_Learning/Portfolio_Management/UROP_Reward_Controlled_Experiment" / filename).is_file()
+          docs = list(paper.rglob("*.md")) + list((root / "Financial_Machine_Learning").rglob("*.md"))
+          docs += [root / filename for filename in ["README.md", "README.en.md", "Academic_Implementations/README.md", "Academic_Implementations/README.en.md"]]
+          for file in docs:
+              content = file.read_text(encoding="utf-8")
+              assert "Paper_Replication/" not in content, file
+              for ref in re.findall(r"\]\(([^)\s]+)\)", content):
+                  if ref.startswith(("https://", "http://", "#")):
+                      continue
+                  target = (file.parent / unquote(ref.split("#")[0])).resolve()
+                  assert target.exists(), (file, ref)
+          print(f"DOCUMENT_LINK_CHECKS={len(docs)}")
+          print("PUBLICATION_LAYOUT=PASS")
+          PY
