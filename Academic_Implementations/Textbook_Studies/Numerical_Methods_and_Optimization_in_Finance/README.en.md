@@ -8,12 +8,12 @@ These study materials revisit selected calculations from the book's MATLAB examp
 
 ## Original files and Python study exercises
 
-[Book (Elsevier)](https://www.sciencedirect.com/science/book/9780123756626) · [Authors' book website](https://enricoschumann.net/NMOF.htm) · [Official first-edition example repository](https://gitlab.com/NMOF/NMOF1-Code) · [Original chapter 4 MATLAB files](https://gitlab.com/NMOF/NMOF1-Code/-/tree/master/C-FiniteDifferences/M)
+[Book (Elsevier)](https://www.sciencedirect.com/science/book/9780123756626) · [Authors' book website](https://enricoschumann.net/NMOF.htm) · [Official first-edition example repository](https://gitlab.com/NMOF/NMOF1-Code) · [Original chapter 4 MATLAB files](https://gitlab.com/NMOF/NMOF1-Code/-/tree/f63934ead29ea58cf46b836474f6effa57739b81/C-FiniteDifferences/M)
 
 | Learning topic | Related original files by the authors | Python study exercise |
 | --- | --- | --- |
-| Explicit Euler method | [ODE1a.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/ODE1a.m) | [finite_difference.py](finite_difference.py) |
-| Finite differences for a European put and comparison with an analytical price | [FDM1DEuPut.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/FDM1DEuPut.m), [GridU1D.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/GridU1D.m), [BSput.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/master/C-FiniteDifferences/M/BSput.m) | [finite_difference.py](finite_difference.py) |
+| Explicit Euler method | [ODE1a.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/f63934ead29ea58cf46b836474f6effa57739b81/C-FiniteDifferences/M/ODE1a.m) | [finite_difference.py](finite_difference.py) |
+| Finite differences for a European put and comparison with an analytical price | [FDM1DEuPut.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/f63934ead29ea58cf46b836474f6effa57739b81/C-FiniteDifferences/M/FDM1DEuPut.m), [GridU1D.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/f63934ead29ea58cf46b836474f6effa57739b81/C-FiniteDifferences/M/GridU1D.m), [BSput.m](https://gitlab.com/NMOF/NMOF1-Code/-/blob/f63934ead29ea58cf46b836474f6effa57739b81/C-FiniteDifferences/M/BSput.m) | [finite_difference.py](finite_difference.py) |
 
 ## Scope of revisions
 
@@ -36,5 +36,7 @@ python -m unittest -v test_finite_difference
 ## Attribution and scope
 
 The mathematical methods and original MATLAB examples are credited to Gilli, Maringer, and Schumann's book and the official repository linked above. The study material is a Python study reimplementation of those methods. Original files are linked rather than redistributed. All numerical parameters are illustrative; the exercises do not assess the fair value of actual options or investment performance.
+
+No explicit adaptation or redistribution license was identified in the official first-edition [referenced revision](https://gitlab.com/NMOF/NMOF1-Code/-/tree/f63934ead29ea58cf46b836474f6effa57739b81), its README or the linked MATLAB files. Public availability for download does not itself grant redistribution rights. The Python exercise independently implements standard numerical and Black–Scholes mathematical methods; it is not a translation or redistribution of the official code and does not claim separate permission to reuse that code.
 
 [Back to Textbook Studies](../README.en.md)

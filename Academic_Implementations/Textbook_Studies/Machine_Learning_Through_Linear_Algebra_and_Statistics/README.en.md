@@ -11,6 +11,8 @@ These 15 independently written Python study exercises accompany selected topics 
 
 An explicit redistribution license was not identified in the official repository. Instead of republishing its code or the prior private revisions, these exercises use independently written code and synthetic data. Direct links below identify the corresponding official files.
 
+No permission to modify or redistribute the official originals is claimed. The original material remains subject to its own terms; the links are provided for attribution and reference.
+
 ## Topics covered
 
 ### Chapter 8 — Supervised learning

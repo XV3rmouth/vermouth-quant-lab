@@ -31,4 +31,8 @@ Python 환경 설정과 전체 노트북 실행 방법은 [교재 학습 안내]
 
 원본 예제의 저자는 Aurélien Géron이며, 공식 코드의 [Apache License 2.0](https://github.com/ageron/handson-ml2/blob/master/LICENSE)에 따라 [라이선스 사본](LICENSE)을 포함합니다. 이 저장소의 기여 범위는 위에 명시한 학습용 수정 및 재구성입니다. 공식 코드의 라이선스가 교재 본문이나 외부 데이터의 재배포 권한까지 부여하는 것은 아닙니다.
 
+### 3장 사용 데이터
+
+손글씨 숫자 자료는 scikit-learn의 [`load_digits`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html)를 통해 읽습니다. 원출처는 E. Alpaydin과 C. Kaynak (1998), *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository ([DOI: 10.24432/C50P49](https://doi.org/10.24432/C50P49))이며, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 라이선스가 표시되어 있습니다. 해당 자료의 원본 파일이나 이미지 및 실행 출력은 이 저장소에서 재배포하지 않습니다.
+
 [교재 학습으로 돌아가기](../README.md)

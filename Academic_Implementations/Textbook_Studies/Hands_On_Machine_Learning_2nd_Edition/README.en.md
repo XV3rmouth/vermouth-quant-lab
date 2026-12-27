@@ -31,4 +31,8 @@ The [textbook-study guide](../README.en.md) describes the Python setup and how t
 
 The original examples are by Aurélien Géron. A [copy of the license](LICENSE) is included in accordance with the official code's [Apache License 2.0](https://github.com/ageron/handson-ml2/blob/master/LICENSE). The contribution of these materials is limited to the study adaptations described above. The official code license does not grant redistribution rights to the book's prose or external datasets.
 
+### Dataset used in Chapter 3
+
+The handwritten digits data are loaded through scikit-learn's [`load_digits`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html). Their original source is E. Alpaydin and C. Kaynak (1998), *Optical Recognition of Handwritten Digits*, UCI Machine Learning Repository ([DOI: 10.24432/C50P49](https://doi.org/10.24432/C50P49)), listed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This repository does not redistribute the underlying dataset files, images or saved outputs.
+
 [Back to Textbook Studies](../README.en.md)
