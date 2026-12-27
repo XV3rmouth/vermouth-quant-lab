@@ -32,6 +32,17 @@
 
 [FnGuide/CompanyGuide](https://comp.fnguide.com/)는 무료 웹 열람용 참고 자료로만 분류하며 VQL 수집 코드 공개·신규 구현 대상에서 제외합니다. [FnGuide 2026-12-08 약관 개정 안내](https://help-fnguide.fnguide.com/ko/articles/%EC%A0%95%EC%B1%85-%EC%9D%B4%EC%9A%A9%EC%95%BD%EA%B4%80-%EA%B0%9C%EC%A0%95-%EC%95%88%EB%82%B4-20261208-d8700b51)는 무단 데이터 추출, DB 구축과 AI 학습 등의 제한을 구체화합니다. 무료 CompanyGuide의 개별 이용조건과 실제 기술적 접근 차단 여부는 미검증이며, 별도 이용 권한이 확인되기 전 자동 수집을 하지 않습니다. FnSpace는 공식 유료 재무·컨센서스 API이나 현재 개별 주가는 제공하지 않는다고 안내합니다. 이 결정은 기존 Noah 코드의 삭제를 의미하지 않습니다.
 
+## 별도 구현에서 제외한 수집 라이브러리 (2026-12-27)
+
+[FinanceDataReader](https://github.com/FinanceData/FinanceDataReader)와 [pykrx](https://github.com/sharebook-kr/pykrx)는 독립적인 국내 주식 시세 원천이 아니라 기존 제공처에 접근하는 오픈소스 도구이므로 신규 수집 코드 또는 의존성으로 추가하지 않습니다.
+
+| 라이브러리 | 확인한 수집 방식 및 제외 이유 |
+|---|---|
+| FinanceDataReader | [원천 선택 코드](https://github.com/FinanceData/FinanceDataReader/blob/master/src/FinanceDataReader/data.py)에서 국내 개별 종목의 기본 가격 원천은 네이버이며 Yahoo도 지원합니다. KRX 종목 목록·시가총액·일부 지수 등은 [GitHub CSV 캐시](https://github.com/FinanceData/fdr_krx_data_cache)를 사용하는 방식으로 변경되었습니다. 캐시에 없는 개별 KRX 가격 및 상장폐지 종목 가격은 지원이 제한됩니다. 원천이 기존 VQL과 중복되고 캐시 데이터에 대한 별도 KRX 이용·재배포 허락도 확인되지 않았습니다. |
+| pykrx | [개별 종목 일봉 구현](https://github.com/sharebook-kr/pykrx/blob/master/pykrx/stock/stock_api.py)은 기본 수정주가 요청에 네이버, 비수정주가 요청 및 주요 시장 단위 조회에 KRX를 사용합니다. [로그인·세션 관리 대응](https://github.com/sharebook-kr/pykrx/releases)은 기술적 접근 방식의 변경이지 자동 수집 권한이 아닙니다. 기존 원천과 중복됩니다. |
+
+[KRX의 2026-12-25 이용수칙](https://data.krx.co.kr/)은 로그인 없는 통계 열람을 허용하되 자동 수집 및 무단 복제·배포를 제한합니다. [네이버 공식 안내](https://help.pay.naver.com/faq/content.help?faqId=17106)와 [Yahoo 이용약관](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)의 제한도 라이브러리를 사용한다고 해소되지 않습니다. 오픈소스 코드 라이선스, 데이터에 기술적으로 접근 가능하다는 사실, 데이터 이용·재배포 권한은 서로 구분합니다. 이는 VQL의 구현 범위 결정이며 모든 라이브러리 이용이 불법이라는 판단은 아닙니다. 2026-12-27 공개 문서·소스코드 및 저장소 메타데이터 검토 기준이며 라이브 수집 또는 캐시 데이터의 이용 권한·실제 가용성 검증은 수행하지 않았습니다.
+
 ## 데이터 검증
 | 연구 쟁점 | 필요한 검증 |
 |---|---|
