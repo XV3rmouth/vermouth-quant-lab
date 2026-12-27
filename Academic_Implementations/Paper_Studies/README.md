@@ -9,4 +9,4 @@
 
 - [Proximal Policy Optimization](PPO/) — Schulman 외 (2017)의 목적함수 클리핑 및 확률비.
 
-[학습 자료로 돌아가기](../README.md)
+[학술 구현으로 돌아가기](../README.md)

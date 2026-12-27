@@ -7,7 +7,7 @@
 
 **출처:** Manfred Gilli, Dietmar Maringer, Enrico Schumann, *Numerical Methods and Optimization in Finance*, Academic Press, 2011, 제4장 유한차분법.
 
-비공개 학습 자료에는 장별 노트와 독립 재구성 MATLAB 예제가 있습니다. 이 공개 폴더는 교재 코드 복제가 아닌 수학적 방법을 바탕으로 별도 작성한 Python 교육용 구현입니다.
+교재의 수학적 방법을 바탕으로 별도 작성한 Python 교육용 구현입니다. 원본 교재 코드를 재배포하지 않습니다.
 
 ## 실습
 - 미분방정식 y′ = −y/x의 명시적 오일러 근사와 정확해 y(x) = x₀y₀/x.

@@ -6,4 +6,4 @@ Educational algorithm notes and independent demonstrations. These are separated 
 
 - [Proximal Policy Optimization](PPO/README.en.md) — objective clipping and probability ratios, based on Schulman et al. (2017).
 
-[Back to Academic Notes](../README.en.md)
+[Back to Academic Implementations](../README.en.md)
