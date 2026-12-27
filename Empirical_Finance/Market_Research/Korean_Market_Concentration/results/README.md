@@ -2,6 +2,9 @@
 
 # 주요 집계 결과
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 기존 통합 연구 보고서에서 옮긴 요약 표이며 원천 시장 데이터나 새로 산출한 결과가 아닙니다.
 
 - [집중도](concentration.csv)

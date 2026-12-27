@@ -2,6 +2,9 @@
 
 # 한국 — 주식
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 한국 주가, 과거 종목군, 거래활동 및 기업행사 연구입니다.
 
 ## 주요 데이터 원천

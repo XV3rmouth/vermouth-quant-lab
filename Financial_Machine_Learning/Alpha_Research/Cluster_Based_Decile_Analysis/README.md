@@ -2,6 +2,9 @@
 
 # 한국 주식시장에서 가치 및 규모 전략의 군집 기반 10분위 분석
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 **상태: 수정 중**
 
 ## 개요

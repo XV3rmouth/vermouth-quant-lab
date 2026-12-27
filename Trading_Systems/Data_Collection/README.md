@@ -2,6 +2,9 @@
 
 # 데이터 수집
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 명시적으로 요청한 마감 거래일의 국내 주식 일별 데이터를 검증·저장합니다. 과거 대량 수집은 [금융 데이터](../../Financial_Data/) 영역입니다.
 
 ## 구현 — 오프라인 검증

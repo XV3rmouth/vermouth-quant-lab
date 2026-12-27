@@ -2,6 +2,9 @@
 
 # 애플리케이션
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 독립 개발 금융 소프트웨어 및 시뮬레이션 도구입니다.
 
 ### [트레이딩 시뮬레이터](Trading_Simulator/)

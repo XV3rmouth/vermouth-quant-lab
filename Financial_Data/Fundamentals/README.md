@@ -2,6 +2,9 @@
 
 # 재무
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 재무제표, 공시 및 시점별 가용성(PIT).
 ## 시장
 - [한국](Korea/)

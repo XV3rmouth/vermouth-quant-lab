@@ -2,6 +2,9 @@
 
 # 주식
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 주가, 거래활동, 종목 커버리지 및 기업행사.
 ## 시장
 - [한국](Korea/)

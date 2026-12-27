@@ -2,6 +2,9 @@
 
 # OHLCV 기반 종목 선정
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 **상태: 재검증 대기 — 탐색적 특성 코드 공개, 기존 성과 무효.**
 
 ## 설명

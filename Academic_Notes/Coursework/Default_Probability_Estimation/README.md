@@ -2,6 +2,9 @@
 
 # 신경망 기반 부도확률 추정
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 ## 설명
 신경망을 활용한 부도확률 추정 및 신용위험 평가 대학 과제입니다.
 

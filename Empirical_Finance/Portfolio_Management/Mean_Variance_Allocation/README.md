@@ -2,6 +2,9 @@
 
 # 평균–분산 포트폴리오 배분
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 **상태: 진행 중 — 수치해석 방법 구현, 새로운 실증 성과 주장 없음.**
 
 ## 설명

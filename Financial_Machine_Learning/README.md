@@ -2,6 +2,9 @@
 
 # 금융 머신러닝
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 금융시장에서 머신러닝을 활용한 퀀트 연구입니다.
 
 - [알파 연구](Alpha_Research/) — 팩터 구조, 신호 및 수익률 예측.

@@ -2,6 +2,9 @@
 
 # 시장지수
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 주요 주식시장 지수의 역사, 구성 및 데이터 가용성 연구.
 
 | 시장 | 대상 지수 |

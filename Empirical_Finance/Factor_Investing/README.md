@@ -2,6 +2,9 @@
 
 # 팩터 투자
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 주식 팩터 및 투자 의사결정에 대한 실증 연구입니다.
 
 ## [한국 주식시장의 소형주 효과](Small_Cap_Effect/)

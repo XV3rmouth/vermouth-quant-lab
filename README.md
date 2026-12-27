@@ -2,6 +2,9 @@
 
 # Vermouth Quant Lab
 
+> [!NOTE]
+> **English documentation is available.** Every README has an English version. [Browse Vermouth Quant Lab in English.](README.en.md)
+
 한국어를 기본 문서로 사용하며 각 README 상단에서 영어 버전으로 전환할 수 있습니다. 코드는 두 언어가 공유합니다. 세부 연구 보고서와 명세 등 일부 별도 문서는 기존 영어 원문을 유지합니다.
 
 ## 소개

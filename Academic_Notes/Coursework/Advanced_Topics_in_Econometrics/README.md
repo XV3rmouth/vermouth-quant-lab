@@ -2,6 +2,9 @@
 
 # 계량경제학 특수주제
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 **과목:** Advanced Topics in Econometrics (한양대학교).
 
 최소제곱법(OLS), 이항 반응 모형(선형확률·로짓·프로빗), 패널 추정량, 측정오차와 상한 코딩을 학습합니다.

@@ -2,6 +2,9 @@
 
 # 한국 — 재무
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 ## [OpenDART](OpenDART/)
 공식 기업공시 및 재무제표 서비스. 공시일, 접수번호, 원본·정정 보고서, 기업 식별자 및 공시 숫자는 PIT 연구 입력을 만드는 데 유용합니다. 독립 접수 메타데이터 수집기와 SQLite 스키마 및 오프라인 테스트를 제공합니다. 신규 라이브 검증 미실시, 재무제표 수치 재구성 대기 중입니다.
 

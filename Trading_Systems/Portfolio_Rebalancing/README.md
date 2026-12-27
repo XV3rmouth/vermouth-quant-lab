@@ -2,6 +2,9 @@
 
 # 포트폴리오 리밸런싱
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 명시적 사용자 정의 배분 비중을 검토 가능한 주문 수량으로 변환합니다.
 
 ## 구현 — 오프라인 검증

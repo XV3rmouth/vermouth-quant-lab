@@ -2,6 +2,9 @@
 
 # 한국 주식시장의 집중도와 기업 영향력
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 ## 설명
 시장 집중도, 위험 기여, 가상 지수 구성, 기업집단 동조화 및 선후행 관계를 실증 분석합니다.
 

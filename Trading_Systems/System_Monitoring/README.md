@@ -2,6 +2,9 @@
 
 # 시스템 모니터링
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 워크플로의 준비 상태 평가, 데이터 날짜 누락·의존성 실패 확인 및 제한된 복구 권고를 수행합니다.
 
 ## 구현 — 오프라인 검증 참조

@@ -2,6 +2,9 @@
 
 # 시장 연구
 
+> [!NOTE]
+> **English version available.** [Read this page in English.](README.en.md)
+
 시장 구조와 동학에 관한 실증 연구입니다.
 
 ## [한국 주식시장의 집중도와 기업 영향력](Korean_Market_Concentration/)
