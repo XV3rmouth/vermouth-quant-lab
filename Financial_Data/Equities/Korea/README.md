@@ -18,6 +18,9 @@
 ### [네이버 금융](Naver_Finance/)
 기존 Historical 및 Daily Screen 코드를 **연구용 참고 구현(Research Reference Implementation)**으로 보존합니다. [공식 고객센터 안내](https://help.pay.naver.com/faq/content.help?faqId=17106)는 직접 화면 열람 외 개인 프로그램·웹 페이지의 데이터 가공 이용을 금지하며 일반 크롤러 접근도 제한됩니다. 별도 권한 확보 전 실제 자동 수집 및 데이터 이용을 하지 마세요. 공식 공개 API 또는 운영 수집 원천으로 분류하지 않습니다. 과거 시가총액은 제외하고 완전한 과거 종목군·라이브 응답·거래 세션 커버리지는 미검증 상태입니다.
 
+### [Yahoo Finance (yfinance)](../Yahoo_Finance/)
+한국 개별 종목 Historical과 지역별 Daily Screen의 공통 연구용 참고 구현입니다. KOSPI·KOSDAQ 전체 종목군과의 정확한 일치, 거래소 일별 시세, 상장폐지 커버리지는 미검증입니다. [Yahoo 이용약관](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)에 따라 별도의 해당 사전 허가 없이 자동 수집 및 결과 이용을 하지 마세요.
+
 ## 보완 원천 및 수동 다운로드
 [KRX](KRX/)는 2026-12-27 기준 직접 자동 수집 대상에서 제외했습니다. 공식 웹 이용수칙상 자동 수집이 금지되고 기존 Open API 종료가 예정되어 있어, 무료 직접 접근은 수동 조회·CSV 등 공식 다운로드를 참고합니다.
 
