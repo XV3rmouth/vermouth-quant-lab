@@ -1,4 +1,5 @@
 import re
+import tempfile
 from pathlib import Path
 import pandas as pd
 
@@ -26,6 +27,14 @@ def unique(frame):
 
 def save(frame, output):
     path = Path(output)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    frame.to_csv(tmp, index=False)
-    tmp.replace(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="",
+                                         dir=path.parent, suffix=".tmp", delete=False) as handle:
+            tmp = Path(handle.name)
+            frame.to_csv(handle, index=False)
+        tmp.replace(path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
