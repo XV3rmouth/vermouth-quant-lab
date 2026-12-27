@@ -560,3 +560,40 @@ console.log("Buy and hold benchmark passed");
   assert.ok(Number.isSafeInteger(s.log.at(-1).qty));
   console.log("Unsafe gap recalculation rejected without account mutation");
 }
+
+{
+  const data = fixture(2, 200);
+  data.basis = "price-only";
+  data.assets = data.assets.map((a, i) => ({
+    market: i ? "X-NSI" : "X-LSE", code: i ? "RELIANCE.NS" : "VOD.L",
+    name: "Synthetic", price_model: "yahoo-total-return-adjusted",
+    exchange: i ? "NSI" : "LSE", currency: i ? "INR" : "GBp",
+    timezone: i ? "Asia/Kolkata" : "Europe/London",
+    calendar_quality: i ? "provider-observed" : "reference",
+    bars: a.bars.map(({d,o,h,l,c,v}) => ({d,o,h,l,c,v})),
+  }));
+  assert.match(validate(data)[1], /missing trading sessions/);
+  const invalid = structuredClone(data);
+  invalid.assets[0].currency = "<script>";
+  assert.throws(() => validate(invalid), /metadata/);
+  invalid.assets[0].currency = "GBP";
+  invalid.assets[0].exchange = "NSI";
+  assert.throws(() => validate(invalid), /metadata/);
+  invalid.assets[0].exchange = "LSE";
+  invalid.assets[0].calendar_quality = undefined;
+  assert.throws(() => validate(invalid), /metadata/);
+  const d = data.assets[0].bars[100].d;
+  const s = session(data.assets, d, 10000, data.version);
+  s.localCurrency = "P";
+  assert.deepEqual(s.costs["X-LSE"], [10,0,0,0]);
+  assert.deepEqual(s.benchmarkCosts.costs["X-NSI"], [10,0,0,0]);
+  const changed = structuredClone(s.costs);
+  changed["X-LSE"][0] = 25;
+  setSessionCosts(s, changed, true);
+  assert.equal(s.benchmarkCosts.costs["X-LSE"][0],25);
+  delete changed["X-LSE"];
+  assert.throws(() => setSessionCosts(s, changed, true),/fees/);
+  const bad = structuredClone(s.costs); bad["X-NSI"][0] = NaN;
+  assert.throws(() => setSessionCosts(s,bad,true),/fees/);
+  console.log("Global adjusted-price exchanges, quote currencies, calendar warnings and dynamic fees passed");
+}

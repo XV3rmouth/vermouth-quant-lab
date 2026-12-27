@@ -23,6 +23,6 @@ python verify_numerical_core.py
 python verify_notebooks.py
 ```
 
-These two notebook collections use generated data or bundled scikit-learn examples without downloads. See the [verification scope](VERIFICATION.md) for the status of full execution. Saved outputs have been cleared.
+These two notebook collections use generated data or bundled scikit-learn examples without downloads. All nine notebooks passed full sequential execution and actual Jupyter kernel execution in a clean Python environment. See the [verification scope](VERIFICATION.md) for the environment and execution evidence. Saved outputs have been cleared.
 
 [Back to Academic Implementations](../README.en.md)

@@ -49,7 +49,7 @@ class LookupTest(unittest.TestCase):
               quote("BTC-USD","CCC","CRYPTOCURRENCY"),quote("VOD.L","LSE"),quote("MSFT","",name=""),
               quote("AAPL MSFT","NMS"),None]
         results=search_tickers("test",authorized=True,fetch=lambda q:rows)
-        self.assertEqual([x["ticker"] for x in results],["AAPL","005930.KS","247540.KQ","7203.T","SPY","BRK-B"])
+        self.assertEqual([x["ticker"] for x in results],["AAPL","005930.KS","247540.KQ","7203.T","SPY","BRK-B","ABC","VOD.L"])
         self.assertEqual(results[4]["instrument_type"],"ETF")
 
     def test_add_selection_and_share_class_display(self):
@@ -59,7 +59,7 @@ class LookupTest(unittest.TestCase):
                          "Samsung Electronics (SamsungElec(1P))")
         self.assertEqual(display_name({"name":"Apple","short_name":"apple"}),"Apple")
         with self.assertRaises(ValueError):
-            append_tickers("005930",["AAPL"])
+            append_tickers("^GSPC",["AAPL"])
         with self.assertRaises(ValueError):
             append_tickers(",".join("T"+str(i) for i in range(50)),["AAPL"])
 

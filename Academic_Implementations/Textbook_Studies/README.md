@@ -23,6 +23,6 @@ python verify_numerical_core.py
 python verify_notebooks.py
 ```
 
-두 노트북 모음은 다운로드가 필요 없는 합성 데이터 또는 scikit-learn 내장 예제를 사용합니다. 전체 실행 검증은 [검증 범위](VERIFICATION.md)를 확인하세요. 노트북에서 저장된 출력은 초기화했습니다.
+두 노트북 모음은 다운로드가 필요 없는 합성 데이터 또는 scikit-learn 내장 예제를 사용합니다. 깨끗한 Python 환경에서 9개 노트북의 전체 순차 실행과 실제 Jupyter 커널 실행을 모두 검증했습니다. 자세한 환경과 실행 기록은 [검증 범위](VERIFICATION.md)를 확인하세요. 노트북에서 저장된 출력은 초기화했습니다.
 
 [학술 구현으로 돌아가기](../README.md)

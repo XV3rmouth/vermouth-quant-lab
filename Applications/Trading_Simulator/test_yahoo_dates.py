@@ -29,7 +29,7 @@ class DatesTest(unittest.TestCase):
         fetch=Mock()
         with TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):
-                build_dataset("AAPL","2023-12-01","2024-02-29",Path(tmp),authorized=True,
+                build_dataset("005930.KS","2023-12-01","2024-02-29",Path(tmp),authorized=True,
                               fetch=fetch,calendar=lambda *_:["2024-01-02"],today=self.today,progress=lambda _:None)
             fetch.assert_not_called()
             self.assertFalse(list(Path(tmp).rglob("*.dune")))

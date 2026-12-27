@@ -182,8 +182,11 @@ function validate(data) {
     warnings = [];
   for (let a of data.assets) {
     let id = a.market + "-" + a.code;
+    const legacyMarket = ["KR", "US", "JP"].includes(a.market);
+    const globalMarket = /^X-[A-Z0-9]{1,12}$/.test(a.market);
+    const adjusted = a.price_model === "yahoo-total-return-adjusted";
     if (
-      !["KR", "US", "JP"].includes(a.market) ||
+      (!legacyMarket && !(limited && adjusted && globalMarket)) ||
       !/^[A-Za-z0-9.-]+$/.test(a.code) ||
       ids.has(id) ||
       !Array.isArray(a.bars) ||
@@ -191,9 +194,16 @@ function validate(data) {
       typeof a.name != "string"
     )
       throw Error("Invalid or duplicate asset " + id);
-    if (a.price_model === "yahoo-total-return-adjusted" && (
-      !limited || a.currency !== ({ KR: "KRW", US: "USD", JP: "JPY" })[a.market]
+    if (adjusted && (
+      !limited || typeof a.currency !== "string" || !/^[A-Za-z]{3}$/.test(a.currency) ||
+      (legacyMarket && a.currency !== ({ KR: "KRW", US: "USD", JP: "JPY" })[a.market]) ||
+      (globalMarket && (a.market !== "X-" + a.exchange ||
+        !["reference", "provider-observed"].includes(a.calendar_quality) ||
+        typeof a.timezone !== "string" || !/^[A-Za-z0-9_+/-]{1,80}$/.test(a.timezone))) ||
+      (a.calendar_quality != null && !["reference", "provider-observed"].includes(a.calendar_quality))
     )) throw Error("Invalid adjusted-price metadata " + id);
+    if (adjusted && a.calendar_quality === "provider-observed")
+      warnings.push(id + ": provider-observed dates only; missing trading sessions cannot be independently verified.");
     ids.add(id);
     a.id = id;
     let prev = "";
@@ -269,6 +279,7 @@ function validate(data) {
       yahooAdjusted(data.assets)
         ? "Yahoo adjusted OHLC · Virtual-price practice. No separate dividend/split cash flows, FX or verified trading status. Not actual historical execution prices. Check the coverage report."
         : "Price-only · Local currency. No FX, dividends, splits or trading status. Returns may be distorted. Check the coverage report for excluded dates.",
+      ...warnings,
     ];
   for (const a of data.assets) {
     const seen = new Set(a.bars.map((b) => b.d));
