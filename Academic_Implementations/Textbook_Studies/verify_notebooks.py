@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent
 BOOKS = (
     "Machine_Learning_for_Asset_Managers",
     "Hands_On_Machine_Learning_2nd_Edition",
+    "Machine_Learning_Through_Linear_Algebra_and_Statistics",
 )
 
 
