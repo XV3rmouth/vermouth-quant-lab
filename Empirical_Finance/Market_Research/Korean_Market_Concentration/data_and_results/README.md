@@ -1,8 +1,8 @@
-**한국어** | [English](DATA.en.md)
+**한국어** | [English](README.en.md)
 
 # 데이터 및 실험 구조
 
-[연구 메인](README.md)
+[연구 메인](../README.md) · [주요 집계 결과](results/README.md)
 
 ### 사용 데이터
 

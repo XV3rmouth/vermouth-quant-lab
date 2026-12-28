@@ -15,4 +15,4 @@
 - [Chapter 2 주요 집계값](chapter2_summary.csv)
 - [Chapter 3 주요 집계값](chapter3_summary.csv)
 
-정의와 한계는 [연구 보고서](../RESEARCH_REPORT.md)를 참고하세요.
+정의와 한계는 [연구 보고서](../../README.md)를 참고하세요.

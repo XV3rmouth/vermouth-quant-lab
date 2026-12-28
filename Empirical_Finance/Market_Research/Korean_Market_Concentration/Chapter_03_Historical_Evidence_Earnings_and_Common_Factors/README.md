@@ -2,7 +2,7 @@
 
 # Chapter 3 — Historical Evidence, Earnings and Common Factors
 
-[연구 전체 안내](../README.md) · [공통 데이터 및 설계](../DATA.md) · [공개 코드와 재현 안내](../REPRODUCTION.md)
+[연구 전체 안내](../README.md) · [공통 데이터 및 설계](../data_and_results/README.md) · [공개 코드와 재현 안내](../reproduction/README.md)
 
 **역사적 비교, 기업 이익과 공통 위험요인**
 

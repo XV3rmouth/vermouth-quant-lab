@@ -4,7 +4,7 @@
 
 > The KOSPI gap remained historically unusual after excluding the top two. Realized earnings gains did not always coincide with price gains, and the new-versus-enlarged factor question remains indistinguishable.
 
-[Research overview](../README.en.md) · [Data and design](../DATA.en.md) · [Public code and reproduction](../REPRODUCTION.en.md)
+[Research overview](../README.en.md) · [Data and design](../data_and_results/README.en.md) · [Public code and reproduction](../reproduction/README.en.md)
 
 ## 1. Data
 

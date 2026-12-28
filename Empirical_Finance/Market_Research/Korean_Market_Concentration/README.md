@@ -17,9 +17,9 @@
 - **대상 시장:** KOSPI, KOSDAQ
 - **시장 데이터:** KRX·KIS·NAVER Finance. 주 시장 분석 범위 2014-12-30~2026-09-11(Chapter 1 공통 후보는 2015-01-02부터), 후속 가격은 2026-12-24까지; 개별 기업 장기 자료는 별도 사용.
 - **재무·기업집단:** OpenDART 2024~2026년 추출본, 공정거래위원회 기업집단 자료.
-- [데이터 범위·표본 및 실험별 분석 기간](DATA.md)
+- [데이터 범위·표본 및 실험별 분석 기간](data_and_results/README.md)
 
-[공개 분석 코드 및 재현 안내](REPRODUCTION.md) · [주요 집계 결과](results/README.md)
+[공개 분석 코드 및 재현 안내](reproduction/README.md) · [주요 집계 결과](data_and_results/results/README.md)
 
 *탐색 연구 종료. 인과관계, 지속적인 구조 변화 및 미래 수익률 예측력을 입증하지 않았다. 연구 기록이며 투자 권유가 아니다.*
 

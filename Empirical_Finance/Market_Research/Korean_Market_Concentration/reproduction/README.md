@@ -1,4 +1,4 @@
-**한국어** | [English](REPRODUCTION.en.md)
+**한국어** | [English](README.en.md)
 
 # 공개 분석 코드 및 재현 안내
 
@@ -6,9 +6,10 @@
 
 ## Chapter 1: 일별 비중과 위험
 
-연구 폴더에서 실행한다.
+이 안내서가 있는 `reproduction/` 폴더에서 `code/`로 이동해 실행한다.
 
 ```bash
+cd code
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python analyze.py --members /path/to/members.csv --calendar /path/to/calendar.csv --out /path/to/new-output
@@ -21,7 +22,7 @@ python analyze.py --members /path/to/members.csv --calendar /path/to/calendar.cs
 
 ## Chapter 2·3: 추가 계산 함수
 
-[market_diagnostics.py](market_diagnostics.py)는 원래 연구에서 추출한 선별 계산식이다. 자료 수집 및 역사적 종목선정의 자동화 코드는 아니다.
+[market_diagnostics.py](code/market_diagnostics.py)는 원래 연구에서 추출한 선별 계산식이다. 자료 수집 및 역사적 종목선정의 자동화 코드는 아니다.
 
 | 함수 | 입력과 역할 |
 |---|---|
@@ -34,4 +35,4 @@ python analyze.py --members /path/to/members.csv --calendar /path/to/calendar.cs
 
 공개 코드는 유효한 입력에서의 수치 계산을 위한 것이며 데이터 품질 감사나 원자료 재현을 대체하지 않는다. 전체 원자료와 종목별 시세, 일별 지수 경로, 내부 DB 및 Git 이력은 제공하지 않는다. 테스트는 인공자료 계산만 검증한다.
 
-[연구 메인](README.md)
+[연구 메인](../README.md)
