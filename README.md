@@ -30,9 +30,9 @@ Vermouth Quant Lab은 실증 분석, 통계적 검증, 재현 가능한 계산 �
 
 ## 주요 연구
 
-### [한국 주식시장의 집중도와 기업 영향력](Empirical_Finance/Market_Research/Korean_Market_Concentration/)
+### [한국 주식시장의 집중도와 시장 대표성](Empirical_Finance/Market_Research/Korean_Market_Concentration/)
 
-한국 주식시장의 집중도, 기업별 위험 기여도, 지수 비중 제한 및 선후행 관계를 분석합니다. 기존 연구에서는 집중도 증가와 표본에 따른 비중 제한의 장단점을 확인했으며, 예측 가능한 파급효과에 대한 근거는 제한적입니다.
+한국 주식시장의 집중도와 위험 기여, 지수와 일반 종목의 괴리, 기업 실적 및 공통 위험요인을 세 Chapter에서 분석합니다. 상위 두 기업 제외 후에도 역사적 괴리를 확인했지만 위험 구조 변화와 예측력은 입증하지 않았습니다.
 
 ### [한국 주식시장의 소형주 효과](Empirical_Finance/Factor_Investing/Small_Cap_Effect/)
 

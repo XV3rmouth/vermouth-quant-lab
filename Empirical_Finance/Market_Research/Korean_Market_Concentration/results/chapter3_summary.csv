@@ -1,0 +1,17 @@
+analysis,metric,value,unit
+P1,excluded_log_gap,0.375,log
+P1,excluded_historical_p95,0.197,log
+P1,excluded_disjoint_max,0.233,log
+P2,net_income_increase_firms,493,count
+P2,net_income_increase_firms_pct,65.0,pct
+P2,earnings_increase_price_up_pct,49.5,pct
+P2,focal_share_of_net_income_increase,79,pct
+P3,KOSPI_log_gap,0.825,log
+P3,KOSDAQ_log_gap,0.286,log
+P3,KOSPI_excluded_log_gap,0.375,log
+P3,KOSDAQ_excluded_log_gap,0.305,log
+P4,past_direction_explained,2.86,pct
+P4,fixed_simulation_reference,5.29,pct
+P4,normal_simulated_power,94,pct
+P4,heavy_tail_power_at_fixed_reference,23.9,pct
+P4,heavy_tail_power_at_own_reference,36.4,pct

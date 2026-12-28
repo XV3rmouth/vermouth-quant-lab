@@ -1,0 +1,15 @@
+analysis,metric,value,unit
+B,weighted_return,117.5,pct
+B,equal_weight_return,7.8,pct
+B,median_return,-4.4,pct
+B,focal_gap_contribution,73.3,pct
+B2,followup_weighted_return,-24.1,pct
+B2,followup_median_return,-7.5,pct
+B2,full_log_gap,0.822,log
+B2,full_worst_standardized_gap,0.07,ratio
+A,strict_combined_earnings_share_of_log_change,87,pct
+A,strict_combined_earnings_share_of_log_odds_change,102,pct
+D,variance_increase_weight_share,14,pct
+D,focal_risk_share_increase_weight_share,85,pct
+D,main_residual_commonality,0.073,share
+D,historical_residual_commonality_p95,0.059,share
