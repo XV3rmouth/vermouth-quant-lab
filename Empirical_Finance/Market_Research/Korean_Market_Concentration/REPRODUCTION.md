@@ -1,19 +1,12 @@
-# Offline calculations on user-supplied candidate data
+**한국어** | [English](REPRODUCTION.en.md)
 
-**Status: Pending Revalidation.** Selected original methods, adapted to local files; not an official index reconstruction or a full rerun of the integrated study.
+# 공개 분석 코드 및 재현 안내
 
-## Input contract
+공개 범위는 **사용자가 제공한 자료에 대한 독립적인 수치 계산**이다. 실제 연구에 사용한 전체 데이터 구축, 과거 종목 구성, 수정주가 감사, 재무 처리, 모의자료 보정 및 전체 실험 실행은 제공하지 않는다. 아래 코드는 기존 공개 코드와 원래 연구의 선별된 계산 함수를 사용한다. 내부 프로젝트 및 데이터베이스에 의존하지 않는다.
 
-Prepare two CSV files from data you are authorized to use. Neither is supplied here.
+## Chapter 1: 일별 비중과 위험
 
-- `members.csv`: `date,security,prior_market_cap,price_return`; one row per security and return session. The capitalization and membership must be determined at the **prior** close (not the current close); the subsequent close-to-close decimal price return must be verified for corporate actions, trading halts and terminal events. Security codes retain leading zeros. The focal codes are 005930 and 000660.
-- `calendar.csv`: `date`; sorted unique expected return sessions. Reconcile to the exchange calendar independently, including unusual sessions and missing constituents. The program verifies exact observed date alignment, unique date-security keys, positive capitalizations, finite returns, and availability of both focal and residual members. It cannot prove that every historical constituent from the intended universe is present.
-
-Do not infer adjusted prices by filling missing quotes, remove incomplete holdings to improve results, or use a contemporary stock list for old dates. Audit and explicitly reconcile the input panel before calculating returns.
-
-## Run locally
-
-From this directory:
+연구 폴더에서 실행한다.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -21,10 +14,24 @@ python -m unittest discover -s tests -v
 python analyze.py --members /path/to/members.csv --calendar /path/to/calendar.csv --out /path/to/new-output
 ```
 
-The new output directory contains daily unrestricted, capped and exclusion return series, HHI, focal weights, annual average concentration, daily expected-shortfall/tracking/return statistics and aggregate risk decomposition. The cap is 5% **for each focal company**; excess is redistributed proportionally among non-focal constituents. The exclusion benchmarks renormalize the remaining candidate universe. No transaction-cost or dividend-inclusive total-return series is implied.
+- `members.csv`: date,security,prior_market_cap,price_return. 수익률 거래일별 종목 행, 전일 시총과 전일 기준 표본, 기업행동을 반영한 소수 단위 가격수익률. 종목코드는 문자열로 앞의 0을 보존한다.
+- `calendar.csv`: date 열, 독립적으로 확인한 전체 거래일의 정렬된 중복 없는 목록.
+- 제공된 표본과 일자의 정합성을 점검하지만 실제 역사적 전체 종목 포함 또는 기업행동을 입증하지 못한다. 미래 정보로 수정하지 않고 누락 종목을 임의 제외하지 않는다.
+- `analyze.py`의 5% 상한은 각 핵심 기업에 적용하고 나머지 종목에 비례 재배분한다. 출력은 사용자 자체 자료로 계산한 결과이지 KRX 공식 지수가 아니다.
 
-`allocation.py`, `performance.py` and selected functions in `diagnostics.py` come from the author's market-concentration research. `analyze.py` is the portable local-file interface. The standalone comparison does not rebuild missing historical memberships, reconcile vendor prices, reproduce official index divisors, evaluate the full fixed-group sample, or rerun HAC/multiple-test/forecast inference. The original report must be read in light of those distinctions.
+## Chapter 2·3: 추가 계산 함수
 
-The tests include the original return-statistics regression cases and synthetic cap/exclusion arithmetic, invalid panel rejection, variance decomposition and causal temporal alignment checks. A synthetic pass verifies numerical behavior, not the published historical values.
+[market_diagnostics.py](market_diagnostics.py)는 원래 연구에서 추출한 선별 계산식이다. 자료 수집 및 역사적 종목선정의 자동화 코드는 아니다.
 
-[Back to research](README.md)
+| 함수 | 입력과 역할 |
+|---|---|
+| gap / weighted_gap_statistics | 동일 시작 표본의 양의 시작 시총 또는 정규화한 비중, 누적 소수 수익률. 지수·중앙값이 −100%보다 높고 표준화의 경우 로그수익률 사분위범위가 0보다 커야 한다. 분산 지표 계산에서만 원래의 −0.9999 하한을 사용한다. |
+| top_two / set_top | 시작 시총 순위 선정 및 두 집단의 상대 비중 유지. 두 집단 모두 존재하고 시작 시총은 양수, 공통 비중은 0~1. |
+| compare_earnings_and_prices | before, after, cap, price 네 열. 이익과 시총의 화폐 단위는 동일, 가격수익률은 소수. down 키는 증가하지 않은 기업(보합 이익 별도 집계)이다. |
+| size_split / share_split | 삼성전자·SK하이닉스·나머지 시장 순의 세 자산 상태(정규화 비중, 연율 변동성, 상관행렬). 전체 변화가 0이 아니며 분산이 양수인 경우의 비율. |
+| structure | 동일 종목 열 순서, 기간별 일별 수익률과 시장 요인. 유한하고 비상수인 자료 및 충분한 관측치가 필요하다. |
+| scores / explained | 동일 열 순서의 두 잔차 표준화 패널 및 과거 제1방향 설명 비율. 움직이지 않는 종목은 0으로 유지한다. 원래 식은 종목 수로 나누며 실제 잔차 분산 합으로 재조정하지 않는다. 모의 기준이나 과거 분포는 자동 산출하지 않는다. |
+
+공개 코드는 유효한 입력에서의 수치 계산을 위한 것이며 데이터 품질 감사나 원자료 재현을 대체하지 않는다. 전체 원자료와 종목별 시세, 일별 지수 경로, 내부 DB 및 Git 이력은 제공하지 않는다. 테스트는 인공자료 계산만 검증한다.
+
+[연구 메인](README.md)

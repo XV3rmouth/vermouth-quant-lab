@@ -1,23 +1,23 @@
-[한국어](README.md) | **English**
+**English** | [한국어](README.md)
 
-# Market Concentration and Corporate Influence in the Korean Equity Market
+# Market Concentration and Representativeness in Korean Equities
 
-**Description**
+> **Investor implication:** From 2025-08-29 to 2026-09-11 the reconstructed capitalization-weighted KOSPI common-share portfolio rose 117.5%, while the median stock returned −4.4%. Index gains did not imply gains for typical stocks.
 
-An empirical study of concentration, risk contributions, counterfactual index construction, corporate-group comovement and lead–lag dynamics.
+## Research structure
 
-**Conclusion**
+| Chapter | Research question |
+|---|---|
+| [Chapter 1 — Concentration and Market Influence](Chapter_01_Concentration_and_Market_Influence/README.en.md) | How did the weight and influence of a few firms change? |
+| [Chapter 2 — Market Representativeness and Risk Structure](Chapter_02_Market_Representativeness_and_Risk_Structure/README.en.md) | Did the index represent typical stocks, and did market risk structure change? |
+| [Chapter 3 — Historical Evidence, Earnings and Common Factors](Chapter_03_Historical_Evidence_Earnings_and_Common_Factors/README.en.md) | Was the gap unusual, what happened to earnings, and can common factors be distinguished? |
 
-Market concentration and the risk contributions of Samsung Electronics and SK Hynix increased substantially. Weight caps reduced some measures of daily risk but did not uniformly improve risk or performance. Corporate-group comovement increased, but the increase was not statistically established after market adjustment in the fixed-pair Top 10 sample. Stable out-of-sample predictive improvement from firms or groups to the market was not established.
+## Data and design
 
-## Research Materials
+- KOSPI and KOSDAQ; KRX, KIS and NAVER Finance. Main market scope 2014-12-30 to 2026-09-11 (Chapter 1 common candidate starts 2015-01-02); follow-up data through 2026-12-24.
+- OpenDART financial extracts for 2024–2026 and Korea Fair Trade Commission group membership.
+- [Data, samples and experiment windows](DATA.en.md) · [Public code and reproduction](REPRODUCTION.en.md) · [Selected aggregates](results/README.en.md)
 
-- [Research report](RESEARCH_REPORT.md)
-- [Methodology](METHODOLOGY.md)
-- [Data and limitations](DATA.md)
-- [Selected aggregate results](results/README.en.md)
-- [Offline calculation and reproduction guide](REPRODUCTION.md)
-
-The original study was completed within its defined scope. This public edition summarizes the recorded findings; it is not a newly executed replication. Selected offline analytical code is now available; no new real-market experiment was executed. Raw data, original figures, and full reconstruction inputs remain unpublished.
+Completed exploratory research. No causal effect, persistent structural change or future return predictability is established. This is a research record, not an investment recommendation.
 
 [Back to Market Research](../README.en.md)

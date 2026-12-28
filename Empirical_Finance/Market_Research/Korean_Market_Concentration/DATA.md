@@ -1,28 +1,67 @@
-# Data and Limitations
+**한국어** | [English](DATA.en.md)
 
-The original research used KRX capitalization and index observations, historical Naver adjusted prices, and FTC corporate-group membership information. The common market proxy ends September 11, 2026; the group price study ends November 30, 2026.
+# 데이터 및 실험 구조
 
-## Price definitions
+[연구 메인](README.md)
 
-The original price audit distinguished regular-session unadjusted closes from final prices including after-hours trading and legacy adjusted prices. A Samsung Electronics split example showed why unadjusted prices cannot be used directly for long-horizon returns. A SK Hynix capital-reduction observation in April 2003 materially affected cross-source return agreement; sensitivity analysis was recorded in the original study. Dividend-inclusive total returns were not established.
+### 사용 데이터
 
-## Limitations
+원천별 확보 범위와 실제 분석 기간은 구분한다. 모든 Chapter가 동일한 표본 또는 가격 정의를 쓰는 것은 아니다.
 
-- Official index divisor and construction were not fully replicated.
-- Complete market capitalization coverage after September 2026 was unavailable.
-- November 2026 group membership was not fully reconciled with the May membership snapshot.
-- Ex-post fixed group selection limits historical investability and causal interpretation.
-- Independent historical industry factors and matched non-group controls were unavailable.
-- Transaction costs and dividend-inclusive total returns are not established.
+| 원천 | 확보·사용 범위 | 사용 변수와 역할 |
+| --- | --- | --- |
+| KRX 기반 과거 가격·시총 자료 | 일별 종목 가격·시총 추출: 2014-12-30~2026-09-15. 시장 패널 주 분석은 2026-09-11까지 | 원종가, 시총, 상장주식수, 거래량, 종목·폐지 마스터, 시장지수, 거래일 달력. 2026-08-19 KOSPI 보완 포함; KOSDAQ 당일 시총 미확보 |
+| NAVER Finance | 삼성전자 등 장기 기업 표본은 2000년 이후 가용 시점~2026-11-30; 종목별 시작일 차이 | 일별 주가·거래량, 기존 조정가격, 신규 정규장 종가/최종가 비교 |
+| KIS | 가격 추출 요청 시작일 2010-12-30; 실제 가용 범위는 종목별 상이. B2의 후속 평가 종료일 2026-12-24 | 수정·원종가, 시총·종목 마스터, 시장지수 등. 2026-09-15 이후 KRX 주식수 자료 없음 |
+| OpenDART | 2024~2026년 재무 추출본, 2025-08-29·2026-09-11·2026-12-24 시점 비교 | 순이익, 영업이익, 공시 정보, 최근 4개 분기 이익 |
+| 공정거래위원회·KRX | 2026년 5월 기업집단 명단, 2026-11-30 시총 순위 | 삼성가·SK 기업군의 조건부 정의와 규모 순위. 11월 말 실제 지배 범위는 미확인 |
 
-The original integrated report recorded 52 tests and four subtests passing in pandas 2.3.3. This public transfer did not rerun those tests or reproduce the original results.
 
-## Source references
+공통 한계: 배당 재투자를 포함한 총수익률은 검증하지 않았다. 원자료의 시점별 가용성 및 공식 지수 구성의 완전한 재현은 확인하지 못했다. 상장폐지·기업행동·결측 처리와 표본 조건은 실험별 명세를 따른다. 이번 문서 정리에서 원천 자료 전체와 로컬 DB를 다시 실행하지 않았다.
 
-- [KRX Data Marketplace](https://data.krx.co.kr/)
-- [Naver Finance](https://stock.naver.com/)
-- [Korea Fair Trade Commission](https://www.ftc.go.kr/)
+### 주요 처리 규칙
 
-Raw data, source responses and database extracts are not redistributed. The portable analysis accepts a locally prepared candidate panel and independent calendar. See [reproduction](REPRODUCTION.md). Full source reconstruction remains pending data-rights and implementation review.
+| 항목 | 처리 및 차이 |
+|---|---|
+| 수익률 | 배당 제외 가격수익률. |
+| 가격 | Chapter 1 장기 분석은 NAVER 조정 가격, Chapter 2 B는 원종가와 주식수 보정, B2·D와 Chapter 3 시장 분석은 KIS 수정종가 우선 및 원종가 등 대체 처리. 구체적 예외는 실험별 명세에 따른다. |
+| 폐지·결측 | B/B2와 P1·P3은 폐지·종료 종목의 마지막 가격 유지가 기본이며 −100% 민감도를 별도로 검토했다. B는 미해결 급변 종목을 해당 창에서 제외했고 B2는 시작 표본을 유지한다. P4는 종료 종목을 남기고 마지막 가격을 유지한다. |
+| 표본 | B/B2 및 P1·P3은 시작일 표본을 기본으로 하나 B의 창 내 제외 등 예외가 있다. Chapter 1 기업집단은 최근 시점 사후 고정, D 주 잔차 표본은 평가 구간 거래 조건 사용, P4는 과거 구간 조건만 사용한다. A/P2는 두 시점 재무자료 가용 조건이 있다. |
+| 재무정보 | 법정 제출 시점은 해당 시점 이전이지만 정정 후 최신본이어서 당시 값과 다를 수 있다(PIT 등급 B). |
+| 비교 기준 | 과거 동일 길이 창의 95백분위 등은 기술적 비교 기준이다. 중첩 창은 독립 표본이 아니며 유의수준 5%로 해석하지 않는다. P4의 모의 기준 역시 실제 시장의 유의수준이 아니다. |
 
-[Back to research](README.md)
+### 동일 급등기 252거래일 결과의 차이
+
+| 분석 | 종목 수(중앙값 표본) | 재구성 지수 | 중앙값 | 로그 격차 | 차이 |
+|---|---:|---:|---:|---:|---|
+| Chapter 2 B (S0) | 837 | +117.5% | −4.4% | 0.822 | 원종가·주식수 보정, 미해결 종목 제외 |
+| Chapter 2 B2 | 821 | +117.7% | −4.3% | 0.822 | 수정종가 우선, 지수와 중앙값 표본 정의 상이 |
+| Chapter 3 P1 | 821 | +118.5% | −4.3% | 0.825 | 지수와 중앙값의 표본 통일 |
+
+같은 평가 기간(2025-08-29~2026-09-11)이라도 가격 처리와 표본 정의가 다르므로 동일한 지수로 간주하지 않는다.
+
+### 실험별 데이터 사용
+
+| Chapter / 실험 | 분석 기간·비교 기준 | 표본과 방법 |
+| --- | --- | --- |
+| 01 / Phase 1–2 | 시장 공통 후보 2015-01-02~2026-09-11; NAVER 장기 비교는 가용 구간 | 삼성전자·SK하이닉스, 후보 KOSPI; 비중·베타·위험 기여 및 상한/제외 비교 |
+| 01 / Phase 3–4 | 장기 가격 가용 시점~2026-11-30; 기간별 비교 | 삼성가·SK 각 Top 10, 사후 고정 표본; 기업군 동조성과 시차·순차 예측 평가 |
+| 02 / B·B2 | 2014-12-30~2026-09-11, 후속 2026-09-11~12-24 | 시작일 KOSPI 보통주; 시총가중·중앙값·역사적 창(주 126거래일), 자료 민감도 |
+| 02 / A | 2025-08-29, 2026-09-11, 2026-12-24 | 주 분석 759개; 최근 4개 분기 이익, 시총 및 상대 평가 분해 |
+| 02 / D | 2025-08-29 이전 및 이후 각 252거래일, 고변동성 비교·후속 70거래일 | 두 기업 및 나머지 시장, 주 잔차 분석 500개(양 구간 거래 조건); 위험 분해·공통성 |
+| 03 / P1 | 과거 창 2025-08-29 이전, 평가 2025-08-29~2026-09-11 | 시작일 시총 상위 2개 제외; 252거래일 로그 격차, 중첩 95백분위·비중첩 10개 최댓값 |
+| 03 / P2 | 2025-08-29~2026-09-11, 각 시점 최근 4개 분기 | KOSPI 759개; 이익 증가 비율, 이익 변화/시총, 주가수익률 |
+| 03 / P3 | 2025-08-29~2026-09-11 | KOSPI 821개·KOSDAQ 1,723개(스팩 제외); 실제·통일 비중, 상위 2개 제외 |
+| 03 / P4 | 2025-08-29까지 252거래일, 이후 252거래일; 역사적 비교 및 모의 검증 | 시작일 시총 상위 500개(두 기업 제외, 평가구간 거래조건 미사용); 과거 잔차의 제1방향 설명 비율 |
+
+각 Chapter에는 연구 질문, 실험 설계, 집계 결과와 한계를 정리했다.
+
+이 공개판은 독립적으로 작성한 연구 보고서, 제한된 집계 결과·그래프와 일부 계산 코드를 제공한다. 종목별 원자료, 원천 응답, 전체 일별 지수 시계열, 내부 추출·접속 정보와 Git 이력은 제공하지 않는다. 자료 제공처의 권리 또는 별도 라이선스를 주장하지 않는다. 공개 코드에 사용하려는 입력은 이용 권한을 확보한 자체 자료여야 한다.
+
+## 원천
+
+- [KRX](https://data.krx.co.kr/)
+- [한국투자증권 Open API](https://apiportal.koreainvestment.com/)
+- [NAVER Finance](https://stock.naver.com/)
+- [OpenDART](https://opendart.fss.or.kr/)
+- [공정거래위원회](https://www.ftc.go.kr/)

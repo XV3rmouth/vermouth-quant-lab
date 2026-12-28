@@ -27,9 +27,9 @@ Raw financial datasets are generally not redistributed due to licensing and data
 
 ## Main Research
 
-### [Market Concentration and Corporate Influence in the Korean Equity Market](Empirical_Finance/Market_Research/Korean_Market_Concentration/README.en.md)
+### [Market Concentration and Representativeness in Korean Equities](Empirical_Finance/Market_Research/Korean_Market_Concentration/README.en.md)
 
-An empirical investigation of market concentration, corporate risk contributions, index weight constraints, and lead–lag relationships in the Korean equity market. The existing study documents increasing concentration and sample-dependent trade-offs from index weight constraints; predictive spillover evidence is limited.
+Three chapters examine concentration and risk contribution, index representativeness, realized earnings and common risk factors. The gap remained historically unusual after excluding the top two; structural change and predictive power are not established.
 
 ### [Small-Cap Effect in the Korean Equity Market](Empirical_Finance/Factor_Investing/Small_Cap_Effect/README.en.md)
 
