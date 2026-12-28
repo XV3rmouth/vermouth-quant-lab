@@ -1,4 +1,4 @@
-**English** | [한국어](README.md)
+**English** | [한국어](DATA.md)
 
 # Data and Experiment Design
 
@@ -22,6 +22,13 @@
 | Samples | B/B2 and P1/P3 generally start-date samples, but B has within-window exclusions; Chapter 1 groups are fixed ex post; D's main residual sample conditions on trading in both windows; P4 selects only using past-window conditions; A/P2 require earnings available at both dates. |
 | Accounting | Filings were due by the reference date, but later corrections may be included (point-in-time grade B). |
 | Benchmarks | Historical percentiles are descriptive. Overlapping windows are not independent. The P4 simulation reference is not a 5% real-market significance level. |
+
+## Chapter 2 samples and sensitivity variants
+
+- S0: main sample of start-date listed KOSPI common shares, excluding unresolved jumps and retaining last prices for delisted stocks. S3: sensitivity variant retaining only surviving stocks with unchanged share counts.
+- V5: worst-case assumption assigning the highest return to suspicious and terminal stocks. The audit assigned the highest or lowest return toward a zero gap and used the largest interquartile range across the base, high and low allocations.
+- A0: initial main analysis comparing trailing four-quarter net income for firms with data at both dates.
+- M0: equal-weight market-factor removal for the 500 largest eligible firms by start-date capitalization, excluding the focal pair and requiring trading in both windows. M2: capitalization-weighted market-factor removal for the same 500 firms. M3: equal-weight factor variant excluding the 50 firms with the highest correlations between their M0 baseline residuals and the focal pair's average return (an imperfect proxy for semiconductor industry control).
 
 ## Same 252-session episode, different definitions
 

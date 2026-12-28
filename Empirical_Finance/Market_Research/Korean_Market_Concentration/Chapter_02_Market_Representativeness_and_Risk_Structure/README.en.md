@@ -21,7 +21,7 @@ Compare start-capitalization-weighted buy-and-hold returns, equal-weight buy-and
 | Historical 95th percentile | — | — | 0.141 | 0.58 |
 | Historical maximum | — | — | 0.257 | 0.84 |
 
-Full 252 sessions, 837 stocks: +117.5% weighted, +7.8% equal-weight, −4.4% median. Only 5.1% beat the weighted portfolio; historical 252-session median share was 36.5%, minimum 15.7% (post hoc).
+Full 252 sessions, 837 stocks in S0 (main sample of start-date listed KOSPI common shares, excluding unresolved jumps and retaining last prices for delisted stocks): +117.5% weighted, +7.8% equal-weight, −4.4% median. Only 5.1% beat the weighted portfolio; historical 252-session median share was 36.5%, minimum 15.7% (post hoc).
 
 ![Return comparisons](figures/01_representativeness.svg)
 
@@ -40,7 +40,7 @@ Contribution is start weight times excess return over the median. Reducing the c
 | Full portfolio vs median | 13.0% | 27.8% | +9.2 to +22.9 pp |
 | Both excluded | 10.5% | 14.7% | −0.3 to +10.9 pp |
 
-The predeclared robustness requirement was **not met** in B; S3 removed many stocks with share-count changes, including the two focal firms. Start-weight arithmetic does not establish unique causal shares. Raw-price corporate actions, unresolved changes conditioned on later data, and terminal returns limit interpretation.
+The predeclared robustness requirement was **not met** in B; S3 (sensitivity variant retaining only surviving stocks with unchanged share counts) removed many stocks, including the two focal firms. Start-weight arithmetic does not establish unique causal shares. Raw-price corporate actions, unresolved changes conditioned on later data, and terminal returns limit interpretation.
 
 ## 3. Experiment 2 — Adjusted-price and reversal checks (B2)
 
@@ -65,11 +65,13 @@ In the follow-up the excluded portfolio returned −15.7%, and 76.0% of the simp
 | Full 252 | 0.822→0.672 (0.220) | 1.89→0.07 (0.593) |
 | Follow-up 70 | −0.197→−0.195 (0.108) | −0.92→−0.89 (0.548) |
 
-Additional upper/lower allocations yield standardized gaps 1.112, 0.376, 0.049, −0.893; 0.049 is not a strict bound. Unexplained jumps fell 140→12. The initial six specified variants passed, but a later V5 direction definition error in the new window was found and broadened worst assumptions failed standardized comparisons in two windows. **Strong log-gap evidence is not robustness to all treatments.** The follow-up was known to contain a decline and is not a separate independent event.
+Additional upper/lower allocations yield standardized gaps 1.112, 0.376, 0.049, −0.893; 0.049 is not a strict bound. Unexplained jumps fell 140→12. The initial six specified variants passed, but a later direction definition error in the new window was found for V5 (worst-case assumption assigning the highest return to suspicious and terminal stocks). The audit assigned the highest or lowest return toward a zero gap and used the largest interquartile range across the base, high and low allocations. Broadened worst assumptions failed standardized comparisons in two windows. **Strong log-gap evidence is not robustness to all treatments.** The follow-up was known to contain a decline and is not a separate independent event.
 
 ## 4. Experiment 3 — Realized earnings and capitalization shares (A)
 
 Accounting decomposition of log capitalization-share changes into earnings-share and relative price/earnings changes using positive aggregate earnings; also compare log odds relative to the rest of the market.
+
+A0 is the initial main analysis comparing trailing four-quarter net income for firms with data at both dates. Combined results for the focal firms:
 
 | Initial combined A0 | 2025-08-29 | 2026-09-11 |
 |---|---:|---:|
@@ -103,7 +105,7 @@ This is a reconstructed path on a fixed 759-firm sample, not a real-time forecas
 
 ## 5. Experiment 4 — Risk size, risk share and common movement (D)
 
-Three assets: Samsung, Hynix and rest. Shapley accounting splits variance change into average weights, volatilities and correlations; also compare fixed weights and order. For M0 remove an equal-weight market factor from 500 firms that traded in both windows. S1 is one minus the correlation of loadings across windows; S2 is leading residual-correlation eigenvalue divided by firm count. Both had to be high to signal structural change.
+Three assets: Samsung, Hynix and rest. Shapley accounting splits variance change into average weights, volatilities and correlations; also compare fixed weights and order. M0 is the main residual analysis: equal-weight market-factor removal for the 500 largest eligible firms by start-date capitalization, excluding the focal pair and requiring trading in both windows. S1 is one minus the correlation of loadings across windows; S2 is leading residual-correlation eigenvalue divided by firm count. Both had to be high to signal structural change.
 
 | Metric | Prior 252 | Episode 252 | Later 70 |
 |---|---:|---:|---:|
@@ -126,7 +128,7 @@ Variance-increase shares: rest volatility 37%, Samsung volatility 23%, weight 14
 
 ![Residual structure](figures/06_residual_commonality.svg)
 
-S2 exceeded the reference in all four variants for the full and latter half; M3 full-period excess was only ~0.0007. First half only M2 exceeded; later 70 sessions three variants did. Post hoc focal residual-return correlation with common movement was 0.64 (historical 95th percentile 0.30). Removing both returns reduced S2 to 0.055; later half 0.096→0.072 and follow-up 0.113→0.082 moved inside their own reference ranges. A stronger existing weak factor could also explain the result. Common high-volatility comparisons and removal of the evaluation-period trading condition left the structural verdict unresolved. No industry or ownership control; attribution is noncausal.
+S2 exceeded the reference in all four variants for the full and latter half; M3 (equal-weight factor variant excluding the 50 firms with the highest correlations between their M0 baseline residuals and the focal pair's average return; an imperfect proxy for semiconductor industry control) full-period excess was only ~0.0007. First half only M2 (capitalization-weighted market-factor removal for the same 500 firms) exceeded; later 70 sessions three variants did. Post hoc focal residual-return correlation with common movement was 0.64 (historical 95th percentile 0.30). Removing both returns reduced S2 to 0.055; later half 0.096→0.072 and follow-up 0.113→0.082 moved inside their own reference ranges. A stronger existing weak factor could also explain the result. Common high-volatility comparisons and removal of the evaluation-period trading condition left the structural verdict unresolved. No industry or ownership control; attribution is noncausal.
 
 ## 6. Conclusion and verification
 
