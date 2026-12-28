@@ -1,4 +1,4 @@
-**English** | [한국어](REPRODUCTION.md)
+**English** | [한국어](README.md)
 
 # Offline calculations on user-supplied candidate data
 
@@ -15,9 +15,10 @@ Do not infer adjusted prices by filling missing quotes, remove incomplete holdin
 
 ## Run locally
 
-From this directory:
+From the directory containing this guide (`reproduction/`):
 
 ```bash
+cd code
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python analyze.py --members /path/to/members.csv --calendar /path/to/calendar.csv --out /path/to/new-output
@@ -31,7 +32,7 @@ The tests include the original return-statistics regression cases and synthetic 
 
 ## Additional numerical routines (Chapters 2–3)
 
-[market_diagnostics.py](market_diagnostics.py) contains selected original numerical kernels, extracted from the research implementations without proprietary project dependencies, not a complete pipeline. All inputs must be locally prepared, authorized, finite and aligned.
+[market_diagnostics.py](code/market_diagnostics.py) contains selected original numerical kernels, extracted from the research implementations without proprietary project dependencies, not a complete pipeline. All inputs must be locally prepared, authorized, finite and aligned.
 
 - `gap(cap, returns)` and `weighted_gap_statistics(weight, returns)`: one common start-date sample; positive starting caps or normalized weights; cumulative decimal price returns. A valid log gap requires a weighted return and median greater than −1, and a nonzero log-return interquartile range for the standardized metric. The original clipping at −0.9999 only applies to the dispersion term.
 - `top_two(cap)`, `set_top(cap, mask, target)`: stable starting ranks and common weights, with nonempty top and remaining groups and positive starting capitalization. Target in [0,1]. Historical windows and terminal security treatments must be prepared independently.
@@ -42,4 +43,4 @@ The tests include the original return-statistics regression cases and synthetic 
 
 The routines preserve the original formulas on their intended inputs. They are not a vendor cleaner, company mapping system or production API. The full selection, financial-report processing, resampling, simulation and historical reconstruction are not supplied. Run the same unittest command above for synthetic arithmetic checks; passing tests cannot recreate or validate the published historical data.
 
-[Back to research](README.en.md)
+[Back to research](../README.en.md)

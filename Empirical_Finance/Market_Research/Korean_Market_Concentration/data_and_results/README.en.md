@@ -1,8 +1,8 @@
-**English** | [한국어](DATA.md)
+**English** | [한국어](README.md)
 
 # Data and Experiment Design
 
-[Research overview](README.en.md)
+[Research overview](../README.en.md) · [Selected aggregates](results/README.en.md)
 
 | Source | Scope | Variables and role |
 |---|---|---|

@@ -4,7 +4,7 @@
 
 > The gap between capitalization-weighted and typical stock returns was large and partly reversed. The scale of market risk and the focal firms' risk share are distinct; a change in residual risk structure is unresolved.
 
-[Research overview](../README.en.md) · [Data and design](../DATA.en.md) · [Public code and reproduction](../REPRODUCTION.en.md)
+[Research overview](../README.en.md) · [Data and design](../data_and_results/README.en.md) · [Public code and reproduction](../reproduction/README.en.md)
 
 ## 1. Data
 

@@ -2,7 +2,7 @@
 
 # Chapter 1 — Concentration and Market Influence
 
-[연구 전체 안내](../README.md) · [공통 데이터 및 설계](../DATA.md) · [공개 코드와 재현 안내](../REPRODUCTION.md)
+[연구 전체 안내](../README.md) · [공통 데이터 및 설계](../data_and_results/README.md) · [공개 코드와 재현 안내](../reproduction/README.md)
 
 **시장 집중도와 대형주의 영향력**
 
